@@ -894,7 +894,537 @@ const plumbingBim = build({
   start: { title: "Ready to Plan the Pipework of Your Next Building in 3D?", text: "Tell us about your building, your systems, and your first installation date. We suggest the right scope, answer your questions, and send a clear quote within one working day. A few drawings are enough to begin.", image: img("plumb-pumps") },
 });
 
-type Exact = { title: string; excerpt: string; seo_title: string; seo_description: string; image: string; design: number; content: ServiceContent };
+/* ---- Drafting: designs 9, 10 (Revit drafting), and 11 (shop drawings) ---- */
+
+const draftingPlace = (what: string) => ({ note, endHtml: p("Is your country not on the list? Ask us, we are happy to help.", `${what} is done online, so your location is not a limit. Sheet sizes, units, symbols, and line weights are set up for the place where you build.`) });
+
+const revitDrafting = build({
+  hero: {
+    title: "Revit Drafting Services for Clear Architectural, Structural, and MEP Drawing Sets",
+    text: "We prepare plans, sections, elevations, and schedules in Revit, so every sheet comes from one model and stays up to date when the design changes. You send sketches, PDFs, or CAD files. We return clean drawings in your template, with your title block and your line weights, ready for review, tender, or construction.",
+    image: img("draw-floor-plan"),
+  },
+  clients,
+  detail: {
+    label: "Revit drafting services",
+    title: "One Model Behind Every Sheet in Your Set",
+    html: p("In a Revit set, a door is not drawn four times. It exists once, and the plan, the elevation, the section, and the door schedule all show the same door. When it moves, every sheet follows. This is why a set from Revit needs less checking and fewer corrections than separate files. We set up the sheets, the views, and the schedules properly from the beginning, so your team can open the project and continue working in it. You can order a few missing sheets, one discipline, or the complete set for your building."),
+  },
+  offerings: {
+    items: [
+      { icon: "", title: "Architectural Revit Drafting", text: "Floor plans, elevations, sections, ceiling plans, and details with tags, dimensions, and schedules that match each other.", href: "/services/architectural-drafting-services", image: img("draw-elevation") },
+      { icon: "", title: "Structural Revit Drafting", text: "Foundation and framing plans, column schedules, sections, and reinforcement drawings based on your engineer's design.", href: "/services/structural-bim-modeling", image: img("draw-rebar") },
+      { icon: "", title: "MEP Revit Drafting", text: "Duct, pipe, and tray layouts with sizes and heights, riser diagrams, and equipment schedules for installation.", href: "/services/mechanical-drafting-services", image: img("draw-duct") },
+    ],
+  },
+  helper: { title: "Not Sure Which Drafting Service You Need?", text: "Send us your sketches, CAD files, or Revit model. We suggest the right sheets and reply with a clear quote within 24 hours." },
+  benefits: {
+    title: "Why Work With Us for Revit Drafting?",
+    text: "A drawing set is read by many people who never meet. The architect, the engineer, the builder, and the authority all need the same answer from the same sheet. We keep this in mind with every view we place and every note we write.\n\nYou work with one small team that knows your standards. We ask questions early, keep a list of changes, and tell you what is finished and what is still open. You can use us for a single deadline or as a steady part of your drawing office, and you can change the amount of work from month to month.",
+    items: [
+      { icon: "", title: "Speed", text: "Typical sheets, view templates, and schedules are prepared once and reused. This saves hours on every floor and on every new project that follows." },
+      { icon: "", title: "Accuracy", text: "Dimensions, levels, and tags come from the model. A second person compares the sheets before they are sent to you." },
+      { icon: "", title: "Know-How", text: "Our drafters read architectural, structural, and MEP drawings every day, so they notice when two disciplines do not agree." },
+      { icon: "", title: "Your Standards", text: "We follow your template, your naming, and your sheet list. If you have no standard yet, we prepare a simple one that your office can keep." },
+      { icon: "", title: "Clear Communication", text: "One contact person, one list of open questions, and an answer the same day." },
+      { icon: "", title: "Fair Cost", text: "You receive a fixed price for the agreed sheets. You pay for the drawings you need, not for empty hours in a quiet month." },
+    ],
+  },
+  reviews: { title: "What Clients Say About Our Revit Drafting" },
+  process: {
+    title: "Our Revit Drafting Process",
+    steps: [
+      { icon: "folder", title: "You Send the Files", text: "Sketches, PDFs, DWG files, or a Revit model are all fine. We check them and send one list with open questions." },
+      { icon: "clipboard", title: "We Agree on the Scope", text: "Sheet list, scale, level of detail, and template are fixed in writing, together with the price and the date." },
+      { icon: "pencil", title: "Drafting and Checking", text: "We model what is needed, place the views, and add dimensions, tags, and notes. Another drafter checks each sheet." },
+      { icon: "send", title: "Comments and Delivery", text: "You mark up the set, we make the corrections, and you receive the RVT, DWG, and PDF files." },
+    ],
+  },
+  banner: { title: "Have Drawings Ready to Draft?", text: "Share your sketches, CAD files, or PDFs. We confirm the sheets, the standards, and the date, then send a clear quote within 24 hours." },
+  coverage: {
+    title: "Revit Drafting for Teams in Many Countries",
+    html: p("We work online with offices that need drawings they can rely on. Files, comments, and calls run through the tools you already use, and your time zone often works in your favor. Our clients include:") + ul("Architects and interior designers", "Engineers and contractors"),
+    ...draftingPlace("Revit drafting"),
+  },
+  industries: {
+    title: "Projects We Draft in Revit",
+    text: "A villa needs other sheets than a hospital. We prepare the sheet list, the scales, and the schedules around your type of building, so nothing important is missing and nothing unnecessary is drawn.",
+    items: [{ icon: "building", title: "Commercial Buildings" }, { icon: "clipboard", title: "Schools and Universities" }, { icon: "factory", title: "Industrial Buildings" }, { icon: "key", title: "Hotels" }, { icon: "home", title: "Apartment Buildings" }, { icon: "grid", title: "Data Centers" }],
+  },
+  projects: {
+    title: "Revit Drafting Project Examples",
+    text: "These sample entries show how your own projects will look here. Replace them with your work, a short description, and the four facts that visitors look for first.",
+    items: [
+      project("Office Building Sheet Set", "draw-elevation", "Example entry. Plans, elevations, and sections for a four-storey office, created from PDF drawings and delivered in the client's Revit template.", "Chicago, USA", "84,000 sq. ft.", "Commercial", "48 sheets"),
+      project("School Permit Drawings", "draw-section", "Example entry. A complete set for a school extension with sections, details, door schedules, and area tables, prepared for the local architect's review.", "Dublin, Ireland", "62,000 sq. ft.", "Education", "Permit set"),
+      project("CAD to Revit Update", "draw-floor-plan", "Example entry. Old DWG plans of an apartment building turned into a Revit model, with new sheets that follow every later change.", "Hamburg, Germany", "96,000 sq. ft.", "Residential", "Model and sheets"),
+      project("Clinic MEP Layouts", "draw-duct", "Example entry. Duct, pipe, and lighting plans for one clinic floor, placed on sheets with schedules and legends.", "Leeds, UK", "21,000 sq. ft.", "Healthcare", "MEP drawings"),
+    ],
+  },
+  articles: { title: "Articles About Drafting and Revit", text: "Practical articles about sheet sets, drawing standards, and working with outside drafters. They are written for people who plan, check, or order drawings." },
+  closing: { title: "Get a Quote for Your Revit Drafting Project", text: "Send us your sketches, CAD files, PDFs, or Revit model. We review the files and reply with a sheet list, a fixed price, and a delivery date within 24 hours." },
+  faqs: {
+    title: "FAQs About Revit Drafting",
+    items: [
+      { question: "What is included in Revit drafting?", answer: "Plans, sections, elevations, details, and schedules placed on sheets in your template. The exact sheet list is agreed in your quote." },
+      { question: "Which files can you draft from?", answer: "Hand sketches, PDFs, DWG or DXF files, Revit models, and point clouds." },
+      { question: "Can you use our Revit template and title block?", answer: "Yes. Send them with your files. We test them on one sheet before we draw the rest." },
+      { question: "How long does a full drawing set take?", answer: "It depends on the size of the building and the number of sheets. You receive the date with your quote." },
+      { question: "How do you handle corrections?", answer: "You mark up the PDF or the model. We work through your comments in one list and send the updated sheets." },
+      { question: "Do you draft architectural and MEP drawings together?", answer: "Yes. Both can come from one team, and we check them against each other." },
+      { question: "Are our files kept private?", answer: "Yes. Only the people on your project open them, and we can sign an NDA." },
+    ],
+  },
+  start: { title: "Have a Revit Drafting Project in Mind?", text: "Whether you need five sheets this week or steady support for the whole year, tell us what is planned. We suggest the simplest way to get it done." },
+});
+
+const architecturalDrafting = build({
+  hero: {
+    title: "Architectural Drafting Services for Clear Plans and Complete Drawing Sets",
+    text: "We turn sketches, markups, and old drawings into clean 2D and 3D CAD files for homes, offices, and public buildings. You receive drawings that builders can read and authorities can review.",
+    points: ["Plans, elevations, sections, and details in one consistent set", "Drawings prepared for permits, tenders, and construction", "Work from sketches, PDFs, DWG files, photos, or site measurements"],
+    inputs: [],
+    image: img("draw-floor-plan"),
+  },
+  clients,
+  intro: {
+    title: "Drafting That Follows Your Design",
+    text: "You have the idea, and the drawings have to explain it. We take over the careful part: correct dimensions, clear line weights, complete notes, and sheets that belong together. Your design stays yours. If something in the sketch cannot work, for example a stair without enough headroom, we tell you and suggest a simple solution.\n\nWe support architects, interior designers, builders, and owners. You can send one floor plan or the full set for a building. Every drawing follows the same layers, symbols, and text styles, so it can be used by your own team without repairs, and a second person checks it before delivery.",
+  },
+  second: {
+    title: "Why Good Drawings Save Money",
+    html: p(
+      "Every question that a drawing does not answer is asked on site, where time is expensive. A missing dimension stops a crew. Two sheets that disagree lead to work that has to be done twice. A complete set avoids this, because everybody builds from the same information.",
+      "Clear drawings also help before construction. Prices from different builders can be compared, because all of them have priced the same thing. The authority finds the facts it needs, and your client understands what will be built and signs with confidence.",
+    ),
+  },
+  detail: {
+    title: "How Architectural Drawings Are Used in Your Project",
+    html: p(
+      "At the beginning, simple plans help you to compare layouts. Walls move quickly, furniture shows whether a room works, and areas are listed for each option. We keep these drawings light, so changes take minutes. When you decide on one layout, it becomes the base for everything that follows, and nothing is drawn a second time.",
+      "For the permit, the set has to be complete and easy to review. Site plan, floor plans, elevations, sections, and area tables are arranged in the order your authority expects. We add door and window schedules, accessibility notes, and levels, based on the requirements that you or your local architect give us. Your licensed professional reviews and signs the drawings. If the authority asks for corrections, we make them quickly and mark what has changed, so the second round is short. If you work in Revit, our <a href=\"/services/revit-drafting-services\">Revit drafting team</a> can continue with the same project.",
+      "For construction, details become important. Wall build-ups, stairs, wet rooms, and roof edges are drawn at a larger scale with materials and dimensions. The builder sees every layer in the right order, and the site team can find each detail by its number on the plan.",
+    ),
+  },
+  offerings: {
+    title: "Architectural Drafting Services for Every Project Need",
+    items: [
+      { icon: "", title: "Floor Plans", text: "Dimensioned plans with walls, doors, windows, furniture, and room names. Areas are calculated, and every level follows the same grid, so stairs, shafts, and columns line up from the basement to the roof.", href: "", image: img("draw-floor-plan") },
+      { icon: "", title: "Elevations", text: "Facade drawings with heights, materials, openings, and levels that match the plans and sections.", href: "", image: img("draw-elevation") },
+      { icon: "", title: "Building Sections", text: "Cuts through the building that show floor heights, stairs, slabs, and the way the spaces connect.", href: "", image: img("draw-section") },
+      { icon: "", title: "Ceiling Plans", text: "Ceiling grids with lights, air outlets, and sprinklers in one drawing, so all trades can be checked together.", href: "", image: img("draw-ceiling") },
+      { icon: "", title: "Construction Details", text: "Walls, windows, stairs, and roof edges at a large scale, with every layer, material, and dimension.", href: "", image: img("draw-detail") },
+      { icon: "", title: "Site and Roof Plans", text: "Plot borders, access, parking, levels, and planting, plus roof plans with slopes and drains.", href: "", image: img("draw-site") },
+      { icon: "", title: "As-Built Drawings", text: "Existing buildings drawn from measurements, photos, or a laser scan, as a reliable base for renovation.", href: "/services/as-built-drawings", image: img("arch-plan") },
+      { icon: "", title: "2D to 3D Models", text: "Your plans turned into a 3D model for design checks, images, or a new set of drawings.", href: "/services/architectural-3d-modeling-services", image: img("arch-building") },
+    ],
+  },
+  reviews: { title: "What Clients Say About Our Drafting Work" },
+  industries: tradeIndustries("Buildings We Draw for Architects and Builders", "From a garden house to a shopping center, we prepare the sheets your type of building really needs."),
+  helper: { title: "Not Sure Which Drawings You Need?", text: "Send us your sketches or PDFs. We suggest a sheet list and reply with a clear quote within 24 hours." },
+  advantages: {
+    title: "What You Gain From Professional Drafting",
+    points: ["2D and 3D drawings with correct dimensions and clear notes", "Sheets that are ready for permits, tenders, and the site", "Fewer questions from builders and fewer delays", "A set where plans, sections, and details agree", "Organized files that your own team can keep using", "Extra drafting capacity without hiring"],
+  },
+  benefits: {
+    title: "Why Choose Us for Architectural Drafting?",
+    items: [
+      { icon: "users", title: "Drafters Who Understand Buildings", text: "Our team notices a door that opens the wrong way or a wall that stands on nothing. You hear about it before the drawing leaves our office." },
+      { icon: "clipboard", title: "Your Layers and Standards", text: "We follow your layer names, symbols, and title block, or prepare a clean standard for you." },
+      { icon: "folder", title: "Any Starting Point", text: "Hand sketches, photos, PDFs, and old paper plans are all welcome. We list what is missing." },
+      { icon: "clock", title: "Dates You Can Plan With", text: "The delivery date is part of the quote, and you receive first sheets early for a quick check." },
+      { icon: "check", title: "A Second Look at Every Sheet", text: "A different person checks dimensions, notes, and references before the set is sent to you." },
+    ],
+  },
+  process: {
+    title: "Our Architectural Drafting Process",
+    steps: [
+      { icon: "search", title: "File Review", text: "We read your sketches and files and send one list of open questions." },
+      { icon: "settings", title: "Standards and Sheet List", text: "Layers, scales, title block, and the number of sheets are agreed with you." },
+      { icon: "pencil", title: "Drafting", text: "Plans come first, then elevations, sections, schedules, and details." },
+      { icon: "check", title: "Checking", text: "Another drafter compares all sheets and corrects what does not agree." },
+      { icon: "send", title: "Comments and Delivery", text: "You mark up the set, we update it, and you receive DWG and PDF files." },
+    ],
+  },
+  coverage: { title: "Architectural Drafting for Projects Worldwide", html: p("We draft for architects, builders, and owners in many countries. Metric or imperial units, local paper sizes, and your own symbols are set up before we begin."), ...draftingPlace("Architectural drafting") },
+  projects: {
+    title: "Architectural Drafting Project Examples",
+    text: "These sample entries show how your own drafting projects will look here. Each card has room for a drawing, a short description, and four quick facts about the place, the size, the type of building, and the work.",
+    items: [
+      project("Family House Plans", "draw-floor-plan", "Example entry. Plans, elevations, and sections for a two-storey house, drawn from hand sketches and prepared for the permit.", "Vienna, Austria", "3,800 sq. ft.", "Residential", "Permit set"),
+      project("Apartment Building Facades", "draw-elevation", "Example entry. Four elevations with balconies, window types, and material notes, matched to the floor plans and the sections of the building.", "Toronto, Canada", "110,000 sq. ft.", "Residential", "Elevations"),
+      project("Office Renovation Set", "draw-ceiling", "Example entry. New partitions, ceilings, and doors for two office floors. The existing building was drawn first from site measurements, then the new layout was added on separate layers.", "London, UK", "28,000 sq. ft.", "Commercial", "As-built and new"),
+      project("Wall and Roof Details", "draw-detail", "Example entry. Thirty details for a school building, from foundation to roof edge, with materials and fixings.", "Oslo, Norway", "54,000 sq. ft.", "Education", "Detail set"),
+    ],
+  },
+  articles: { title: "Articles About Architectural Drafting", text: "Short articles about drawing standards, permit sets, and preparing files for an outside drafter. They help you to order the right drawings and to receive them faster." },
+  closing: { title: "Get a Quote for Your Architectural Drafting Project", text: "Send us your sketches, PDFs, or CAD files. We review them and reply with a sheet list, a fixed price, and a date within 24 hours." },
+  faqs: {
+    title: "Frequently Asked Questions About Architectural Drafting",
+    items: [
+      { question: "What are architectural drafting services?", answer: "We prepare the technical drawings of a building from your design. This can be a single floor plan or a full set with plans, elevations, sections, details, and schedules. The drawings show sizes, materials, and levels, so that your client can approve them, your authority can review them, and your builder can work from them." },
+      { question: "Which drawings can you prepare?", answer: "Floor plans, elevations, sections, ceiling plans, details, site plans, roof plans, schedules, and as-built drawings." },
+      { question: "What do you need to begin?", answer: "A sketch with main dimensions is often enough. PDFs, DWG files, and photos help as well." },
+      { question: "Do you follow our drawing standard?", answer: "Yes. Send us your template and layer list, and we will use them." },
+      { question: "Can you turn 2D drawings into a 3D model?", answer: "Yes. The model can be used for checks, images, and new drawings." },
+      { question: "Do you prepare drawings for permits?", answer: "Yes. A licensed professional in your area reviews and signs them." },
+      { question: "Which file formats do you deliver?", answer: "DWG and PDF as standard. RVT, DXF, and IFC are possible." },
+      { question: "How fast can you deliver?", answer: "Single plans often take a few days. You receive an exact date with your quote." },
+    ],
+  },
+  start: { title: "Ready to Turn Your Sketches Into Drawings?", text: "Tell us about your building and the sheets you need. We answer your questions and send a clear quote within one working day.\n\nOne sketch is enough to begin.", image: img("draw-section") },
+});
+
+const mechanicalDrafting = build({
+  hero: {
+    title: "Mechanical Drafting Services for HVAC Layouts, Piping, and Equipment Drawings",
+    text: "We prepare 2D and 3D CAD drawings for heating, cooling, and ventilation systems. Contractors and engineers receive layouts with sizes, heights, and notes that can be used in the workshop and on site.",
+    points: ["Duct and pipe layouts with sizes, levels, and equipment tags", "Shop drawings and assembly details for fabrication", "Drafting from markups, PDFs, DWG files, or your Revit model"],
+    inputs: [],
+    image: img("draw-duct"),
+  },
+  clients,
+  intro: {
+    title: "HVAC Drafting for Busy Teams",
+    text: "Engineers should spend their time on design, not on line weights. We take your calculations, sketches, and markups and turn them into clear mechanical drawings. Ducts are shown with their real width, pipes carry size and flow direction, and every unit has a tag that matches the schedule. If two drawings do not agree, you hear about it before we continue.\n\nMechanical contractors use our drawings for prices, fabrication, and installation. You can order one plant room, a few missing sections, or the complete set for a building. We follow your layers and symbols, and we keep every revision with its date, so your crew always works with the right sheet.",
+  },
+  second: {
+    title: "One Standard on Every Sheet",
+    html: p(
+      "Large projects are often drawn by several people. Symbols change, text has three different sizes, and a supply duct is blue on one sheet and green on the next. This looks like a small thing, but it causes mistakes. We work with one fixed standard, so each sheet can be read in the same way from the first floor to the roof.",
+      "The same order helps you later. When a design change comes, the right layer is found at once and the update takes minutes. When the building is finished, the owner receives files that still make sense after ten years.",
+    ),
+  },
+  detail: {
+    title: "How Mechanical Drawings Support Your Project",
+    html: p(
+      "During design, layouts show where the main routes run and how much space they need. Plant rooms are drawn with service zones around each unit, so doors, pumps, and filters can be reached. Sections through corridors and shafts show early whether ducts, pipes, and trays fit above the ceiling, while there is still time to move a wall.",
+      "For tender and permit, the set has to be complete. Duct and pipe plans, schematics, equipment schedules, and legends are arranged in a clear order. Contractors can measure lengths and count parts, so their prices are based on the same facts. If you need a coordinated 3D model as well, our <a href=\"/services/mechanical-bim-services\">mechanical BIM team</a> can build it from the same drawings and check it against the other trades.",
+      "For fabrication and installation, we go into detail. Duct parts, flanges, hangers, and pipe spools are drawn with dimensions and parts lists. The workshop can cut and join without calling the office, and the crew on site finds each part by its number. After installation, we add the confirmed changes and prepare as-built drawings for the maintenance team.",
+    ),
+  },
+  offerings: {
+    title: "Mechanical Drafting Services for Every Project Need",
+    items: [
+      { icon: "", title: "HVAC Layouts and Ducts", text: "Supply, return, and exhaust ducts with sizes, air volumes, dampers, and outlets. Plans and sections belong together, so heights are clear and other trades can see which space is taken.", href: "", image: img("draw-duct") },
+      { icon: "", title: "Mechanical Piping", text: "Heating, cooling, steam, and refrigerant pipes with sizes, valves, slopes, and supports, as plans or isometric views.", href: "", image: img("draw-isometric") },
+      { icon: "", title: "Equipment and Plant Rooms", text: "Layouts for chillers, boilers, pumps, and air handling units with foundations, connections, and service space.", href: "", image: img("draw-equipment") },
+      { icon: "", title: "Shop and Fabrication Drawings", text: "Duct parts, pipe spools, and supports with dimensions, materials, and parts lists for your workshop.", href: "/services/shop-drawings-services", image: img("mech-sheet") },
+      { icon: "", title: "Sections and Details", text: "Corridors, shafts, hangers, and connections drawn at a larger scale, so difficult places can be built without guessing.", href: "", image: img("draw-section") },
+      { icon: "", title: "As-Built Drawings", text: "The installed system drawn from site markups or scans, with tags and valve numbers for maintenance.", href: "/services/as-built-drawings", image: img("mep-scan") },
+      { icon: "", title: "2D to 3D Conversion", text: "Mechanical plans turned into a 3D model for coordination, sections, and quantities.", href: "/services/mechanical-bim-services", image: img("mep-duct") },
+    ],
+  },
+  industries: tradeIndustries("Buildings We Draw HVAC Systems For", "Each building moves air and water in its own way. We prepare the layouts, sections, and schedules that fit your project."),
+  helper: { title: "Not Sure Which Drawings You Need?", text: "Send us your sketches or DWG files. We suggest a sheet list and reply with a clear quote within 24 hours." },
+  advantages: {
+    title: "What You Gain From Mechanical Drafting",
+    points: ["Clear 2D and 3D drawings for ducts, pipes, and equipment", "Sizes, heights, and tags that match the schedules", "Fewer questions from the workshop and the site", "Complete sets for tender, permit, and installation", "Organized files for later maintenance", "More time for your engineers"],
+  },
+  benefits: {
+    title: "Why Choose Us for Mechanical Drafting?",
+    items: [
+      { icon: "users", title: "Drafters With HVAC Knowledge", text: "We know how a duct is joined and why a filter needs space in front of it. Our drawings show systems that can be built and serviced." },
+      { icon: "clipboard", title: "Codes and Symbols You Use", text: "Your engineer names the standard. We set up symbols, duct classes, and notes to match it." },
+      { icon: "folder", title: "All Common File Types", text: "We draft from paper, PDF, DWG, and RVT files, and we deliver in the format your partners ask for, including older DWG versions." },
+      { icon: "clock", title: "Help for Tight Deadlines", text: "Urgent areas can be drawn first. You receive finished sheets step by step and do not have to wait for the full set." },
+      { icon: "check", title: "Checked Before Delivery", text: "A second drafter compares sizes, tags, and schedules. You receive a short list with the points that still need an answer from your side." },
+      { icon: "settings", title: "The Right Software", text: "AutoCAD and AutoCAD MEP for 2D drawings, Revit for models, and Navisworks when systems have to be coordinated. If your office uses another program, tell us. We check whether we can work in it or exchange files through IFC and DWG without losing information." },
+    ],
+  },
+  process: {
+    title: "Our Mechanical Drafting Process",
+    steps: [
+      { icon: "search", title: "File Review", text: "We read layouts, calculations, and equipment data and send one list of questions." },
+      { icon: "settings", title: "Standards and Scope", text: "Layers, symbols, scales, and the sheet list are agreed, together with the price and date." },
+      { icon: "pencil", title: "Drafting the Systems", text: "Main ducts and plant rooms come first, then branches, pipes, sections, and schedules." },
+      { icon: "check", title: "Checking the Set", text: "Sizes, tags, and heights are compared on every sheet by a second person." },
+      { icon: "send", title: "Comments and Delivery", text: "We work through your markups and send the final DWG and PDF files." },
+    ],
+  },
+  coverage: { title: "Mechanical Drafting for Teams in Many Countries", html: p("We draft online for contractors and engineers. Units, duct standards, and symbols are prepared for your country before the first sheet is drawn."), ...draftingPlace("Mechanical drafting") },
+  projects: {
+    title: "Mechanical Drafting Project Examples",
+    text: "These sample entries show how your own HVAC drawings will be presented here. Each card has room for a drawing, a short text, and four quick facts about the project.",
+    items: [
+      project("Office Floor Duct Layouts", "draw-duct", "Example entry. Supply and return ducts for six office floors with sections through the corridors and an air outlet schedule.", "Chicago, USA", "120,000 sq. ft.", "Commercial", "HVAC layouts"),
+      project("Hotel Plant Room", "draw-equipment", "Example entry. Chillers, pumps, and headers for a hotel, drawn with foundations, connections, and service zones around each machine in the room.", "Dubai, UAE", "9,500 sq. ft.", "Hospitality", "Equipment layout"),
+      project("Hospital Piping Isometrics", "draw-isometric", "Example entry. Isometric views for heating and cooling pipes, with valves, supports, and parts lists, sorted by floor so the workshop could prepare each delivery in the right order.", "Munich, Germany", "140,000 sq. ft.", "Healthcare", "Pipe spools"),
+      project("Warehouse Ventilation", "mech-sheet", "Example entry. Large exhaust ducts and roof fans for a logistics hall, coordinated with steel beams and sprinklers.", "Leeds, UK", "310,000 sq. ft.", "Industrial", "Shop drawings"),
+    ],
+  },
+  articles: { title: "Articles About Mechanical Drafting", text: "Short articles about HVAC layouts, shop drawings, and drawing standards. They are written for people who plan, price, or install mechanical systems." },
+  closing: { title: "Get a Quote for Your Mechanical Drafting Project", text: "Send us your sketches, DWG files, or current model. We confirm the sheets, the standards, and the delivery date, and reply within 24 hours." },
+  faqs: {
+    title: "Frequently Asked Questions About Mechanical Drafting",
+    items: [
+      { question: "What are mechanical drafting services?", answer: "We prepare the technical drawings for heating, cooling, and ventilation systems. They show ducts, pipes, and equipment with sizes, heights, and notes. Engineers use them to explain the design, contractors use them for prices and installation, and workshops use them for fabrication. The design and the calculations come from your engineer." },
+      { question: "Which mechanical drawings can you prepare?", answer: "Duct layouts, piping plans, isometric views, plant rooms, schematics, sections, shop drawings, and as-built drawings." },
+      { question: "What do you need to begin?", answer: "Markups or sketches, the building plans, and the equipment data. We list anything that is missing." },
+      { question: "Which standards do you follow?", answer: "The ones your engineer names, together with your own layers and symbols." },
+      { question: "Can you turn mechanical drawings into a 3D model?", answer: "Yes. We build the model in Revit and can check it for conflicts." },
+      { question: "Which files do you deliver?", answer: "DWG and PDF as standard, and RVT or IFC when you need a model." },
+      { question: "How long does it take?", answer: "A single layout can take a day or two, a full building several weeks. The date is part of your quote." },
+      { question: "Do you calculate air volumes or loads?", answer: "No. Your engineer provides them, and we show them on the drawings." },
+    ],
+  },
+  start: { title: "Ready to Begin Your Mechanical Drawings?", text: "Tell us which systems you need and when the drawings are due. We suggest a sheet list and send a clear quote within one working day.\n\nA few markups are enough to begin.", image: img("draw-equipment") },
+});
+
+const electricalDrafting = build({
+  hero: {
+    title: "Electrical Drafting Services for Power, Lighting, and Control Drawings",
+    text: "We prepare clear 2D and 3D electrical drawings for buildings and industrial systems. Engineers, contractors, and panel builders receive sheets that show every circuit, route, and device.",
+    points: ["Single-line diagrams, panel schedules, and wiring drawings", "Lighting, power, and cable tray layouts with heights and dimensions", "Drafting from sketches, PDFs, DWG files, or markups"],
+    inputs: [],
+    image: img("draw-single-line"),
+  },
+  clients,
+  intro: {
+    title: "Electrical Drawings Without Gaps",
+    text: "In an electrical set, every sheet depends on another one. The lighting plan names a circuit, the circuit belongs to a panel, and the panel appears in the single-line diagram. If one name is wrong, the electrician loses time. We check these connections while we draw, so plans, schedules, and diagrams tell the same story.\n\nWe work for electrical engineers, contractors, and panel builders. You send sketches, load lists, or marked-up PDFs. We draw the sheets with your symbols and your layers, and we keep a list of every open point. You can order one floor, one control panel, or the complete package for a building. Changes are normal in electrical work, so each revision receives a number, a date, and a short note that tells your crew what is new.",
+  },
+  second: {
+    title: "Why Precise Electrical Drawings Matter",
+    html: p(
+      "Electricians have to find the right cable among hundreds. A clear drawing shows where it begins, where it ends, and which way it takes. This makes the work quicker, and it also makes it safer, because nobody has to guess what is connected to a switch.",
+      "The drawings stay useful for years. When a panel is extended or a fault has to be found, a correct set saves hours. Owners who receive organized files can plan maintenance and later changes without opening every ceiling in the building.",
+    ),
+  },
+  detail: {
+    title: "How Electrical Drawings Support Your Project",
+    html: p(
+      "In the design phase, single-line diagrams and load lists give the overview. We draw supply, transformers, switchboards, and main feeders in a clear order, so the engineer can check the idea quickly. Room layouts show where panels stand, how far doors open, and where cables enter. When the concept changes, only a few sheets have to be updated.",
+      "For tender and installation, the layouts follow. Lighting plans show fixtures, switches, and circuits. Power plans show sockets, floor boxes, and connections for machines. Tray and conduit plans show routes with heights and sizes. Every device carries the name of its circuit, and the panel schedules are compared with the plans, so the numbers agree. If other trades are modeled in 3D, our <a href=\"/services/electrical-bim-services\">electrical BIM team</a> can coordinate your trays with ducts, pipes, and beams.",
+      "For panel builders, we prepare control drawings with circuit diagrams, terminal plans, and front views. Parts lists are taken from the drawing, and wires are numbered in one system. After the installation, we add the confirmed changes from site and deliver as-built drawings. Your maintenance team then knows what is behind every cover, and a later extension begins with correct information instead of a long search.",
+    ),
+  },
+  offerings: {
+    title: "Electrical Drafting Services for Every Project Need",
+    items: [
+      { icon: "", title: "Power Distribution", text: "Single-line diagrams, switchboards, feeders, and panel schedules, drawn in a clear order with ratings and cable sizes from your engineer. Names match on every sheet.", href: "", image: img("draw-single-line") },
+      { icon: "", title: "Lighting Plans", text: "Fixtures, switches, sensors, and emergency lights with circuits and mounting heights, matched to the ceiling plan.", href: "", image: img("draw-lighting") },
+      { icon: "", title: "Cable Trays and Conduits", text: "Routes with sizes, heights, bends, and supports, plus sections through corridors and shafts.", href: "", image: img("draw-tray") },
+      { icon: "", title: "Equipment Layouts", text: "Electrical rooms with panels, transformers, and generators, including door swings and clear distances.", href: "", image: img("elec-sheet") },
+      { icon: "", title: "Control Panels and Schematics", text: "Circuit diagrams, terminal plans, and panel fronts with wire numbers and parts lists.", href: "", image: img("draw-panel") },
+      { icon: "", title: "Shop Drawings", text: "Dimensioned layouts and details your crew and your workshop can use directly.", href: "/services/shop-drawings-services", image: img("elec-lighting") },
+      { icon: "", title: "As-Built Drawings", text: "The finished installation drawn from site markups, with circuits, routes, and panel names.", href: "/services/as-built-drawings", image: img("mep-scan") },
+    ],
+  },
+  industries: tradeIndustries("Buildings We Draw Electrical Systems For", "From a single shop to a factory, we prepare the diagrams, layouts, and schedules that your project and your operator need."),
+  helper: { title: "Not Sure Which Drawings You Need?", text: "Send us your diagrams or sketches. We suggest a sheet list and reply with a clear quote within 24 hours." },
+  advantages: {
+    title: "What You Gain From Electrical Drafting",
+    points: ["Plans, diagrams, and schedules that use the same names", "Clear routes, heights, and dimensions for your crew", "Drawings that help with permits and inspections", "Fewer mistakes during installation", "Simple updates when the design changes", "Reliable files for maintenance and extensions"],
+  },
+  benefits: {
+    title: "Why Choose Us for Electrical Drafting?",
+    items: [
+      { icon: "users", title: "Drafters Who Read Diagrams", text: "Our team understands how a circuit works, so missing protection or a double name is noticed while we draw." },
+      { icon: "clipboard", title: "Symbols and Codes You Need", text: "IEC, ANSI, or your own symbols: we set them up once and use them on every sheet." },
+      { icon: "folder", title: "Any Starting Point", text: "Paper markups, photos of old panels, PDFs, and DWG files can all be used." },
+      { icon: "clock", title: "Quick Corrections", text: "Small changes are often returned the same day, and urgent floors can be moved to the front." },
+      { icon: "check", title: "Names Checked Twice", text: "Circuits, panels, and schedules are compared by a second person before delivery." },
+    ],
+  },
+  process: {
+    title: "Our Electrical Drafting Process",
+    steps: [
+      { icon: "search", title: "File Review", text: "We read diagrams, load lists, and plans and collect all open questions." },
+      { icon: "settings", title: "Standards and Scope", text: "Symbols, layers, names, and the sheet list are agreed with you." },
+      { icon: "pencil", title: "Drafting", text: "Diagrams come first, then layouts, schedules, and details." },
+      { icon: "check", title: "Checking", text: "Circuits, panels, and devices are compared on every sheet." },
+      { icon: "send", title: "Comments and Delivery", text: "We include your markups and send DWG and PDF files." },
+    ],
+  },
+  coverage: { title: "Electrical Drafting for Teams in Many Countries", html: p("We draft online for engineers, contractors, and panel builders. Symbols, voltages, and paper sizes follow your local practice and your engineer's design."), ...draftingPlace("Electrical drafting") },
+  projects: {
+    title: "Electrical Drafting Project Examples",
+    text: "These sample entries show how your own electrical drawings will look here, with a picture, a short text, and four quick facts about the project.",
+    items: [
+      project("Office Lighting Plans", "draw-lighting", "Example entry. Lighting and switching plans for four office floors, with circuits, fixture schedule, and emergency lights.", "Toronto, Canada", "86,000 sq. ft.", "Commercial", "Lighting plans"),
+      project("Factory Power Supply", "draw-single-line", "Example entry. Single-line diagram, switchboard layout, and panel schedules for a production hall with a backup generator and space for later machines.", "Warsaw, Poland", "210,000 sq. ft.", "Industrial", "Power diagrams"),
+      project("Pump Control Panel", "draw-panel", "Example entry. Circuit diagrams, terminal plan, and panel front for a water pumping station. Wire numbers and the parts list were taken from the drawing, so the panel builder could order at once.", "Lyon, France", "Two panels", "Public works", "Control drawings"),
+      project("Hospital Cable Routes", "draw-tray", "Example entry. Cable tray plans and corridor sections for one hospital wing, with heights that leave room for ducts and pipes.", "London, UK", "74,000 sq. ft.", "Healthcare", "Tray layouts"),
+    ],
+  },
+  articles: { title: "Articles About Electrical Drafting", text: "Short articles about diagrams, layouts, and coordination with other trades. They help engineers and contractors to prepare better files and avoid mistakes." },
+  closing: { title: "Get a Quote for Your Electrical Drafting Project", text: "Send us your diagrams, panel schedules, DWG files, or sketches. We confirm the sheets, the symbols, and the delivery date, and reply within 24 hours." },
+  faqs: {
+    title: "Frequently Asked Questions About Electrical Drafting",
+    items: [
+      { question: "What are electrical drafting services?", answer: "We prepare the technical drawings of electrical systems: diagrams, plans, schedules, and details. They show power, lighting, trays, and control circuits with clear names and sizes. Your engineer provides the design, and our drawings make it readable for the contractor, the panel builder, and the maintenance team." },
+      { question: "Which electrical drawings can you prepare?", answer: "Single-line diagrams, lighting and power plans, tray layouts, panel schedules, circuit diagrams, and as-built drawings." },
+      { question: "What do you need to begin?", answer: "Sketches or markups, load lists, and the building plans. We list what is missing." },
+      { question: "Which symbols and standards do you use?", answer: "IEC, ANSI, or your own office standard. Your engineer decides." },
+      { question: "Can you turn 2D drawings into a 3D model?", answer: "Yes. Trays, panels, and fixtures can be modeled in Revit." },
+      { question: "Which files do you deliver?", answer: "DWG and PDF as standard, other formats on request." },
+      { question: "How long does it take?", answer: "Small sets take a few days. You receive an exact date with the quote." },
+      { question: "Do you size cables or breakers?", answer: "No. Your engineer does this. We show the approved values on the drawings." },
+    ],
+  },
+  start: { title: "Ready to Begin Your Electrical Drawings?", text: "Tell us which diagrams and layouts you need and when they are due. We suggest a sheet list and send a clear quote within one working day.", image: img("draw-single-line") },
+});
+
+const plumbingDrafting = build({
+  hero: {
+    title: "Plumbing Drafting Services for Water, Drainage, and Riser Drawings",
+    text: "We prepare plumbing plans, riser diagrams, and isometric views for homes, towers, and public buildings. Contractors and engineers receive drawings with sizes, slopes, and levels that are easy to follow.",
+    points: ["Water, waste, vent, and rainwater systems on clear sheets", "Riser diagrams and isometric views with sizes and parts", "Drafting from sketches, fixture lists, PDFs, or DWG files"],
+    inputs: [],
+    image: img("draw-plumbing"),
+  },
+  clients,
+  intro: {
+    title: "Plumbing Drawings Made for the Crew",
+    text: "A plumber needs short answers. Which pipe is it, what size, how high, and in which direction does it fall? We draw plumbing plans that give these answers without a search. Cold, hot, and waste lines have their own style, slopes are written next to the pipe, and every fixture carries the tag from the schedule.\n\nWe work for plumbing contractors, engineers, and builders. You send sketches, fixture lists, or marked-up plans, and we prepare the sheets with your layers and symbols. You can order one bathroom group or the plumbing of a complete building.",
+  },
+  second: {
+    title: "Why Clear Plumbing Drawings Pay Off",
+    html: p(
+      "Water finds every mistake. A drain with too little slope or a missing cleanout causes trouble for years, and repairs behind tiles are expensive. Correct drawings show slopes, levels, and access points before the first wall is closed.",
+      "They also help with prices and permits. Quantities can be counted, the authority finds the riser diagram where it expects it, and the concrete team knows the exact place of each sleeve.",
+    ),
+  },
+  detail: {
+    title: "How Plumbing Drawings Support Your Project",
+    html: p(
+      "During design, we place risers, main lines, and fixtures and check the long drainage routes with their slope. If a line becomes too low, you see it while walls and shafts can still move. Simple schematics help the engineer to explain the system to the architect and the owner.",
+      "For the permit and the installation, the set becomes complete. Floor plans show every pipe with size and height. Riser diagrams show how the floors are connected, with vents, cleanouts, and valves. Isometric views show bathrooms and pump rooms in a way that is easy to build, and parts lists help with orders. Sleeve plans go to the concrete team in good time. If you want to check the pipes against beams and ducts in 3D, our <a href=\"/services/plumbing-bim-services\">plumbing BIM team</a> can build the model from the same drawings. At the end, the confirmed changes are added, and the owner receives as-built drawings with valve names and locations for later repairs.",
+    ),
+  },
+  offerings: {
+    title: "Plumbing Drafting Services for Every Project Need",
+    text: "Order single sheets or a full plumbing set. Sizes and slopes come from your engineer, symbols and layers from your standard, and all drawings are checked against each other.",
+    items: [
+      { icon: "", title: "Plumbing Floor Plans", text: "Water and waste pipes with sizes, heights, slopes, and fixture tags on every floor, matched to walls, shafts, and ceilings of the building.", href: "", image: img("draw-plumbing") },
+      { icon: "", title: "Riser Diagrams", text: "Vertical schematics with stacks, vents, valves, and cleanouts, so the whole system can be understood at a glance.", href: "", image: img("draw-riser") },
+      { icon: "", title: "Isometric Drawings", text: "Three-dimensional pipe views with lengths, fittings, and parts lists for bathrooms, risers, and pump rooms.", href: "", image: img("draw-isometric") },
+      { icon: "", title: "Drainage and Sewer Plans", text: "Pipes below the slab and outside the building with manholes, levels, and slopes to the connection point.", href: "", image: img("draw-drainage") },
+      { icon: "", title: "Equipment and Details", text: "Pump rooms, tanks, heaters, and supports with connections and service space.", href: "", image: img("draw-equipment") },
+      { icon: "", title: "As-Built Drawings", text: "The installed pipes drawn from site markups or scans, with valve names for the maintenance team.", href: "/services/as-built-drawings", image: img("plumb-sheet") },
+    ],
+  },
+  helper: { title: "Not Sure Which Plumbing Drawings You Need?", text: "Send us your fixture list, a sketch, or a PDF. We suggest the right sheets and reply with a clear quote within 24 hours." },
+  industries: tradeIndustries("Buildings We Draw Plumbing Systems For", "Bathrooms, kitchens, laboratories, and laundries all have their own rules. We prepare the sheets that fit your building."),
+  advantages: {
+    title: "What You Gain From Plumbing Drafting",
+    points: ["Plans with sizes, heights, and slopes on every pipe", "Riser diagrams that match the floor plans", "Sleeve positions before the concrete is poured", "Fewer questions on site", "Parts lists that help with orders", "Useful records for later repairs"],
+  },
+  benefits: {
+    title: "Why Choose Us for Plumbing Drafting?",
+    items: [
+      { icon: "users", title: "Drafters Who Know Pipework", text: "We think about slope, access, and the place where the cleanout has to be, not only about lines on a plan." },
+      { icon: "clipboard", title: "Codes Named by Your Engineer", text: "We follow the standard given for your project and show the required notes." },
+      { icon: "folder", title: "Simple Inputs Are Enough", text: "A fixture list and a marked-up plan are enough to prepare a first sheet." },
+      { icon: "clock", title: "Sheets When You Need Them", text: "Sleeve plans and underground pipes can be delivered first, because the site needs them first." },
+      { icon: "check", title: "Plans and Risers Compared", text: "A second person checks that sizes and names agree on all sheets." },
+    ],
+  },
+  process: {
+    title: "Our Plumbing Drafting Process",
+    steps: [
+      { icon: "search", title: "File Review", text: "We read plans, fixture lists, and notes and send our questions." },
+      { icon: "settings", title: "Standards and Scope", text: "Symbols, pipe styles, and the sheet list are agreed." },
+      { icon: "pencil", title: "Drafting", text: "Waste lines and risers first, then water pipes and details." },
+      { icon: "check", title: "Checking", text: "Slopes, sizes, and names are compared on all sheets." },
+      { icon: "send", title: "Comments and Delivery", text: "We include your markups and send the files." },
+    ],
+  },
+  coverage: { title: "Plumbing Drafting for Projects Worldwide", html: p("We draft online for plumbing contractors, engineers, and builders. Pipe sizes, materials, and symbols are shown in the way your country and your engineer require."), ...draftingPlace("Plumbing drafting") },
+  projects: {
+    title: "Plumbing Drafting Project Examples",
+    text: "These sample entries show how your own plumbing drawings will look here. Each card has room for a drawing, a short description, and four quick facts that tell visitors what was done and how large the project was.",
+    items: [
+      project("Apartment Riser Diagrams", "draw-riser", "Example entry. Water, waste, and vent risers for a residential building, drawn together with the plans of all floors.", "Toronto, Canada", "110,000 sq. ft.", "Residential", "Riser diagrams"),
+      project("Hotel Bathroom Plans", "draw-plumbing", "Example entry. Plans and isometric views for three bathroom types that repeat through the hotel, with parts lists for prefabrication.", "Lisbon, Portugal", "150,000 sq. ft.", "Hospitality", "Plans and isometrics"),
+      project("School Drainage", "draw-drainage", "Example entry. Underground drainage with manholes, levels, and slopes up to the public sewer. Sleeve drawings were delivered first.", "Dublin, Ireland", "64,000 sq. ft.", "Education", "Drainage plans"),
+      project("Pump Room Piping", "draw-isometric", "Example entry. Isometric drawings for pumps, valves, and headers, with dimensions and supports.", "Hamburg, Germany", "2,400 sq. ft.", "Industrial", "Isometrics"),
+    ],
+  },
+  articles: { title: "Articles About Plumbing Drafting", text: "Short articles about riser diagrams, slopes, sleeves, and permit drawings. They help contractors and engineers to prepare clear information for the site." },
+  closing: { title: "Get a Quote for Your Plumbing Drafting Project", text: "Send us your fixture list, plumbing sketches, PDFs, or CAD files. We confirm the sheets, the standards, and the date, and reply within 24 hours." },
+  faqs: {
+    title: "Frequently Asked Questions About Plumbing Drafting",
+    items: [
+      { question: "What are plumbing drafting services?", answer: "We prepare drawings for water supply, drainage, vents, and rainwater. They show pipes, fixtures, and equipment with sizes, slopes, and levels. Your engineer provides the design. Our drawings are used for permits, prices, installation, and later maintenance." },
+      { question: "Which plumbing drawings can you prepare?", answer: "Floor plans, riser diagrams, isometric views, drainage plans, details, and as-built drawings." },
+      { question: "What do you need to begin?", answer: "The building plans, a fixture list, and your sketch or markup." },
+      { question: "Which plumbing codes do you follow?", answer: "The code your engineer names for the project." },
+      { question: "Can you draw isometrics for prefabrication?", answer: "Yes, with lengths, fittings, and parts lists." },
+      { question: "Which files do you deliver?", answer: "DWG and PDF as standard, and RVT when you need a model." },
+      { question: "How long does it take?", answer: "Small sets take a few days. The date is part of your quote." },
+      { question: "Do you size the pipes?", answer: "No. We show the sizes that your engineer has approved." },
+    ],
+  },
+  start: { title: "Ready to Begin Your Plumbing Drawings?", text: "Tell us which systems you need and when the drawings are due. We suggest a sheet list and send a clear quote within one working day.", image: img("draw-riser") },
+});
+
+const shopDrawings = build({
+  hero: {
+    eyebrow: "Drawings for workshop and site",
+    title: "Shop Drawing Services for Fabrication, Installation, and Every Building Trade",
+    text: "We prepare detailed shop drawings for contractors, fabricators, and suppliers. Dimensions, materials, connections, and parts lists are complete, so your workshop can produce and your crew can install without waiting for answers.",
+    inputsLabel: "Shop drawings for these trades",
+    inputs: ["Structural steel", "Concrete and rebar", "HVAC", "Electrical", "Plumbing", "Fire protection", "Millwork"],
+    image: img("draw-rebar"),
+  },
+  clients,
+  intro: {
+    title: "Shop Drawings That Connect Design and Production",
+    text: "Design drawings explain what a building should be. Shop drawings explain how each part is made. They show cuts, holes, joints, materials, and tolerances, and they are the last check before money is spent on production.\n\nWe read the approved design, compare it with your products and your way of working, and prepare sheets for each trade. Where the design leaves a question open, we ask before we draw.\n\nEvery package is checked for dimensions, revisions, and conflicts with other trades. You receive clean PDF and DWG files for approval, and after the comments are included, a final set for your workshop.",
+    image: img("draw-isometric"),
+  },
+  offerings: {
+    label: "What we do",
+    title: "Shop Drawings for Every Trade",
+    text: "Order one trade or combine several. All sheets follow the same numbering and the same standard, so approvals, deliveries, and installation stay easy to follow.",
+    items: [
+      { icon: "building", title: "Structural Shop Drawings", text: "Steel assemblies, connections, reinforcement, and precast parts with marks and lists.", href: "/services/structural-bim-modeling", image: "" },
+      { icon: "settings", title: "Mechanical Shop Drawings", text: "Ducts, pipe spools, hangers, and equipment connections with sizes, levels, and parts lists for fabrication.", href: "/services/mechanical-drafting-services", image: "" },
+      { icon: "zap", title: "Electrical Shop Drawings", text: "Tray and conduit layouts, electrical rooms, and panel details with dimensions, supports, and clear distances.", href: "/services/electrical-drafting-services", image: "" },
+      { icon: "droplet", title: "Plumbing Shop Drawings", text: "Water and waste pipes with slopes, sleeves, isometric views, and fitting lists.", href: "/services/plumbing-drafting-services", image: "" },
+      { icon: "shield", title: "Fire Protection Shop Drawings", text: "Sprinkler mains, branches, and heads with pipe lengths, hangers, and levels.", href: "", image: "" },
+      { icon: "home", title: "Millwork and Casework Drawings", text: "Cabinets, counters, and wall panels with joints, materials, and hardware.", href: "", image: "" },
+    ],
+  },
+  helper: { title: "Not Sure Which Service Your Project Needs?", text: "Send us your design drawings, specifications, or a short description. We tell you which shop drawings are required and send a detailed quote within 24 hours." },
+  detailing: {
+    label: "Why us",
+    title: "Why Teams Order Their Shop Drawings Here",
+    html: "",
+    image: img("draw-millwork"),
+    points: [
+      "We read the complete design first, so contradictions are found before production begins.",
+      "Each trade is drawn by people who know its materials, tools, and typical connections.",
+      "Drawings are compared with the other trades, so parts fit together on site and not only on paper.",
+      "Marks, parts lists, and revisions follow one clear system that your workshop can trust.",
+      "Comments from the approval are collected in one list and answered point by point.",
+      "Urgent areas can be drawn first, so production and deliveries stay on schedule.",
+    ],
+  },
+  industries: {
+    label: "Sectors",
+    title: "Projects We Prepare Shop Drawings For",
+    items: [{ icon: "home", title: "Residential" }, { icon: "clipboard", title: "Education" }, { icon: "building", title: "Commercial" }, { icon: "key", title: "Hotels" }, { icon: "shield", title: "Medical" }, { icon: "factory", title: "Industrial" }],
+  },
+  coverage: { title: "Shop Drawings for Contractors in Many Countries", html: p("We work online with contractors, fabricators, and suppliers. Units, material grades, and drawing standards are set up for the country where the parts are made and installed."), ...draftingPlace("The work on your shop drawings") },
+  banner: { title: "Have a Design Ready for Shop Drawings?", text: "Send your design drawings and specifications. We confirm the trades, the sheets, and the dates, then reply with a clear quote within 24 hours." },
+  projects: {
+    title: "Shop Drawing Project Examples",
+    text: "These sample entries show how your own shop drawings will look here, with a picture, a short text, and four quick facts about each project.",
+    items: [
+      project("Concrete Beam Reinforcement", "draw-rebar", "Example entry. Reinforcement drawings and bending schedules for the beams of an office building, delivered floor by floor.", "Chicago, USA", "140,000 sq. ft.", "Commercial", "Rebar drawings"),
+      project("Hotel Reception Millwork", "draw-millwork", "Example entry. Reception desk, wall panels, and bar with joints, material list, and hardware, prepared for the joiner and the interior designer.", "Dubai, UAE", "6,200 sq. ft.", "Hospitality", "Millwork drawings"),
+      project("Warehouse Sprinkler System", "draw-sprinkler", "Example entry. Sprinkler mains and branches with lengths, hangers, and levels. The layout was checked against lights and steel beams before the pipes were cut.", "Leeds, UK", "310,000 sq. ft.", "Industrial", "Fire protection"),
+      project("Hospital Duct Package", "draw-duct", "Example entry. Duct parts and hanger plans for two hospital floors, sorted by delivery so each area could be installed in one step.", "Munich, Germany", "88,000 sq. ft.", "Healthcare", "HVAC shop drawings"),
+    ],
+  },
+  articles: { title: "Articles About Shop Drawings", text: "Short articles about approvals, revisions, and drawings for different trades, written for contractors and fabricators." },
+  closing: { title: "Tell Us Which Shop Drawings You Need", text: "Send us your design drawings, the trade, and your production date. We check the files and reply with a sheet list, a fixed price, and a delivery date within 24 hours." },
+});
+
+type Exact = { category?: string; title: string; excerpt: string; seo_title: string; seo_description: string; image: string; design: number; content: ServiceContent };
 const entry = (design: number, title: string, excerpt: string, seo_title: string, seo_description: string, content: ServiceContent): Exact => ({ design, title, excerpt, seo_title, seo_description, image: content.hero.image, content });
 
 /** Key: address of the service. */
@@ -907,4 +1437,10 @@ export const exactServices: Record<string, Exact> = {
   "mechanical-bim-services": entry(9, "Mechanical BIM Services", "HVAC duct, piping, and equipment models with clash checks, shop drawings, and spool sheets.", "Mechanical BIM Services | HVAC Modeling and Coordination", "Mechanical BIM services for contractors and engineers. HVAC duct and piping models in Revit, clash detection, and shop drawings. Free quote in 24 hours.", mechanicalBim),
   "electrical-bim-services": entry(9, "Electrical BIM Services", "Cable tray, power, and lighting models in Revit, coordinated with all other trades.", "Electrical BIM Services | Cable Tray and Lighting Models", "Electrical BIM services for contractors and engineers. Cable trays, conduits, power, and lighting in Revit with layout drawings. Free quote in 24 hours.", electricalBim),
   "plumbing-bim-services": entry(9, "Plumbing BIM Services", "Water, waste, and rainwater pipe models with real slopes, sleeve plans, and spool sheets.", "Plumbing BIM Services | Revit Pipe Modeling", "Plumbing BIM services for contractors and engineers. Water and drainage models in Revit with slopes, sleeve plans, and spool sheets. Free quote in 24 hours.", plumbingBim),
+  "revit-drafting-services": { ...entry(10, "Revit Drafting Services", "Plans, sections, elevations, and schedules in Revit for architectural, structural, and MEP projects.", "Revit Drafting Services | Clear BIM Drawing Sets", "Revit drafting services for architects, engineers, and contractors. Plans, sections, and schedules in your template from sketches, PDF, or CAD. Quote in 24 hours.", revitDrafting), category: "Drafting Services" },
+  "architectural-drafting-services": { ...entry(9, "Architectural Drafting Services", "Floor plans, elevations, sections, and details for permits, tenders, and construction.", "Architectural Drafting Services | Plans and Details", "Architectural drafting services for floor plans, elevations, sections, and details. Clean 2D and 3D CAD files from sketches or PDF. Free quote in 24 hours.", architecturalDrafting), category: "Drafting Services" },
+  "mechanical-drafting-services": { ...entry(9, "Mechanical Drafting Services", "HVAC duct, piping, and equipment drawings for tender, fabrication, and installation.", "Mechanical Drafting Services | HVAC CAD Drawings", "Mechanical drafting services for HVAC layouts, piping, plant rooms, and shop drawings. 2D and 3D CAD files for contractors and engineers. Quote in 24 hours.", mechanicalDrafting), category: "Drafting Services" },
+  "electrical-drafting-services": { ...entry(9, "Electrical Drafting Services", "Single-line diagrams, lighting plans, tray layouts, and control panel drawings.", "Electrical Drafting Services | CAD Electrical Drawings", "Electrical drafting services for single-line diagrams, lighting and power plans, trays, and control panels. Clear CAD drawings. Free quote in 24 hours.", electricalDrafting), category: "Drafting Services" },
+  "plumbing-drafting-services": { ...entry(9, "Plumbing Drafting Services", "Plumbing plans, riser diagrams, isometric views, and drainage drawings.", "Plumbing Drafting Services | Piping CAD Drawings", "Plumbing drafting services for floor plans, riser diagrams, isometrics, and drainage. Clear CAD drawings with sizes and slopes. Free quote in 24 hours.", plumbingDrafting), category: "Drafting Services" },
+  "shop-drawings-services": { ...entry(11, "Shop Drawings Services", "Shop drawings for steel, concrete, HVAC, electrical, plumbing, fire protection, and millwork.", "Shop Drawing Services | Fabrication and Installation", "Shop drawing services for structural, MEP, fire protection, and millwork. Complete dimensions, marks, and parts lists. Free quote within 24 hours.", shopDrawings), category: "Drafting Services" },
 };

@@ -47,7 +47,7 @@ const service = z.object({
   category: text(80),
   parent: text(120),
   image: url,
-  design: z.number().int().min(1).max(9),
+  design: z.number().int().min(1).max(11),
   sort: z.number().int().min(0).max(9999),
   content: z.record(z.string(), z.unknown()).transform((c) => cleanContent(c) as Record<string, unknown>),
 });

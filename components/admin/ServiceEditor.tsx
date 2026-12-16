@@ -20,6 +20,8 @@ const designs = [
   { id: 7, name: "Structural BIM", note: "Icon cards with a call to action, benefits with image" },
   { id: 8, name: "Tekla BIM", note: "LOD levels, service cards with pictures, numbered reasons" },
   { id: 9, name: "MEP BIM", note: "Two text columns, dark service tabs, five process cards" },
+  { id: 10, name: "Revit Drafting", note: "Light hero, picture cards, numbered reasons, light process" },
+  { id: 11, name: "Shop Drawings", note: "Short page: icon cards, dark reasons section, projects" },
 ];
 
 /** All text in the content, for the SEO checks. */

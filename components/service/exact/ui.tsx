@@ -43,6 +43,7 @@ const tones = {
   soft: "border border-white/35 bg-white/6 text-white hover:bg-white hover:text-slate-900",
   onRed: "border-2 border-white text-white hover:bg-white hover:text-brand",
   onRedSoft: "border border-white/45 bg-white/18 text-white hover:bg-white hover:text-brand",
+  light: "border border-slate-900/35 text-slate-900 hover:bg-slate-900 hover:text-white",
   outline: "border border-brand text-slate-900 hover:bg-brand hover:text-white",
 };
 const sizes = {

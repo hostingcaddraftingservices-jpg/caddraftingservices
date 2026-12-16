@@ -28,6 +28,12 @@ export const servicesMenu: MenuItem[] = [
       item("MEP Clash Detection Services", "mep-clash-detection-services"),
       item("MEP Coordination Services", "mep-coordination-services"),
     ]),
+    item("Revit Drafting Services", "revit-drafting-services"),
+    item("Architectural Drafting Services", "architectural-drafting-services"),
+    item("Mechanical Drafting Services", "mechanical-drafting-services"),
+    item("Electrical Drafting Services", "electrical-drafting-services"),
+    item("Plumbing Drafting Services", "plumbing-drafting-services"),
+    item("Shop Drawings Services", "shop-drawings-services"),
   ]),
   item("Scan to BIM Services", "scan-to-bim-services", [
     item("Revit-Based Services", "revit-services", [

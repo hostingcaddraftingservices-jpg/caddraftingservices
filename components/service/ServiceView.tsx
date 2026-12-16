@@ -1,4 +1,6 @@
 import Design1 from "@/components/service/Design1";
+import Design10 from "@/components/service/Design10";
+import Design11 from "@/components/service/Design11";
 import Design2 from "@/components/service/Design2";
 import Design3 from "@/components/service/Design3";
 import Design4 from "@/components/service/Design4";
@@ -11,10 +13,11 @@ import { deadServiceLink, getHome, getPosts, getServices, getSite } from "@/lib/
 import { emptyService } from "@/lib/cms/empty";
 import type { Service, ServiceContent } from "@/lib/cms/types";
 
-const designs = { 1: Design1, 2: Design2, 3: Design3, 4: Design4, 5: Design5, 6: Design6, 7: Design7, 8: Design8, 9: Design9 };
+const designs = { 1: Design1, 2: Design2, 3: Design3, 4: Design4, 5: Design5, 6: Design6, 7: Design7, 8: Design8, 9: Design9, 10: Design10, 11: Design11 };
 
 const topicFor: Record<string, string> = {
   "BIM Services": "BIM",
+  "Drafting Services": "CAD drafting",
   "Scan to BIM Services": "Scan to BIM",
   "CAD Services": "CAD drafting",
   "3D Rendering Services": "Rendering",

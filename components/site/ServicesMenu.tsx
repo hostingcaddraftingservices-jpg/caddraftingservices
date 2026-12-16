@@ -24,12 +24,12 @@ const starterColumns = [
   {
     title: "Drafting",
     links: [
-      { label: "Revit Drafting Services", href: "/services/architectural-bim-services#revit-drafting" },
-      { label: "Architectural Drafting Services", href: "/services/architectural-bim-services#drafting" },
-      { label: "Mechanical Drafting Services", href: "/services/mechanical-bim-services#drafting" },
-      { label: "Electrical Drafting Services", href: "/services/electrical-bim-services#drafting" },
-      { label: "Plumbing Drafting Services", href: "/services/plumbing-bim-services#drafting" },
-      { label: "Shop Drawings Services", href: "/services/tekla-bim-services#shop-drawings" },
+      { label: "Revit Drafting Services", href: "/services/revit-drafting-services" },
+      { label: "Architectural Drafting Services", href: "/services/architectural-drafting-services" },
+      { label: "Mechanical Drafting Services", href: "/services/mechanical-drafting-services" },
+      { label: "Electrical Drafting Services", href: "/services/electrical-drafting-services" },
+      { label: "Plumbing Drafting Services", href: "/services/plumbing-drafting-services" },
+      { label: "Shop Drawings Services", href: "/services/shop-drawings-services" },
     ],
   },
   {
