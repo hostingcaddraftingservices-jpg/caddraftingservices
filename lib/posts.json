@@ -1,0 +1,515 @@
+[
+  {
+    "slug": "documenting-existing-conditions",
+    "title": "Documenting Existing Conditions: A Guide for Renovation Contractors",
+    "category": "Scan to BIM",
+    "topic": "Scan to BIM",
+    "date": "November 16, 2026",
+    "minutes": 10,
+    "excerpt": "Existing-conditions documentation helps renovation contractors verify site details, improve estimates, reduce construction risks, and prevent costly project surprises."
+  },
+  {
+    "slug": "electrical-bim-modeling-guide",
+    "title": "Electrical BIM Modeling: From Single-Line Diagrams to 3D Coordination",
+    "category": "MEP Standards",
+    "topic": "MEP",
+    "date": "October 21, 2026",
+    "minutes": 12,
+    "excerpt": "Electrical BIM modeling transforms single-line diagrams into coordinated 3D models, helping contractors reduce clashes, rework, and installation delays."
+  },
+  {
+    "slug": "cobie-for-facility-management-guide",
+    "title": "COBie Explained: Handing Over BIM Data for Facility Management",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "October 20, 2026",
+    "minutes": 11,
+    "excerpt": "COBie organizes BIM asset data for facility management, enabling faster onboarding, reliable maintenance planning, and smoother building handover."
+  },
+  {
+    "slug": "scan-to-bim-facility-management",
+    "title": "Scan-to-BIM for Facility Management: Building Accurate As-Operated Models",
+    "category": "Scan to BIM",
+    "topic": "Scan to BIM",
+    "date": "October 19, 2026",
+    "minutes": 10,
+    "excerpt": "Scan-to-BIM creates accurate facility models with asset data and COBie integration, improving maintenance, space management, and long-term operational planning."
+  },
+  {
+    "slug": "ibc-and-building-code-compliance",
+    "title": "IBC and Building Code Compliance Checks Using BIM Models",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "October 16, 2026",
+    "minutes": 11,
+    "excerpt": "BIM-based IBC compliance checks help identify egress, fire-rating, and accessibility issues early, reducing permit corrections and costly redesigns."
+  },
+  {
+    "slug": "vdc-how-it-extends-bim-value",
+    "title": "Virtual Design and Construction (VDC): How It Extends BIM Value",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "October 15, 2026",
+    "minutes": 11,
+    "excerpt": "VDC extends BIM value by connecting models with scheduling, coordination, cost planning, and constructability to improve project delivery outcomes."
+  },
+  {
+    "slug": "4d-bim-scheduling-guide",
+    "title": "4D BIM Scheduling: Linking Construction Sequences to the Model",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "October 14, 2026",
+    "minutes": 12,
+    "excerpt": "4D BIM scheduling links construction sequences to 3D models, helping teams identify conflicts, improve logistics, and visualize project timelines."
+  },
+  {
+    "slug": "onboarding-outsourced-bim-team",
+    "title": "How to Onboard an Outsourced BIM Team Without Losing Project Control",
+    "category": "Industry News",
+    "topic": "BIM",
+    "date": "October 13, 2026",
+    "minutes": 10,
+    "excerpt": "A structured BIM onboarding workflow helps teams maintain project control through clear standards, communication, approvals, and quality checks."
+  },
+  {
+    "slug": "bim-for-hospitality-projects",
+    "title": "BIM for Hospitality Projects: Coordinating Interiors, MEP, and Façade",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "October 12, 2026",
+    "minutes": 11,
+    "excerpt": "BIM coordinates hotel interiors, MEP systems, and façades to reduce clashes, streamline construction, and improve hospitality project efficiency."
+  },
+  {
+    "slug": "retrofitting-historic-facades-with-scan-to-bim",
+    "title": "Retrofitting Historic Facades with Scan-to-BIM Precision",
+    "category": "Scan to BIM",
+    "topic": "Scan to BIM",
+    "date": "October 9, 2026",
+    "minutes": 11,
+    "excerpt": "Scan-to-BIM documents historic facades accurately, preserves intricate details, improves retrofit coordination, and reduces costly errors during renovation projects."
+  },
+  {
+    "slug": "facade-panelization-guide",
+    "title": "Façade Panelization: How BIM Optimizes Complex Building Skins",
+    "category": "Facade Engineering",
+    "topic": "Façade",
+    "date": "October 8, 2026",
+    "minutes": 10,
+    "excerpt": "BIM optimizes complex façade panelization by reducing unique panel types, improving coordination, minimizing material waste, and streamlining fabrication."
+  },
+  {
+    "slug": "photorealistic-rendering-for-pre-sales",
+    "title": "Photorealistic Rendering for Pre-Sales: Selling Off-Plan Properties Faster",
+    "category": "Rendering",
+    "topic": "Rendering",
+    "date": "October 7, 2026",
+    "minutes": 10,
+    "excerpt": "Photorealistic rendering helps developers showcase off-plan properties, build buyer confidence, strengthen marketing campaigns, and accelerate pre-sales before construction begins."
+  },
+  {
+    "slug": "2d-to-3d-cad-conversion-guide",
+    "title": "2D to 3D CAD Conversion: When and Why You Need It",
+    "category": "CAD Drafting",
+    "topic": "CAD drafting",
+    "date": "October 6, 2026",
+    "minutes": 10,
+    "excerpt": "2D to 3D CAD conversion transforms existing drawings into models that improve visualization, coordination, and project communication."
+  },
+  {
+    "slug": "rebar-detailing-shop-drawings-guide",
+    "title": "Rebar Detailing Shop Drawings: Ensuring Accurate Reinforcement Placement",
+    "category": "Shop Drawings",
+    "topic": "Shop drawings",
+    "date": "October 5, 2026",
+    "minutes": 10,
+    "excerpt": "Accurate rebar detailing shop drawings improve reinforcement placement, streamline fabrication, reduce material waste, and support efficient construction coordination."
+  },
+  {
+    "slug": "ifc-vs-proprietary-formats",
+    "title": "IFC vs Proprietary Formats: Choosing the Right BIM Data Exchange",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "October 1, 2026",
+    "minutes": 11,
+    "excerpt": "Compare IFC and native BIM formats to support interoperability, preserve model information, and improve multidisciplinary project coordination."
+  },
+  {
+    "slug": "point-cloud-to-model-workflow",
+    "title": "From Point Cloud to Model: A Step-by-Step Scan-to-BIM Workflow",
+    "category": "Scan to BIM",
+    "topic": "Scan to BIM",
+    "date": "September 30, 2026",
+    "minutes": 9,
+    "excerpt": "Follow the Scan-to-BIM workflow from laser scanning and registration through Revit modeling, QA/QC, deliverables, and handover."
+  },
+  {
+    "slug": "energy-analysis-in-bim",
+    "title": "Energy Analysis in BIM: Supporting Sustainable Design Decisions",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "September 29, 2026",
+    "minutes": 9,
+    "excerpt": "Energy analysis in BIM supports sustainable design decisions through simulation, performance metrics, material comparisons, and coordinated workflows."
+  },
+  {
+    "slug": "digital-twin-vs-bim-model",
+    "title": "What Is a Digital Twin and How Does It Differ from a BIM Model",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "September 28, 2026",
+    "minutes": 12,
+    "excerpt": "Compare BIM models and digital twins, including connected data, facility management, predictive maintenance, performance monitoring, and lifecycle optimization."
+  },
+  {
+    "slug": "bim-based-quantity-takeoff",
+    "title": "BIM-Based Quantity Takeoff: Improving Estimating Accuracy for Contractors",
+    "category": "Facade Engineering",
+    "topic": "Façade",
+    "date": "September 25, 2026",
+    "minutes": 10,
+    "excerpt": "BIM quantity takeoff improves estimating accuracy, material planning, MEP coordination, procurement, bidding, and cost control for contractors."
+  },
+  {
+    "slug": "in-house-vs-outsourced-bim",
+    "title": "In-House vs Outsourced BIM: A Cost-Benefit Breakdown for Construction Firms",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "September 24, 2026",
+    "minutes": 10,
+    "excerpt": "Compare in-house and outsourced BIM based on costs, scalability, expertise, workload, flexibility, and long-term construction needs."
+  },
+  {
+    "slug": "bim-for-healthcare-facilities",
+    "title": "BIM for Healthcare Facilities: Coordinating Complex MEP Systems in Hospitals",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "September 23, 2026",
+    "minutes": 13,
+    "excerpt": "Healthcare BIM coordinates complex MEP systems, medical equipment, clearances, infection control, and construction workflows in hospitals."
+  },
+  {
+    "slug": "as-built-drawings-vs-bim-models",
+    "title": "As-Built Drawings vs As-Built BIM Models: Which Do You Need?",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "September 22, 2026",
+    "minutes": 12,
+    "excerpt": "Compare as-built drawings and BIM models to select the right documentation for renovation complexity, coordination, accuracy, and asset management."
+  },
+  {
+    "slug": "unitized-vs-stick-built-curtain-wall-systems",
+    "title": "Unitized vs Stick-Built Curtain Wall Systems: BIM Modeling Considerations",
+    "category": "Facade Engineering",
+    "topic": "Façade",
+    "date": "September 21, 2026",
+    "minutes": 11,
+    "excerpt": "Compare unitized and stick-built curtain walls, including BIM modeling, coordination, documentation, LOD, logistics, and installation requirements."
+  },
+  {
+    "slug": "what-is-common-data-environment",
+    "title": "What Is a Common Data Environment (CDE) and Why Every BIM Project Needs One",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "September 14, 2026",
+    "minutes": 10,
+    "excerpt": "A practical guide to Common Data Environments, covering BIM workflows, ISO 19650, version control, coordination, and handover."
+  },
+  {
+    "slug": "requirements-for-hvac-modeling",
+    "title": "What Information Is Required for HVAC BIM Modeling?",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "August 31, 2026",
+    "minutes": 11,
+    "excerpt": "Essential HVAC BIM modeling inputs for accurate coordination, equipment placement, clash detection, shop drawings, and project delivery."
+  },
+  {
+    "slug": "bim-deliverables-project-stages",
+    "title": "What BIM Deliverables Are Required at Different Project Stages?",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "August 24, 2026",
+    "minutes": 10,
+    "excerpt": "BIM deliverables evolve across project stages, from conceptual models and coordination data to verified as-built handovers."
+  },
+  {
+    "slug": "sketch-suitable-for-cad-conversion",
+    "title": "What Makes a Sketch Suitable for CAD Conversion?",
+    "category": "CAD Drafting",
+    "topic": "CAD drafting",
+    "date": "August 20, 2026",
+    "minutes": 10,
+    "excerpt": "Clear lines, accurate dimensions, scale, and technical details ensure your sketch converts into a precise CAD drawing."
+  },
+  {
+    "slug": "mep-coordination-reduces-construction-delays",
+    "title": "Reducing Construction Delays Through Efficient MEP Coordination",
+    "category": "MEP Coordination",
+    "topic": "MEP",
+    "date": "August 19, 2026",
+    "minutes": 10,
+    "excerpt": "Efficient MEP coordination reduces clashes, rework, and RFIs, helping construction teams maintain schedules and control project costs."
+  },
+  {
+    "slug": "curtain-wall-systems-documentation-guide",
+    "title": "How Curtain Wall Systems Are Documented for Construction",
+    "category": "Facade Engineering",
+    "topic": "Façade",
+    "date": "August 18, 2026",
+    "minutes": 12,
+    "excerpt": "Curtain wall documentation combines BIM modeling, coordination, shop drawings, fabrication data, and installation details for construction."
+  },
+  {
+    "slug": "architectural-walkthrough-vs-architectural-animation",
+    "title": "Architectural Walkthrough vs Architectural Animation: What's the Difference?",
+    "category": "Rendering",
+    "topic": "Rendering",
+    "date": "August 17, 2026",
+    "minutes": 10,
+    "excerpt": "Compare walkthroughs, flythroughs, and architectural animations to select the right visualization for your project's goals, audience, and budget."
+  },
+  {
+    "slug": "purpose-of-cd-sets",
+    "title": "What Is the Purpose of a Construction Document Set?",
+    "category": "CAD Drafting",
+    "topic": "CAD drafting",
+    "date": "August 14, 2026",
+    "minutes": 12,
+    "excerpt": "Construction document sets connect design intent with construction through coordinated drawings, specifications, schedules, and project requirements."
+  },
+  {
+    "slug": "renovation-projects-need-accurate-drawings",
+    "title": "Why Renovation Projects Need Accurate As-Built Drawings",
+    "category": "As Built Drawings",
+    "topic": "Scan to BIM",
+    "date": "August 13, 2026",
+    "minutes": 11,
+    "excerpt": "Accurate as-built drawings give renovation teams reliable existing-condition data, reducing risks, rework, delays, and unexpected costs."
+  },
+  {
+    "slug": "urban-planning-visualization-guide",
+    "title": "What Is Urban Planning Visualization? A Guide for Architects and Developers",
+    "category": "3D Rendering",
+    "topic": "Rendering",
+    "date": "August 12, 2026",
+    "minutes": 9,
+    "excerpt": "Urban planning visualization transforms complex city development concepts into clear 3D experiences for informed design and stakeholder decisions."
+  },
+  {
+    "slug": "mep-spool-drawing-standards",
+    "title": "MEP Spool Drawing Standards: What Fabricators Should Know",
+    "category": "MEP",
+    "topic": "MEP",
+    "date": "August 11, 2026",
+    "minutes": 11,
+    "excerpt": "Understand MEP spool drawing standards, fabrication requirements, BIM workflows, and practices that improve accuracy, coordination, and installation."
+  },
+  {
+    "slug": "handling-missing-dimensions-pdf-to-bim",
+    "title": "How to Handle Missing Dimensions During PDF to BIM Conversion",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "August 10, 2026",
+    "minutes": 10,
+    "excerpt": "Handle missing dimensions during PDF to BIM conversion with systematic validation, documented assumptions, and cross-disciplinary coordination."
+  },
+  {
+    "slug": "what-is-scan-to-cad",
+    "title": "What Is Scan to CAD? The Complete Guide to Point Cloud to CAD Conversion",
+    "category": "Scan to BIM",
+    "topic": "Scan to BIM",
+    "date": "August 6, 2026",
+    "minutes": 9,
+    "excerpt": "See how Scan to CAD converts point clouds into accurate CAD drawings for renovations, MEP, industrial, and retrofit projects."
+  },
+  {
+    "slug": "accuracy-in-mep-shop-drawings",
+    "title": "Avoid Construction Mistakes with Accurate MEP Shop Drawings",
+    "category": "Shop Drawings",
+    "topic": "Shop drawings",
+    "date": "August 4, 2026",
+    "minutes": 9,
+    "excerpt": "Accurate MEP shop drawings prevent costly construction mistakes by improving coordination, reducing clashes, and supporting precise installation."
+  },
+  {
+    "slug": "accurate-cd-sets-are-essential",
+    "title": "Why Accurate Construction Documents are Essential Before Tendering",
+    "category": "Construction Documentation",
+    "topic": "CAD drafting",
+    "date": "August 3, 2026",
+    "minutes": 11,
+    "excerpt": "Accurate construction documents ensure clear scope, fair bids, fewer disputes, and successful project delivery from tender to completion."
+  },
+  {
+    "slug": "bim-clashes-and-detection-guide",
+    "title": "What Are BIM Clashes and How Are They Detected?",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "July 31, 2026",
+    "minutes": 11,
+    "excerpt": "Understand BIM clashes, detection methods, and coordination strategies that reduce rework, improve accuracy, and streamline construction projects."
+  },
+  {
+    "slug": "bim-resolves-renovation-design-conflicts",
+    "title": "Why BIM Helps Renovate Existing Buildings Without Design Conflicts",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "July 30, 2026",
+    "minutes": 12,
+    "excerpt": "BIM enables accurate renovation planning through Scan to BIM, clash detection, and coordinated workflows that minimize project risks."
+  },
+  {
+    "slug": "bim-precision-in-mep",
+    "title": "How BIM Ensures Precision in MEP Model Development",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "July 29, 2026",
+    "minutes": 9,
+    "excerpt": "Improve MEP model accuracy through BIM coordination, clash detection, automation, standardized workflows, and reliable quality assurance processes."
+  },
+  {
+    "slug": "how-architectural-3d-rendering-works",
+    "title": "How the Architectural 3D Rendering Process Works",
+    "category": "Rendering",
+    "topic": "Rendering",
+    "date": "July 28, 2026",
+    "minutes": 11,
+    "excerpt": "Architectural 3D rendering transforms technical designs into photorealistic visuals through modeling, lighting, rendering, and post-production workflows."
+  },
+  {
+    "slug": "bim-transforms-hvac-drafting-services",
+    "title": "How BIM Services Transform HVAC Drafting Services",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "July 27, 2026",
+    "minutes": 10,
+    "excerpt": "BIM transforms HVAC drafting by eliminating costly coordination errors, reducing on-site rework, and speeding project delivery."
+  },
+  {
+    "slug": "how-do-fabrication-drawings-minimize-installation-errors",
+    "title": "How do Fabrication Drawings Minimize Installation Errors?",
+    "category": "Fabrication Drawings",
+    "topic": "Shop drawings",
+    "date": "July 24, 2026",
+    "minutes": 11,
+    "excerpt": "Accurate fabrication drawings reduce installation errors, improve coordination, minimize rework, and streamline efficient construction project delivery."
+  },
+  {
+    "slug": "quality-assurance-in-mep-shop-drawings",
+    "title": "Quality Assurance in MEP Shop Drawings",
+    "category": "Shop Drawings",
+    "topic": "Shop drawings",
+    "date": "July 23, 2026",
+    "minutes": 11,
+    "excerpt": "Reduce costly construction errors with a practical MEP shop drawing QA checklist for accurate, coordinated, code-compliant installations."
+  },
+  {
+    "slug": "commercial-mep-bim-coordination",
+    "title": "Why Is MEP BIM Coordination Non-Negotiable for Commercial Buildings?",
+    "category": "MEP Coordination",
+    "topic": "MEP",
+    "date": "July 17, 2026",
+    "minutes": 8,
+    "excerpt": "MEP BIM coordination eliminates clashes, reduces costly rework, accelerates construction schedules, and ensures efficient, high-performance commercial building delivery."
+  },
+  {
+    "slug": "lod-100-500-explained-basic-guidelines",
+    "title": "LOD 100-500 Explained: Basic Guidelines to MEP Models",
+    "category": "MEP Modeling",
+    "topic": "MEP",
+    "date": "July 15, 2026",
+    "minutes": 11,
+    "excerpt": "Understand LOD 100-500 in MEP modeling to improve coordination, fabrication, project accuracy, and facility management efficiently."
+  },
+  {
+    "slug": "mep-drafting-the-hidden-blueprint",
+    "title": "MEP Drafting: The Hidden Blueprint Behind Your Construction Project",
+    "category": "MEP Drafting",
+    "topic": "MEP",
+    "date": "July 13, 2026",
+    "minutes": 11,
+    "excerpt": "MEP drafting creates coordinated construction drawings that improve accuracy, reduce clashes, and streamline successful building projects."
+  },
+  {
+    "slug": "fabrication-drawings-services-guide",
+    "title": "Fabrication Drawings Services with BIM: A Practical Guide for Fabricators",
+    "category": "Shop Drawings",
+    "topic": "Shop drawings",
+    "date": "July 8, 2026",
+    "minutes": 11,
+    "excerpt": "Streamline fabrication workflows with BIM-driven drawings, reducing errors, accelerating production, improving coordination, and maximizing project profitability efficiently."
+  },
+  {
+    "slug": "pre-construction-bim-coordination-checklist",
+    "title": "The Full Pre-Construction BIM Coordination Checklist for MEP Projects",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "July 1, 2026",
+    "minutes": 10,
+    "excerpt": "A pre-construction BIM checklist validates MEP coordination, resolves clashes, and ensures constructible, data-rich models for site release."
+  },
+  {
+    "slug": "selecting-the-right-mep-modeling-service-provider",
+    "title": "How to Select the Right MEP Modeling Service Provider for Your Project",
+    "category": "MEP Modeling",
+    "topic": "MEP",
+    "date": "June 30, 2026",
+    "minutes": 8,
+    "excerpt": "Learn how to choose the right MEP modeling service provider for accurate, coordinated, efficient construction project delivery."
+  },
+  {
+    "slug": "as-built-bim-modeling-for-renovation",
+    "title": "As-Built BIM Modeling for Renovation: Accuracy and Retrofit Design",
+    "category": "As Built BIM Modeling",
+    "topic": "Scan to BIM",
+    "date": "June 27, 2026",
+    "minutes": 10,
+    "excerpt": "Accurate as-built BIM modeling streamlines renovations, reduces costs, improves coordination, and ensures reliable retrofit project outcomes efficiently."
+  },
+  {
+    "slug": "cad-to-bim-conversion-reduces-risk",
+    "title": "Why CAD-to-BIM Conversion Reduces Clash Risks and Construction Costs",
+    "category": "CAD to BIM Conversion",
+    "topic": "CAD drafting",
+    "date": "June 15, 2026",
+    "minutes": 9,
+    "excerpt": "CAD-to-BIM converts 2D drawings into intelligent 3D models, preventing clashes, cutting rework, and lowering costs."
+  },
+  {
+    "slug": "transition-to-iso-19650",
+    "title": "The Shift to ISO 19650: What It Means for UK Construction",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "June 5, 2026",
+    "minutes": 6,
+    "excerpt": "Explore the transition from PAS 1192 to the international ISO 19650 standards and how UK contractors can stay compliant."
+  },
+  {
+    "slug": "how-5d-bim-revolutionizes-costing",
+    "title": "How 5D BIM is Revolutionizing Cost Estimation in Construction",
+    "category": "VDC Technology",
+    "topic": "BIM",
+    "date": "May 28, 2026",
+    "minutes": 5,
+    "excerpt": "Stop relying on manual quantity takeoffs. Discover how linking 3D geometries to pricing data improves budget accuracy."
+  },
+  {
+    "slug": "understanding-lod-100-to-500",
+    "title": "Understanding LOD Standards: From LOD 100 to LOD 500",
+    "category": "BIM Standards",
+    "topic": "BIM",
+    "date": "April 14, 2026",
+    "minutes": 5,
+    "excerpt": "A comprehensive technical guide to Level of Development (LOD) standards used in global BIM coordination."
+  },
+  {
+    "slug": "scan-to-bim-heritage-preservation",
+    "title": "Why Scan-to-BIM is Essential for Historic Building Renovations",
+    "category": "Scan to BIM",
+    "topic": "Scan to BIM",
+    "date": "March 19, 2026",
+    "minutes": 7,
+    "excerpt": "Converting laser scan point clouds into detailed Revit models preserves historical structures during retrofitting."
+  }
+]

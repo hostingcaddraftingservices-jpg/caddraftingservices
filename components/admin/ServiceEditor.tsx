@@ -1,0 +1,102 @@
+"use client";
+
+import { useState } from "react";
+import ImageField from "@/components/admin/ImageField";
+import { Basics, EditorHeader, useItem } from "@/components/admin/ItemEditor";
+import SchemaForm from "@/components/admin/SchemaForm";
+import SeoBox from "@/components/admin/SeoBox";
+import { Card, inputClass, Labeled, quietBtn } from "@/components/admin/ui";
+import Icon from "@/components/Icon";
+import { serviceFields } from "@/lib/cms/schemas";
+import type { Service } from "@/lib/cms/types";
+
+const designs = [
+  { id: 1, name: "Studio", note: "Service cards, dark reasons section, five steps" },
+  { id: 2, name: "Workspace", note: "Red numbers band, service tabs, review wall" },
+  { id: 3, name: "Coordination", note: "Red hero side, who-we-help cards" },
+  { id: 4, name: "Conversion", note: "Centered sections, accordion, workflow cards" },
+];
+
+/** All text in the content, for the SEO checks. */
+const plainText = (value: unknown): string =>
+  typeof value === "string" ? (/^(\/|https?:)/.test(value) ? "" : value.replace(/<[^>]+>/g, " ")) : value && typeof value === "object" ? Object.values(value).map(plainText).join(" ") : "";
+
+type Props = { service: Service; parents: { slug: string; title: string }[]; categories: string[]; siteUrl: string; siteName: string };
+
+export default function ServiceEditor({ service, parents, categories, siteUrl, siteName }: Props) {
+  const editor = useItem("services", service);
+  const { item, change } = editor;
+  const [copied, setCopied] = useState(false);
+  const menuLink = `/services/${item.slug}`;
+
+  return (
+    <>
+      <EditorHeader table="services" name="service" editor={editor as never} />
+      <div className="grid items-start gap-6 xl:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-6">
+          <Card title="Page design" note="Change it any time. The content stays the same.">
+            <fieldset>
+              <legend className="sr-only">Page design</legend>
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                {designs.map((d) => (
+                  <label key={d.id} className={`cursor-pointer rounded-2xl border-2 bg-white p-3 has-focus-visible:outline-2 has-focus-visible:outline-brand ${item.design === d.id ? "border-brand" : "border-slate-200 hover:border-slate-400"}`}>
+                    <input type="radio" name="design" checked={item.design === d.id} onChange={() => change({ design: d.id })} className="sr-only" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/images/admin/service-${d.id}.webp`} alt="" className="aspect-3/4 w-full rounded-lg border border-slate-200 object-cover object-top" />
+                    <span className="mt-2.5 block font-extrabold">{d.id}. {d.name}</span>
+                    <span className="block text-sm leading-[1.4] text-slate-500">{d.note}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </Card>
+          <Card><Basics item={item} base="/services/" change={change} stopAutoSlug={editor.stopAutoSlug} /></Card>
+          <div className="space-y-3">
+            <h2 className="text-xl font-black">Page content</h2>
+            <SchemaForm fields={serviceFields} value={item.content as unknown as Record<string, unknown>} onChange={(content) => change({ content: content as unknown as Service["content"] })} />
+          </div>
+          <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={menuLink} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.image)} text={plainText(item.content)} minWords={300} />
+        </div>
+
+        <div className="space-y-6">
+          <Card title="Organization">
+            <p className="flex items-center justify-between">Status <strong className={item.status === "published" ? "text-green-700" : "text-slate-600"}>{item.status === "published" ? "Published" : "Draft"}</strong></p>
+            <Labeled label="Category">
+              {(id) => (
+                <>
+                  <input id={id} list="service-categories" value={item.category} maxLength={80} onChange={(e) => change({ category: e.target.value })} className={inputClass} />
+                  <datalist id="service-categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
+                </>
+              )}
+            </Labeled>
+            <Labeled label="Belongs under" help="Used for the breadcrumb and the list of all services.">
+              {(id) => (
+                <select id={id} value={item.parent} onChange={(e) => change({ parent: e.target.value })} className={inputClass}>
+                  <option value="">Top level</option>
+                  {parents.filter((p) => p.slug !== item.slug).map((p) => <option key={p.slug} value={p.slug}>{p.title}</option>)}
+                </select>
+              )}
+            </Labeled>
+            <Labeled label="Order" help="Lower numbers come first.">
+              {(id) => <input id={id} type="number" min={0} max={9999} value={item.sort} onChange={(e) => change({ sort: Math.min(9999, Math.max(0, Math.trunc(Number(e.target.value)) || 0)) })} className={inputClass} />}
+            </Labeled>
+          </Card>
+          <Card title="Sharing image" note="Shown when the page is shared">
+            <ImageField label="Sharing image" value={item.image} onChange={(image) => change({ image })} />
+          </Card>
+          <Card title="Add to the mega menu">
+            <p className="text-[15px] text-slate-600">Copy this link, then paste it under Settings &gt; Mega menu.</p>
+            <button
+              type="button"
+              onClick={() => navigator.clipboard.writeText(menuLink).then(() => setCopied(true))}
+              className={`${quietBtn} w-full`}
+            >
+              {copied ? "Copied" : "Copy link"}
+            </button>
+          </Card>
+          {item.id && <button type="button" onClick={editor.remove} disabled={editor.busy} className={`${quietBtn} w-full text-brand!`}><Icon name="trash" size={16} /> Delete service</button>}
+        </div>
+      </div>
+    </>
+  );
+}

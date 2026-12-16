@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --color-brand: #c90428;
+  --color-brand-dark: #8f0008;
+  --color-brand-bright: #ff333d;
+  --color-coral: #c90428;
+  --color-ink: #171717;
+  /* The three logo colors are brand, brand-dark, and night. Cream is the page, blush the light red bands. */
+  --color-cream: #faf9f6;
+  --color-blush: #fbeeed;
+  --color-night: #383838;
+  --color-muted: #666;
+  --color-line: #eae4e0;
+
+  /* Neutral greys based on the logo grey */
+  --color-slate-100: #f1eeeb;
+  --color-slate-200: #e6e1dd;
+  --color-slate-300: #d3ccc8;
+  --color-slate-400: #a39d9a;
+  --color-slate-500: #736e6c;
+  --color-slate-600: #5b5755;
+  --color-slate-700: #484544;
+  --color-slate-800: #383838;
+  --color-slate-900: #262525;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-marquee-fast: marquee 35s linear infinite;
+  --animate-rotate-border: rotate-border 6s linear infinite;
+  --animate-card-in: card-in 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-hero-in: card-in 0.8s ease-out both;
+  --animate-menu-in: menu-in 0.3s ease-out both;
+
+  --animate-draw: draw 0.9s ease-in-out both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes rotate-border {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(18px); }
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(20px); }
+  }
+}
+
+@layer base {
+  html {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+  }
+  body {
+    /* clip (not hidden) keeps the sticky header working */
+    overflow-x: clip;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  section[id] {
+    scroll-margin-top: 75px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Centered page column used by every section */
+@utility wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Faint grid-paper background, e.g. grid-paper-[30px] */
+@utility grid-paper-* {
+  --grid-line: #38383808;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: --value([length]) --value([length]);
+}
+
+/* Text written in the admin editor */
+@layer components {
+  .rich {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-slate-700);
+    overflow-wrap: break-word;
+  }
+  .rich > * + * { margin-top: 1.25rem; }
+  .rich > :first-child { margin-top: 0; }
+  .rich h2, .rich h3, .rich h4 {
+    color: var(--color-slate-900);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    scroll-margin-top: 110px;
+  }
+  .rich h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-top: 3.25rem; }
+  .rich h3 { font-size: 1.45rem; margin-top: 2.25rem; }
+  .rich h4 { font-size: 1.2rem; margin-top: 1.75rem; }
+  .rich a { color: var(--color-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .rich ul, .rich ol { padding-left: 1.5rem; }
+  .rich ul { list-style: disc; }
+  .rich ol { list-style: decimal; }
+  .rich li { margin-top: 0.5rem; }
+  .rich li::marker { color: var(--color-brand); font-weight: 700; }
+  .rich blockquote {
+    margin-block: 3rem;
+    border-left: 6px solid var(--color-brand);
+    padding-left: 1.75rem;
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    line-height: 1.35;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--color-slate-900);
+  }
+  .rich img { border-radius: 1rem; height: auto; }
+  .rich hr { border-top: 1px solid var(--color-line); margin-block: 2.5rem; }
+  .rich mark { padding: 0.1em 0.25em; border-radius: 0.25em; }
+  .rich code { background: var(--color-blush); border-radius: 0.3em; padding: 0.15em 0.4em; font-size: 0.9em; }
+  .rich pre { background: var(--color-night); color: #fff; border-radius: 1rem; padding: 1.25rem; overflow-x: auto; }
+  .rich pre code { background: none; padding: 0; }
+  .rich table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; display: block; overflow-x: auto; }
+  .rich th, .rich td { border: 1px solid #e3d9d5; padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; min-width: 110px; }
+  .rich th { background: var(--color-blush); color: var(--color-slate-900); font-weight: 800; }
+  .rich iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 1rem; }
+}
