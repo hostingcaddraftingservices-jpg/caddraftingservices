@@ -11,6 +11,8 @@ export type Field = {
   titleField?: string;
   /** Name of one item, for the "Add ..." button */
   itemName?: string;
+  /** Service designs that show this field. Without it, every design does. */
+  designs?: number[];
 };
 
 const text = (name: string, label: string, help?: string): Field => ({ name, label, type: "text", help });
@@ -24,39 +26,79 @@ const list = (name: string, label: string, itemName: string, titleField: string,
 const hideHelp = "Leave the title empty to hide this section.";
 const listHelp = "Remove all items to hide this section.";
 
+const only = (designs: number[], field: Field): Field => ({ ...field, designs });
+const html = (name: string, label: string): Field => ({ name, label, type: "html" });
+const label = only([5, 7, 8], text("label", "Small label above the title"));
+const blankLine = "Leave an empty line between paragraphs.";
+
+/** In the order of the page. The editor shows only the fields that the chosen design uses. */
 export const serviceFields: Field[] = [
   group("hero", "Top section", [
-    text("eyebrow", "Small label above the title (designs 1 and 3)"),
+    only([1, 3, 5, 6, 7, 8], text("eyebrow", "Small label above the title")),
     text("title", "Title"),
-    area("text", "Text", "Leave an empty line between paragraphs."),
+    area("text", "Text", blankLine),
     image("image", "Main image"),
-    image("before", "Before image (optional)", "Add one to show a before/after slider. The main image becomes the 'after' side."),
-    text("beforeLabel", "Before label"),
-    text("afterLabel", "After label"),
-    lines("points", "Check points (design 2)"),
+    only([1, 2, 3, 4], image("before", "Before image (optional)", "Add one to show a before/after slider. The main image becomes the 'after' side.")),
+    only([1, 2, 3, 4], text("beforeLabel", "Before label")),
+    only([1, 2, 3, 4], text("afterLabel", "After label")),
+    only([2, 6, 9], lines("points", "Check points")),
     text("inputsLabel", "Heading for accepted files"),
     lines("inputs", "Accepted files"),
   ]),
-  group("intro", "Introduction", [text("title", "Title"), area("text", "Text", "Leave an empty line between paragraphs."), image("image", "Image")], hideHelp),
-  group("offerings", "Services or deliverables", [
+  only([5, 6, 7, 8, 9], group("clients", "Logo wall", [
+    text("label", "Small label"),
     text("title", "Title"),
     area("text", "Text"),
-    list("items", "Items", "item", "title", [icon, text("title", "Title"), area("text", "Text"), text("href", "Link (optional)", "For example /services/bim-services"), image("image", "Image (design 2)")]),
+    text("button", "Button text"),
+    list("items", "Logos", "logo", "name", [text("name", "Name"), image("image", "Logo", "Without a logo, the name is shown. Use client logos only with their permission.")], "Seven logos fit in one row."),
+  ], hideHelp)),
+  group("intro", "Introduction", [text("title", "Title"), area("text", "Text", blankLine), only([1, 2, 3, 4, 5, 7, 8], image("image", "Image"))], hideHelp),
+  only([9], group("second", "Second introduction column", [text("title", "Title"), html("html", "Text")], hideHelp)),
+  only([8], group("levels", "Levels of development", [label, text("title", "Title"), area("text", "Text"), image("image", "Image"), list("items", "Levels", "level", "name", [text("name", "Level"), text("title", "Title"), area("text", "Text")], "Four fit in one row.")], hideHelp)),
+  only([6, 9], group("detail", "Text panel", [text("title", "Title"), html("html", "Text")], hideHelp)),
+  group("offerings", "Services or deliverables", [
+    label,
+    text("title", "Title"),
+    area("text", "Text"),
+    list("items", "Items", "item", "title", [only([1, 2, 3, 4, 5, 7], icon), text("title", "Title"), area("text", "Text"), text("href", "Link (optional)", "For example /services/bim-services"), only([2, 6, 8, 9], image("image", "Image"))]),
   ], listHelp),
-  group("banner", "Call to action", [text("title", "Title"), area("text", "Text")], hideHelp),
-  group("detail", "Detailed text", [text("title", "Title"), { name: "html", label: "Text", type: "html" }], hideHelp),
-  group("audience", "Who we work with (designs 2, 3, 4)", [text("title", "Title"), area("text", "Text"), list("items", "Items", "item", "title", [icon, text("title", "Title"), area("text", "Text")])], listHelp),
-  group("process", "Process", [text("title", "Title"), area("text", "Text"), image("image", "Image (designs 1 and 3)"), list("steps", "Steps", "step", "title", [text("title", "Title"), area("text", "Text")])], listHelp),
-  group("benefits", "Why choose us", [text("title", "Title"), area("text", "Text"), image("image", "Image"), list("items", "Items", "item", "title", [text("title", "Title"), area("text", "Text")])], listHelp),
-  group("sectors", "Industries (designs 1, 3, 4)", [text("title", "Title"), area("text", "Text")], `${hideHelp} The industries themselves are edited under Home page.`),
+  only([1, 2, 3, 4, 5, 7, 8], group("banner", "Call to action", [text("title", "Title"), area("text", "Text")], hideHelp)),
+  only([6, 7, 8, 9], group("helper", "Call to action: not sure which service", [text("title", "Title"), area("text", "Text")], hideHelp)),
+  only([1, 2, 3, 4, 5, 7], group("detail", "Detailed text", [only([5, 7], text("label", "Small label above the title")), text("title", "Title"), html("html", "Text")], hideHelp)),
+  only([5, 7], group("second", "Picture with text", [text("title", "Title"), html("html", "Text"), image("image", "Image")], hideHelp)),
+  only([2, 3, 4], group("audience", "Who we work with", [text("title", "Title"), area("text", "Text"), list("items", "Items", "item", "title", [icon, text("title", "Title"), area("text", "Text")])], listHelp)),
+  only([1, 2, 3, 4, 5, 6, 7, 9], group("process", "Process", [
+    only([5, 7], text("label", "Small label above the title")),
+    text("title", "Title"),
+    only([1, 2, 3, 4, 5, 7], area("text", "Text")),
+    only([1, 3, 5, 7], image("image", "Image")),
+    list("steps", "Steps", "step", "title", [only([6, 9], icon), text("title", "Title"), area("text", "Text")]),
+    only([5, 7], area("note", "Closing line")),
+  ], listHelp)),
+  only([5, 7], group("detailing", "Dark section with check points", [text("label", "Small label above the title"), text("title", "Title"), html("html", "Text"), image("image", "Image"), lines("points", "Check points")], hideHelp)),
+  only([5, 7], group("pair", "Two text boxes", [list("items", "Boxes", "box", "title", [text("title", "Title"), html("html", "Text")])], listHelp)),
+  only([6, 9], group("advantages", "Dark box with check points", [text("title", "Title"), lines("points", "Check points")], hideHelp)),
+  only([1, 2, 3, 4, 6, 8, 9], group("benefits", "Why choose us", [text("title", "Title"), only([1, 2, 3, 4, 8], area("text", "Text")), only([1, 2, 3, 4], image("image", "Image")), list("items", "Items", "item", "title", [only([6, 9], icon), text("title", "Title"), area("text", "Text")])], listHelp)),
+  only([8], group("improvements", "Centered cards", [text("title", "Title"), area("text", "Text", blankLine), list("items", "Cards", "card", "title", [icon, text("title", "Title"), area("text", "Text", blankLine)], "Four fit in one row.")], hideHelp)),
+  only([1, 3, 4], group("sectors", "Industries", [text("title", "Title"), area("text", "Text")], `${hideHelp} The industries themselves are edited under Home page.`)),
+  only([5, 6, 7, 8, 9], group("industries", "Industries", [label, text("title", "Title"), only([5, 6, 7, 9], area("text", "Text")), list("items", "Industries", "industry", "title", [icon, text("title", "Title")], "Six fit best.")], hideHelp)),
   group("projects", "Projects", [
+    only([5, 7], text("label", "Small label above the title")),
     text("title", "Title"),
     area("text", "Text"),
     list("items", "Projects", "project", "title", [image("image", "Image"), text("title", "Title"), area("text", "Text"), text("location", "Location"), text("area", "Area"), text("sector", "Sector"), text("scope", "Scope")]),
   ], "Hidden until you add a project."),
-  group("faqs", "Questions and answers", [text("title", "Title"), list("items", "Questions", "question", "question", [text("question", "Question"), area("answer", "Answer")])], listHelp),
-  group("closing", "Contact section", [text("title", "Title"), area("text", "Text")]),
+  only([5, 6, 7, 9], group("reviews", "Client reviews", [text("title", "Title")], `${hideHelp} The reviews themselves are edited under Home page.`)),
+  only([5, 6, 7, 8, 9], group("coverage", "Where we work", [text("title", "Title"), html("html", "Text"), text("note", "Line under the text"), html("endHtml", "Text below the region list")], `${hideHelp} The regions themselves are edited under Home page.`)),
+  only([5, 6, 7, 8, 9], group("articles", "Related articles", [text("title", "Title"), only([6, 8, 9], area("text", "Text"))], `${hideHelp} Articles with a matching topic appear first.`)),
+  group("faqs", "Questions and answers", [label, text("title", "Title"), list("items", "Questions", "question", "question", [text("question", "Question"), area("answer", "Answer")])], listHelp),
+  group("closing", "Contact section", [text("title", "Title"), area("text", "Text", blankLine)]),
+  only([6, 9], group("start", "Closing picture section", [text("title", "Title"), area("text", "Text", blankLine), image("image", "Background image")], hideHelp)),
 ];
+
+/** Only the fields that one service design shows. */
+export const fieldsForDesign = (design: number, fields: Field[] = serviceFields): Field[] =>
+  fields.filter((f) => !f.designs || f.designs.includes(design)).map((f) => (f.fields ? { ...f, fields: fieldsForDesign(design, f.fields) } : f));
 
 const linkFields = [text("label", "Text"), text("href", "Link", "A page on this site, such as /pricing, or a full web address.")];
 
@@ -85,7 +127,7 @@ export const contentForms: Record<ContentKey, { title: string; intro: string; vi
   },
   menu: {
     title: "Mega menu",
-    intro: "Columns and links of the Services menu, the red box beside them, and the other links in the header.",
+    intro: "Columns and links of the Services menu, the dark box beside them, and the other links in the header.",
     view: "/",
     fields: [
       text("servicesLabel", "Name of the mega menu"),

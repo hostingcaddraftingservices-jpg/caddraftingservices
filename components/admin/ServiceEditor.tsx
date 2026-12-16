@@ -7,7 +7,7 @@ import SchemaForm from "@/components/admin/SchemaForm";
 import SeoBox from "@/components/admin/SeoBox";
 import { Card, inputClass, Labeled, quietBtn } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
-import { serviceFields } from "@/lib/cms/schemas";
+import { fieldsForDesign } from "@/lib/cms/schemas";
 import type { Service } from "@/lib/cms/types";
 
 const designs = [
@@ -15,6 +15,11 @@ const designs = [
   { id: 2, name: "Workspace", note: "Red numbers band, service tabs, review wall" },
   { id: 3, name: "Coordination", note: "Red hero side, who-we-help cards" },
   { id: 4, name: "Conversion", note: "Centered sections, accordion, workflow cards" },
+  { id: 5, name: "Architectural BIM", note: "Dark hero, icon cards, steps, dark detailing section" },
+  { id: 6, name: "3D Modeling", note: "Framed image, red numbers, dark service tabs, photo ending" },
+  { id: 7, name: "Structural BIM", note: "Icon cards with a call to action, benefits with image" },
+  { id: 8, name: "Tekla BIM", note: "LOD levels, service cards with pictures, numbered reasons" },
+  { id: 9, name: "MEP BIM", note: "Two text columns, dark service tabs, five process cards" },
 ];
 
 /** All text in the content, for the SEO checks. */
@@ -34,15 +39,15 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
       <EditorHeader table="services" name="service" editor={editor as never} />
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-6">
-          <Card title="Page design" note="Change it any time. The content stays the same.">
+          <Card title="Page design" note="Change it any time. Your text stays saved. The form below shows only the sections of the chosen design.">
             <fieldset>
               <legend className="sr-only">Page design</legend>
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
                 {designs.map((d) => (
                   <label key={d.id} className={`cursor-pointer rounded-2xl border-2 bg-white p-3 has-focus-visible:outline-2 has-focus-visible:outline-brand ${item.design === d.id ? "border-brand" : "border-slate-200 hover:border-slate-400"}`}>
                     <input type="radio" name="design" checked={item.design === d.id} onChange={() => change({ design: d.id })} className="sr-only" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/images/admin/service-${d.id}.webp`} alt="" className="aspect-3/4 w-full rounded-lg border border-slate-200 object-cover object-top" />
+                    <img src={`/images/admin/service-${d.id}.webp`} alt="" className="aspect-4/3 w-full rounded-lg border border-slate-200 object-cover object-top" />
                     <span className="mt-2.5 block font-extrabold">{d.id}. {d.name}</span>
                     <span className="block text-sm leading-[1.4] text-slate-500">{d.note}</span>
                   </label>
@@ -53,7 +58,7 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
           <Card><Basics item={item} base="/services/" change={change} stopAutoSlug={editor.stopAutoSlug} /></Card>
           <div className="space-y-3">
             <h2 className="text-xl font-black">Page content</h2>
-            <SchemaForm fields={serviceFields} value={item.content as unknown as Record<string, unknown>} onChange={(content) => change({ content: content as unknown as Service["content"] })} />
+            <SchemaForm key={item.design} fields={fieldsForDesign(item.design)} value={item.content as unknown as Record<string, unknown>} onChange={(content) => change({ content: content as unknown as Service["content"] })} />
           </div>
           <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={menuLink} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.image)} text={plainText(item.content)} minWords={300} />
         </div>

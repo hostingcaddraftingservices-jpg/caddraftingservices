@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { defaultContent, defaultPosts, defaultServices } from "@/lib/cms/defaults";
+import { defaultContent, defaultPosts, defaultServices, withSampleData } from "@/lib/cms/defaults";
 import type { Enquiry, Post, Service } from "@/lib/cms/types";
 import { adminClient, publicClient, supabaseReady } from "@/lib/supabase";
 
@@ -190,4 +190,30 @@ export async function importDefaults() {
     ),
   ];
   for (const result of results) if (result?.error) fail(result.error);
+}
+
+/** Adds dummy data to every empty section of the saved services. Returns how many services changed. */
+export async function fillServices() {
+  const ids = (await listRows("services", "admin")).map((s) => s.id);
+  let changed = 0;
+  const fillOne = async (id: string) => {
+    const service = await getRow("services", "id", id, "admin");
+    if (!service) return;
+    const filled = withSampleData(service);
+    const before = Object.fromEntries(Object.keys(filled).map((key) => [key, service[key as keyof Service]]));
+    if (sameData(before, filled)) return;
+    await saveRow("services", { id, ...filled });
+    changed++;
+  };
+  // Ten at a time, so the database is not flooded
+  for (let i = 0; i < ids.length; i += 10) await Promise.all(ids.slice(i, i + 10).map(fillOne));
+  return changed;
+}
+
+/** Compares two values and ignores the order of keys, which Postgres does not keep. */
+function sameData(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  return [...keys].every((key) => sameData((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]));
 }

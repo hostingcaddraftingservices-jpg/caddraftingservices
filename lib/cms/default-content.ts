@@ -220,7 +220,7 @@ export const site = {
   footerText:
     "Delivering high-quality CAD Drafting and BIM Modeling services for the global AEC industry. Precision, accuracy, and quick turnaround.",
   copyright: "© 2026 CAD Drafting Services. All rights reserved.",
-  quoteButton: "Get a Free Quote",
+  quoteButton: "Get a Quote",
   socials: [
     { name: "LinkedIn", href: "https://www.linkedin.com/company/cad-drafting-services-online/" },
     { name: "X", href: "https://x.com/cds_insider" },
@@ -244,8 +244,13 @@ export const menu = {
       links: [
         link("BIM Services", "bim-services"),
         link("Architectural BIM", "architectural-bim-services"),
+        link("Architectural 3D Modeling", "architectural-3d-modeling-services"),
         link("Structural BIM", "structural-bim-modeling"),
+        link("Tekla BIM Services", "tekla-bim-services"),
         link("MEP BIM Services", "mep-bim-services"),
+        link("Mechanical BIM Services", "mechanical-bim-services"),
+        link("Electrical BIM Services", "electrical-bim-services"),
+        link("Plumbing BIM Services", "plumbing-bim-services"),
         link("MEP Coordination", "mep-coordination-services"),
         link("Clash Detection", "mep-clash-detection-services"),
         link("Revit Modeling", "revit-modeling"),
@@ -295,11 +300,9 @@ export const menu = {
     href: "/services",
   },
   links: [
-    { label: "Pricing", href: "/pricing" },
-    { label: "News", href: "/news-updates" },
     { label: "About Us", href: "/#about" },
+    { label: "Pricing", href: "/pricing" },
     { label: "Blogs", href: "/blogs" },
-    { label: "Contact Us", href: "/#contact" },
   ],
 };
 

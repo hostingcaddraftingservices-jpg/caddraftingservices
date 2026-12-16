@@ -1,7 +1,10 @@
 import "server-only";
 import { sampleArticles } from "@/lib/articles";
 import * as content from "@/lib/cms/default-content";
+import { exactServices } from "@/lib/cms/exact-services";
+import { emptyService } from "@/lib/cms/empty";
 import library from "@/lib/cms/service-library";
+import { extraBenefits, sampleCover, samplePicture, sampleProjects, serviceFaqs } from "@/lib/cms/sample-data";
 import type { Post, Service, SiteContent } from "@/lib/cms/types";
 import { servicesMenu, type MenuItem } from "@/lib/menu";
 import postData from "@/lib/posts.json";
@@ -76,7 +79,7 @@ const designFor = (category: string, slug: string) =>
 
 function buildService(item: MenuItem, category: MenuItem, parent: string, sort: number): Service {
   const lib = library[category.slug];
-  const excerpt = serviceText[item.slug] ?? home.services.find((s) => s.href === item.href)?.description ?? "";
+  const excerpt = serviceText[item.slug] ?? home.services.find((s) => s.href === item.href)?.description ?? `${item.label} for architects, engineers, and contractors.`;
   const toItem = ([icon, title, text]: [string, string, string]) => ({ icon, title, text });
   const isScan = item.slug === "scan-to-bim-services";
   const name = item.label;
@@ -93,16 +96,18 @@ function buildService(item: MenuItem, category: MenuItem, parent: string, sort: 
     sort,
     status: "published",
     seo_title: "",
-    seo_description: "",
-    focus_keyword: "",
+    seo_description: `${excerpt} Get a free quote within 24 hours.`.slice(0, 165),
+    focus_keyword: name.toLowerCase(),
     updated_at: "2026-12-15T00:00:00.000Z",
-    content: {
+    ...(exactServices[item.slug] as Partial<Service> | undefined),
+    content: exactServices[item.slug]?.content ?? {
+      ...emptyService.content,
       hero: {
         eyebrow: parent ? category.label : "Our services",
         title: isScan ? "Get top-tier Scan-to-BIM services" : name,
         text: isScan
           ? "We deliver precise as-built Revit models up to 10k sq. ft. in just one day. Whether it's arched ceilings or intricate MEP, we transform point clouds into construction-ready Revit models for restoration, retrofit, renovation, coordination, and prefabrication."
-          : excerpt,
+          : `${excerpt}\n\nWork with one team from the first file to the final delivery, with regular updates and a clear scope.`,
         points: lib.points,
         inputsLabel: "We work from what you have",
         inputs: lib.inputs,
@@ -113,32 +118,32 @@ function buildService(item: MenuItem, category: MenuItem, parent: string, sort: 
       },
       intro: {
         title: `What ${/services$/i.test(name) ? "our " + name + " cover" : name + " covers"}`,
-        text: `${excerpt}\n\nWe agree on the scope, the level of detail, and the delivery format before we start, so you know what you will receive and when. You can send a full project or a single task.`,
-        image: lib.image,
+        text: `${excerpt}\n\nWe agree on the scope, the level of detail, and the delivery format before we start, so you know what you will receive and when. You can send a full project or a single task.\n\nEvery ${name} project has one contact person who answers your questions and keeps the work on schedule.`,
+        image: isScan ? lib.image : samplePicture(sort + 1) === lib.image ? samplePicture(sort + 2) : samplePicture(sort + 1),
       },
       offerings: {
         title: isGroup ? "Choose the service you need" : "What you receive",
         text: isGroup ? "Each service can be ordered alone or as part of a larger package." : "Deliverables are agreed in advance and checked before they reach you.",
         items: isGroup
-          ? item.children.map((c, i) => ({ icon: lib.deliverables[i % 6][0], title: c.label, text: serviceText[c.slug] ?? "", href: c.href, image: lib.image }))
-          : lib.deliverables.map((d) => ({ ...toItem(d), href: "", image: lib.image })),
+          ? item.children.map((c, i) => ({ icon: lib.deliverables[i % 6][0], title: c.label, text: serviceText[c.slug] ?? "", href: c.href, image: samplePicture(sort + i) }))
+          : lib.deliverables.map((d, i) => ({ ...toItem(d), href: "", image: samplePicture(sort + i) })),
       },
       banner: {
         title: "Have a project ready?",
         text: "Share your drawings, models, or sketches. We confirm the scope and send a detailed quote within 24 hours.",
       },
-      detail: { title: "How we approach the work", html: lib.detail },
+      detail: { title: "How we approach the work", html: `<p><strong>${escape(name)}:</strong> ${escape(excerpt)}</p>${lib.detail}` },
       audience: { title: "Who we work with", text: "Teams use us for a single task, a busy period, or a whole project.", items: lib.audience.map(toItem) },
-      process: { title: "Our process, step by step", text: "A clear workflow, so you always know what happens next.", image: "/images/blog/dummy-08.webp", steps },
+      process: { title: "Our process, step by step", text: "A clear workflow, so you always know what happens next.", image: sampleCover(sort + 7), steps },
       benefits: {
         title: "Why teams choose us",
         text: "Good input, regular checks, and clear communication make the difference.",
-        image: "/images/services/3d-rendering.webp",
-        items: lib.benefits.map(([title, text]) => ({ title, text })),
+        image: sampleCover(sort + 2),
+        items: [...lib.benefits.map(([title, text]) => ({ title, text })), ...extraBenefits].slice(0, 6),
       },
       sectors: { title: "Industries we serve", text: "We support projects across diverse construction sectors." },
-      projects: { title: "Recent projects", text: "", items: [] },
-      faqs: { title: "Frequently asked questions", items: lib.faqs.map(([question, answer]) => ({ question, answer })) },
+      projects: sampleProjects(name, sort),
+      faqs: { title: "Frequently asked questions", items: [...serviceFaqs(name, excerpt, lib.deliverables.map((d) => d[1])), ...lib.faqs.map(([question, answer]) => ({ question, answer }))] },
       closing: { title: "Ready to start your project?", text: "Tell us what you need. Our team will reply with a clear scope, timeline, and quote." },
     },
   };
@@ -153,3 +158,28 @@ const visit = (items: MenuItem[], category: MenuItem | null, parent: string) => 
   }
 };
 visit(servicesMenu, null, "");
+
+const isEmpty = (value: unknown) => value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0);
+
+/** Fills the empty parts of a saved service with dummy data. Text that is already there stays. */
+export function withSampleData(service: Service): Partial<Service> {
+  const starter = defaultServices.find((s) => s.slug === service.slug);
+  const sameCategory = servicesMenu.find((c) => c.label === service.category) ?? servicesMenu[0];
+  const sample =
+    starter ??
+    buildService({ slug: service.slug, label: service.title, href: `/services/${service.slug}`, children: [] }, sameCategory, service.parent, service.sort);
+  // Designs 5 to 9 have extra sections. Their dummy text comes from the service made for that design.
+  const template = Object.values(exactServices).find((e) => e.design === service.design)?.content;
+  const fill = <T extends object>(saved: T | undefined, dummy: T): T =>
+    Object.fromEntries(Object.entries(dummy).map(([key, value]) => [key, isEmpty(saved?.[key as keyof T]) ? value : saved![key as keyof T]])) as T;
+  const content = Object.fromEntries(
+    Object.entries(sample.content).map(([section, dummy]) => [section, fill(service.content[section as keyof typeof service.content] as object, fill(dummy, template?.[section as keyof typeof dummy] ?? dummy))]),
+  ) as Service["content"];
+  return {
+    content,
+    excerpt: service.excerpt || sample.excerpt || `${service.title} for architects, engineers, and contractors.`,
+    image: service.image || sample.image,
+    seo_description: service.seo_description || sample.seo_description,
+    focus_keyword: service.focus_keyword || sample.focus_keyword,
+  };
+}

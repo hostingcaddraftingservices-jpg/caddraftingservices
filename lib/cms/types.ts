@@ -26,18 +26,35 @@ export type Post = {
 export type PostSummary = Omit<Post, "content" | "takeaways">;
 
 export type IconItem = { icon: string; title: string; text: string };
-export type ServiceContent = {
+/** Sections used only by service designs 5 to 9. */
+export type ExactContent = {
+  clients: { label: string; title: string; text: string; button: string; items: { name: string; image: string }[] };
+  second: { title: string; html: string; image: string };
+  helper: { title: string; text: string };
+  levels: { label: string; title: string; text: string; image: string; items: { name: string; title: string; text: string }[] };
+  detailing: { label: string; title: string; html: string; image: string; points: string[] };
+  pair: { items: { title: string; html: string }[] };
+  advantages: { title: string; points: string[] };
+  improvements: { title: string; text: string; items: IconItem[] };
+  industries: { label: string; title: string; text: string; items: { icon: string; title: string }[] };
+  reviews: { title: string };
+  coverage: { title: string; html: string; note: string; endHtml: string };
+  articles: { title: string; text: string };
+  start: { title: string; text: string; image: string };
+};
+
+export type ServiceContent = ExactContent & {
   hero: { eyebrow: string; title: string; text: string; points: string[]; inputsLabel: string; inputs: string[]; image: string; before: string; beforeLabel: string; afterLabel: string };
   intro: { title: string; text: string; image: string };
-  offerings: { title: string; text: string; items: (IconItem & { href: string; image: string })[] };
+  offerings: { label?: string; title: string; text: string; items: (IconItem & { href: string; image: string })[] };
   banner: { title: string; text: string };
-  detail: { title: string; html: string };
+  detail: { label?: string; title: string; html: string };
   audience: { title: string; text: string; items: IconItem[] };
-  process: { title: string; text: string; image: string; steps: { title: string; text: string }[] };
-  benefits: { title: string; text: string; image: string; items: { title: string; text: string }[] };
+  process: { label?: string; title: string; text: string; image: string; note?: string; steps: { title: string; text: string; icon?: string }[] };
+  benefits: { title: string; text: string; image: string; items: { title: string; text: string; icon?: string }[] };
   sectors: { title: string; text: string };
-  projects: { title: string; text: string; items: { image: string; title: string; text: string; location: string; area: string; sector: string; scope: string }[] };
-  faqs: { title: string; items: { question: string; answer: string }[] };
+  projects: { label?: string; title: string; text: string; items: { image: string; title: string; text: string; location: string; area: string; sector: string; scope: string }[] };
+  faqs: { label?: string; title: string; items: { question: string; answer: string }[] };
   closing: { title: string; text: string };
 };
 

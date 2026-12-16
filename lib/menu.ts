@@ -10,16 +10,21 @@ const item = (label: string, slug: string, children: MenuItem[] = []): MenuItem 
 /** Three levels: category, service, capability. */
 export const servicesMenu: MenuItem[] = [
   item("BIM Services", "bim-services", [
-    item("Architectural", "architectural-bim-services", [
+    item("Architectural BIM Services", "architectural-bim-services", [
       item("PDF to BIM Conversion Services", "pdf-to-bim"),
       item("CAD to BIM Conversion Services", "cad-to-bim-conversion"),
       item("Architectural Drawing Documentation", "architectural-drawing-documentation"),
       item("Construction Drawings", "construction-drawings"),
       item("Revit Modeling", "revit-modeling"),
     ]),
-    item("Structural", "structural-bim-modeling"),
-    item("MEP", "mep", [
+    item("Architectural 3D Modeling Services", "architectural-3d-modeling-services"),
+    item("Structural BIM Services", "structural-bim-modeling"),
+    item("Tekla BIM Services", "tekla-bim-services"),
+    item("MEP Services", "mep", [
       item("MEP BIM Services", "mep-bim-services"),
+      item("Mechanical BIM Services", "mechanical-bim-services"),
+      item("Electrical BIM Services", "electrical-bim-services"),
+      item("Plumbing BIM Services", "plumbing-bim-services"),
       item("MEP Clash Detection Services", "mep-clash-detection-services"),
       item("MEP Coordination Services", "mep-coordination-services"),
     ]),

@@ -84,6 +84,13 @@ const paths = {
   phoneSolid: <path fill="currentColor" strokeWidth="0" d="M7.5 1.5L2.8 2.6A1.7 1.7 0 0 0 1.5 4.2 18.3 18.3 0 0 0 19.8 22.5a1.7 1.7 0 0 0 1.6-1.3l1.100-4.7a1.7 1.7 0 0 0-1-2l-4.7-2a1.7 1.7 0 0 0-2 .5l-1.900 2.3a15 15 0 0 1-6.2-6.2L9 7.2a1.7 1.7 0 0 0 .5-2l-2-2.7z" />,
   mailSolid: <path fill="currentColor" strokeWidth="0" d="M3 4h18a2 2 0 0 1 2 1.8L12 13.5 1 5.8A2 2 0 0 1 3 4zm-2 4.3V18a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8.3l-11 7.6z" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
+  quote: <path fill="currentColor" strokeWidth="0" d="M2 5.500A2.500 2.500 0 0 1 4.500 3H8a2.500 2.500 0 0 1 2.500 2.500V14A6 6 0 0 1 4.500 20H4a1.300 1.300 0 0 1-1.300-1.300v-.9A1.300 1.300 0 0 1 4 16.500h.5A2.500 2.500 0 0 0 7 14v-1H4.500A2.500 2.500 0 0 1 2 10.500zM13.500 5.500A2.500 2.500 0 0 1 16 3h3.500A2.500 2.500 0 0 1 22 5.500V14a6 6 0 0 1-6 6h-.5a1.300 1.300 0 0 1-1.300-1.300v-.9a1.300 1.300 0 0 1 1.300-1.300h.5a2.500 2.500 0 0 0 2.500-2.500v-1H16a2.500 2.500 0 0 1-2.500-2.500z" />,
+  zap: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  send: <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />,
+  droplet: <path d="M12 2.500S5 9.800 5 15a7 7 0 0 0 14 0c0-5.200-7-12.500-7-12.500z" />,
+  shield: <path d="M12 2l8 3v6c0 5-3.400 9.300-8 11-4.600-1.700-8-6-8-11V5zM8.500 12l2.500 2.500 4.500-5" />,
+  clock: <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2" />,
   mail: (
     <>
       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -109,7 +116,7 @@ const paths = {
 export type IconName = keyof typeof paths;
 
 /** Icons offered in the admin panel. */
-export const contentIcons: IconName[] = ["cube", "layers", "ruler", "clipboard", "list", "folder", "pencil", "settings", "helmet", "wrench", "building", "key", "search", "bank", "home", "factory", "image", "eye", "sun", "megaphone", "grid", "users", "userCheck", "calendar", "globe", "file", "check", "phone", "mail", "pin"];
+export const contentIcons: IconName[] = ["cube", "layers", "ruler", "clipboard", "list", "folder", "pencil", "settings", "helmet", "wrench", "building", "key", "search", "bank", "home", "factory", "image", "eye", "sun", "megaphone", "grid", "users", "userCheck", "calendar", "globe", "file", "check", "phone", "mail", "pin", "zap", "droplet", "shield", "clock", "send", "compare"];
 
 /** Names come from the admin panel, so an unknown one falls back to a check mark. */
 type Props = { name: string; size?: number; strokeWidth?: number; className?: string };

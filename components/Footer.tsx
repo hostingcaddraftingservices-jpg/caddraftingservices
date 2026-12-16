@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "@/components/SiteImage";
-import Icon from "@/components/Icon";
 import CookiePreferences from "@/components/CookiePreferences";
 import { getHome, getSite } from "@/lib/cms";
 import { telHref } from "@/lib/ui";
@@ -11,8 +10,8 @@ const heading =
 export default async function Footer() {
   const [site, { services }] = await Promise.all([getSite(), getHome()]);
   return (
-    <footer className="border-t border-line bg-blush pt-[60px] text-muted">
-      <div className="wrap grid gap-[30px] pb-3 min-[641px]:grid-cols-2 min-[993px]:grid-cols-[2fr_1.2fr_1fr] min-[993px]:gap-10">
+    <footer className="border-t border-[#eaeaea] bg-[#f8f9fa] pt-[60px] text-muted">
+      <div className="wrap grid gap-[30px] pb-[72px] min-[641px]:grid-cols-2 min-[993px]:grid-cols-[2fr_1.2fr_1fr] min-[993px]:gap-10">
         <div>
           <Link href="/" className="mb-5 inline-block">
             <Image src={site.logo} alt={`${site.name} logo`} width={834} height={310} sizes="162px" className="h-[60px] w-auto" />
@@ -52,18 +51,9 @@ export default async function Footer() {
           <p>
             Phone: <a href={telHref(site.phone)} className="hover:text-brand">{site.phone}</a>
           </p>
-          <ul className="mt-5 flex gap-3">
-            {site.socials.map((s) => (
-              <li key={s.name}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="flex size-10 items-center justify-center rounded-full bg-night text-white transition-colors hover:bg-brand">
-                  <Icon name={s.name} size={16} />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
-      <div className="bg-[#f5e4e3] py-5 text-sm">
+      <div className="bg-[#e9ecef] py-5 text-sm">
         <div className="wrap flex flex-wrap items-center justify-center gap-4 text-center">
           <span>{site.copyright}</span>
           <span aria-hidden>|</span>

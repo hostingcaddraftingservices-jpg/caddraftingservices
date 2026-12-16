@@ -42,10 +42,10 @@ export const readingTime = (html: string) => Math.max(1, Math.round(html.replace
 /** Only site paths, web addresses, and mail or phone links are accepted as links and image addresses. */
 export const isSafeUrl = (value: string) => value === "" || /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i.test(value);
 
-/** Walks through saved settings: cleans rich text ("html" fields) and rejects unsafe links. */
+/** Walks through saved settings: cleans rich text ("html" and "endHtml" fields) and rejects unsafe links. */
 export function cleanContent(value: unknown, key = ""): unknown {
   if (typeof value === "string") {
-    if (key === "html") return cleanHtml(value);
+    if (key === "html" || key === "endHtml") return cleanHtml(value);
     if (/^(href|image|logo|src|to|before|cover|ogImage)$/.test(key) && !isSafeUrl(value.trim())) return "";
     return value.slice(0, 20000);
   }
