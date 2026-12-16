@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import Image from "@/components/SiteImage";
 import ServicesMenu from "@/components/site/ServicesMenu";
@@ -18,6 +18,48 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const header = useRef<HTMLElement>(null);
+
+  // The header is not pinned: it leaves the screen together with the page and comes back when the visitor scrolls up.
+  useEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    let last = window.scrollY;
+    let shift = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const move = (to: number, smooth: boolean) => {
+      shift = to;
+      el.style.transition = smooth ? "transform .4s ease-out" : "none";
+      el.style.transform = to ? `translateY(-${to}px)` : "";
+      // Bars that stick below the header, such as the one in articles, follow it with these two values.
+      const root = document.documentElement.style;
+      root.setProperty("--header-bottom", `${el.offsetHeight + (parseFloat(getComputedStyle(el).top) || 0) - to}px`);
+      root.setProperty("--header-speed", smooth ? ".4s" : "0s");
+    };
+    move(0, false);
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      const top = parseFloat(getComputedStyle(el).top) || 0; // -40px on large screens, for the top bar
+      const height = el.offsetHeight + top;
+      const limit = Math.min(height, Math.max(0, y + top));
+      const step = y - last;
+      if (Math.abs(step) < 2) return;
+      last = y;
+      if (step < 0 || el.querySelector('[aria-expanded="true"]')) {
+        if (shift) move(0, true);
+      } else if (shift < limit) {
+        move(Math.min(limit, shift + step), false);
+      }
+      // Never stop with half a header on the screen.
+      clearTimeout(timer);
+      if (shift > 0 && shift < height && limit === height) timer = setTimeout(() => move(shift > height / 2 ? height : 0, true), 120);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const contactHref = pathname === "/" || pathname === "/pricing" || pathname.startsWith("/services") ? "#contact" : "/#contact";
   // "/#about" scrolls smoothly when the visitor is already on the home page.
@@ -25,8 +67,10 @@ export default function Header() {
   const isCurrent = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
-    // The 40px top bar scrolls away, the navbar itself stays pinned.
-    <header className="sticky top-0 z-[1000] border-b border-[#eaeaea] bg-white/95 text-ink backdrop-blur-[10px] lg:-top-10">
+    <header
+      ref={header}
+      className="site-original sticky top-0 z-[1000] border-b border-[#eaeaea] bg-white/95 text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
+    >
       <div className="h-10 border-b border-[#eaeaea] bg-white text-xs max-lg:hidden">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-10">
           <div className="flex items-center gap-[25px]">

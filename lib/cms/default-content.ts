@@ -60,7 +60,17 @@ const heroSlides = [
     image: "/images/services/cad.webp",
     text: "Get exact CAD drawings for your buildings – constructions, MEP, landscapes, interiors, etc. We offer precise drawings created by our experienced staff to assist contractors in carrying out their jobs effectively.",
   },
-  ...[0, 1, 3, 5].map((i) => ({
+  {
+    title: "Industry-Leading Dedicated Workforce Solutions",
+    image: "/images/hero/workforce.webp",
+    text: "Hire dedicated offshore CAD drafters and BIM modelers who work as an extension of your in-house team. Scale your production capacity, slash hiring costs, and speed up turnaround times with dedicated resources.",
+  },
+  {
+    title: "Premier MEP BIM Services",
+    image: "/images/hero/mep.webp",
+    text: "We deliver precise 3D MEP coordination models that prevent spatial clashes on site. Fully coordinated HVAC, plumbing, electrical, and fire protection systems aligned for seamless construction.",
+  },
+  ...[1, 3].map((i) => ({
     title: services[i].title,
     image: services[i].image,
     text: services[i].description,
@@ -124,7 +134,7 @@ const standards = [
 
 const processSteps = [
   { icon: "search", title: "Discovery & Scoping", text: "We review your drawings, models, and goals to define deliverables, level of detail, applicable standards, and timelines before any work begins." },
-  { icon: "file", title: "Contract Alignment", text: "Scope, pricing, milestones, and confidentiality terms are agreed in writing, so both teams share the same expectations from day one." },
+  { icon: "file", title: "Contract Alignment", text: "NDAs, service agreements, and SLAs are signed to ensure full confidentiality, accountability, and clarity in engagement documentation expectations." },
   { icon: "users", title: "Team Allocation", text: "A dedicated team of CAD/BIM specialists is assembled and briefed. Project leads, modelers, and QA reviewers are matched to your scope and complexity." },
   { icon: "settings", title: "Execution & QA", text: "Drawings and models are produced to your standards, with regular progress updates and a multi-tier QA/QC review at every stage." },
   { icon: "check", title: "Final Delivery", text: "Final files are delivered in your preferred formats, fully checked, well layered, and ready to use on your project." },

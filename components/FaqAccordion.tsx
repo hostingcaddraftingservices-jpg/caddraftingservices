@@ -9,6 +9,8 @@ type Item = { question: string; answer: string; href?: string };
 const styles = {
   /** Separate white boxes */
   boxes: { list: "flex flex-col gap-4", item: "rounded-2xl border border-slate-300 bg-white hover:border-brand/30", open: "border-brand/40 border-l-[5px] border-l-brand", pad: "px-6 py-[22px]", answer: "px-6 pb-6" },
+  /** Home design 1 */
+  original: { list: "flex flex-col gap-4", item: "rounded-2xl border border-slate-300 bg-white hover:border-brand/30 hover:shadow-[0_4px_20px_#0f172a08]", open: "border-brand/40", pad: "px-6 py-[22px]", answer: "px-6 pb-6 text-[.95rem] leading-[1.6]!" },
   /** Thin lines, no boxes */
   lines: { list: "divide-y divide-slate-300 border-y border-slate-300", item: "", open: "", pad: "py-5", answer: "pb-6 pr-12" },
   /** One joined table */
@@ -37,7 +39,7 @@ export default function FaqAccordion({ items, variant = "boxes", firstOpen = fal
                 <span className={`text-[1.1rem] leading-[1.4] font-extrabold transition-colors group-hover:text-brand ${isOpen ? "text-brand" : "text-slate-900"}`}>
                   {faq.question}
                 </span>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand/8 text-brand">
+                <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${variant === "original" && !isOpen ? "bg-slate-100 text-slate-600 transition-colors group-hover:bg-brand/8 group-hover:text-brand" : "bg-brand/8 text-brand"}`}>
                   <Icon name="plus" size={16} className={`transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} />
                 </span>
               </button>

@@ -12,7 +12,7 @@ const intro = "mb-[30px] text-[.95rem] leading-[1.5] text-slate-500";
 export default async function FaqContact() {
   const { faqs } = await getHome();
   return (
-    <section id="contact" className="bg-blush px-[5%] py-[100px] max-[769px]:px-0 max-[769px]:py-[60px]">
+    <section id="contact" className="bg-[#fafafa] px-[5%] py-[100px] max-[769px]:px-0 max-[769px]:py-[60px]">
       <div className="wrap grid gap-[60px] min-[1025px]:grid-cols-2 min-[1025px]:gap-[50px]">
         <Reveal className="min-w-0">
           <div className={card}>
@@ -20,7 +20,7 @@ export default async function FaqContact() {
             <p className={intro}>
               Quick answers to common questions about our CAD drafting, Revit modeling, and coordination services.
             </p>
-            <FaqAccordion items={faqs} />
+            <FaqAccordion items={faqs} variant="original" />
           </div>
         </Reveal>
         <Reveal className="min-w-0 delay-200">
@@ -29,7 +29,7 @@ export default async function FaqContact() {
             <p className={intro}>
               Fill out the form below to receive a free pricing estimate and detailed technical proposal within 24 hours.
             </p>
-            <ContactForm />
+            <ContactForm short />
           </div>
         </Reveal>
       </div>

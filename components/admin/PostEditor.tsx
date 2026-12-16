@@ -70,7 +70,7 @@ export default function PostEditor({ post, topics, categories, siteUrl, siteName
                 />
               )}
             </Labeled>
-            <Toggle label="Featured post" help="Large article at the top of the blog" checked={item.featured} onChange={(featured) => change({ featured })} />
+            <Toggle label="Featured post" help="Shown first in the list of articles" checked={item.featured} onChange={(featured) => change({ featured })} />
           </Card>
           <Card title="Cover image">
             <ImageField label="Cover image" value={item.cover} onChange={(cover) => change({ cover })} />

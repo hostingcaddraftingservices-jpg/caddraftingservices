@@ -8,7 +8,7 @@ export default async function Services() {
   return (
     <section id="services" className="px-[5%] py-[100px]">
       <div className="wrap">
-        <h2 className={`mb-[15px] bg-linear-135 from-[#ff4d4d] to-brand bg-clip-text text-center text-[2.6rem] font-black tracking-[-.8px] text-transparent ${h2Responsive}`}>
+        <h2 className={`mb-5 bg-linear-135 from-[#ff4d4d] to-brand bg-clip-text text-center text-5xl leading-[1.6] font-extrabold text-transparent ${h2Responsive}`}>
           Our Core Pillars of Excellence
         </h2>
         <p className="mx-auto mb-[60px] max-w-[800px] text-center text-[1.2rem] leading-[1.6] text-muted">
@@ -17,7 +17,7 @@ export default async function Services() {
 
         {/* The rotating conic gradient shows through the 3px padding as an animated border. */}
         <div className="relative overflow-hidden rounded-[19px] bg-slate-400 p-[3px]">
-          <div className="pointer-events-none absolute -top-1/2 -left-1/2 size-[200%] animate-rotate-border bg-[conic-gradient(transparent_20%,#c90428_40%,#ff333d_50%,#c90428_60%,transparent_80%)]" />
+          <div className="pointer-events-none absolute -top-1/2 -left-1/2 size-[200%] animate-rotate-border bg-[conic-gradient(transparent_20%,#d2042d_40%,#ff333d_50%,#d2042d_60%,transparent_80%)]" />
           <div className="relative grid gap-[1.5px] overflow-hidden rounded-2xl bg-slate-300 min-[641px]:grid-cols-2 min-[1025px]:grid-cols-3">
             {services.map((s) => (
               <Link

@@ -19,7 +19,7 @@ export default function Process() {
 
   return (
     <section className="relative overflow-hidden border-y border-slate-200 bg-blush pt-[100px] pb-[115px]">
-      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-[300px] w-[700px] -translate-x-1/2 bg-[radial-gradient(#c904280d_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-[300px] w-[700px] -translate-x-1/2 bg-[radial-gradient(#de424a0d_0%,transparent_70%)]" />
       <div
         className="relative mx-auto max-w-[860px] px-5"
         onMouseEnter={() => setPaused(true)}
@@ -52,7 +52,7 @@ export default function Process() {
                 <span
                   className={`flex size-[52px] items-center justify-center rounded-full border-2 text-[.78rem] font-extrabold tracking-[.5px] transition-all duration-300 max-[481px]:size-[42px] max-[481px]:text-[.7rem] ${
                     i === active
-                      ? "scale-112 border-coral bg-coral text-white shadow-[0_0_0_5px_#c904281f,0_8px_24px_#c904284d]"
+                      ? "scale-112 border-coral bg-coral text-white shadow-[0_0_0_5px_#de424a1f,0_8px_24px_#de424a4d]"
                       : i < active
                         ? "border-coral/35 bg-coral/8 text-coral"
                         : "border-slate-300 bg-white text-slate-400 shadow-[0_2px_8px_#0000000f]"
@@ -76,7 +76,7 @@ export default function Process() {
           key={active}
           className="animate-card-in rounded-[20px] border border-[#e8edf3] bg-white px-12 pt-14 pb-11 text-center shadow-[0_4px_6px_#0000000a,0_20px_50px_#0000000f] max-[769px]:px-6 max-[769px]:pt-10 max-[769px]:pb-8"
         >
-          <div className="mx-auto mb-7 flex size-[68px] items-center justify-center rounded-2xl bg-linear-135 from-coral to-[#ff6b6b] text-white shadow-[0_10px_28px_#c9042847]">
+          <div className="mx-auto mb-7 flex size-[68px] items-center justify-center rounded-2xl bg-linear-135 from-coral to-[#ff6b6b] text-white shadow-[0_10px_28px_#de424a47]">
             <Icon name={step.icon} size={30} strokeWidth={2.2} />
           </div>
           <h3 className="mb-3.5 text-[1.55rem] font-black tracking-[-.3px] text-slate-900 max-[769px]:text-[1.3rem]">{step.title}</h3>

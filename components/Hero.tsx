@@ -25,7 +25,7 @@ export default function Hero() {
           <Image src={s.image} alt="" fill sizes="100vw" priority={i === 0} className="object-cover" />
         </div>
       ))}
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#262525eb_0%,#8f0008a6_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,#0a0a0ae6_0%,#82000099_100%)]" />
 
       <div key={active} className="wrap relative z-2 animate-hero-in text-center">
         <h1 className="mb-6 bg-[linear-gradient(135deg,#fff_45%,#ff333d_100%)] bg-clip-text text-[64px] leading-[1.1] font-extrabold text-transparent drop-shadow-[0_4px_12px_#0006] max-[1025px]:text-[2.8rem] max-[769px]:text-[2.2rem]">

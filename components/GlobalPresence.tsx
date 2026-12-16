@@ -34,7 +34,7 @@ export default async function GlobalPresence() {
               ))}
             </ul>
 
-            <ul className="mt-[25px] flex w-full max-w-[1000px] justify-evenly gap-6 rounded-2xl border border-white/8 bg-night px-6 py-4 shadow-[0_12px_36px_#0000004d] max-[992px]:flex-col max-[992px]:gap-5 max-[992px]:p-6">
+            <ul className="mt-[25px] flex w-full max-w-[1000px] justify-evenly gap-6 rounded-2xl border border-white/8 bg-[#0b0f19] px-6 py-4 shadow-[0_12px_36px_#0000004d] max-[992px]:flex-col max-[992px]:gap-5 max-[992px]:p-6">
               {trustItems.map((item) => (
                 <li key={item} className="flex flex-1 items-center justify-center gap-3 text-[1.3rem] font-semibold">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="mt-0.5 shrink-0" aria-hidden>

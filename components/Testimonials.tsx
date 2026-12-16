@@ -43,7 +43,7 @@ export default async function Testimonials() {
               {testimonials.map((t) => (
                 <figure
                   key={t.name}
-                  className="flex w-[420px] flex-col rounded-[20px] border border-black/5 bg-white p-[35px] shadow-[0_10px_30px_#00000008] transition-all duration-300 ease-out-expo hover:-translate-y-[5px] hover:border-brand/15 hover:shadow-[0_20px_40px_#c904280f] max-[481px]:w-[85vw] max-[481px]:p-6"
+                  className="flex w-[420px] flex-col rounded-[20px] border border-black/5 bg-white p-[35px] shadow-[0_10px_30px_#00000008] transition-all duration-300 ease-out-expo hover:-translate-y-[5px] hover:border-brand/15 hover:shadow-[0_20px_40px_#d2042d0f] max-[481px]:w-[85vw] max-[481px]:p-6"
                 >
                   <blockquote className="mb-[25px] grow text-[.98rem] leading-[1.75] text-slate-600 italic">
                     &quot;{t.quote}&quot;

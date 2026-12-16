@@ -14,4 +14,7 @@ export const sectionPad = "py-20 lg:py-28";
 export const btnQuiet =
   "inline-block rounded-lg border px-6 py-3 font-semibold transition-colors duration-300";
 
+/** Wide column of the blog pages, as wide as the header. */
+export const blogWrap = "mx-auto w-full max-w-[1440px] px-5 lg:px-10";
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`;

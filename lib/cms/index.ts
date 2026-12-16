@@ -30,7 +30,8 @@ export const deadServiceLink = cache(async () => {
 
 export const getHome = cache(async () => {
   const [home, isDead] = await Promise.all([getContent("home"), deadServiceLink()]);
-  return { ...home, services: home.services.filter((s) => !isDead(s.href)) };
+  // A card whose service page does not exist yet opens the list of all services.
+  return { ...home, services: home.services.map((s) => (isDead(s.href) ? { ...s, href: "/services" } : s)) };
 });
 
 /** The menu always shows every label. A label whose service does not exist yet opens the list of all services. */

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "@/components/SiteImage";
-import { btnPrimary, lead, sectionTitle } from "@/lib/ui";
+import { blogWrap, btnPrimary, lead, sectionTitle } from "@/lib/ui";
 
 export default function BlogCta() {
   return (
@@ -13,7 +13,7 @@ export default function BlogCta() {
         className="-z-10 object-cover object-[50%_35%] opacity-35 mix-blend-screen grayscale invert"
       />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-brand via-brand/80 to-transparent" />
-      <div className="wrap">
+      <div className={blogWrap}>
         <h2 className={`max-w-[640px] ${sectionTitle}`}>Looking for custom VDC resources?</h2>
         <p className={`mt-4 max-w-[560px] text-white/90 ${lead}`}>
           Get in touch with our team to secure dedicated BIM coordinators or request custom case study packages.

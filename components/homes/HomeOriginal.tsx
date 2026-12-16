@@ -11,7 +11,7 @@ import Testimonials from "@/components/Testimonials";
 
 export default function HomeOriginal() {
   return (
-    <main>
+    <main className="site-original bg-white">
         <Hero />
         <TechStack />
         <About />
