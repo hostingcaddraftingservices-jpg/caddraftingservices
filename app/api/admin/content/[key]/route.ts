@@ -18,5 +18,6 @@ export const POST = adminRoute<{ key: string }>(async (request, params) => {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new StoreError("The form could not be read.", 400);
   // Only the known fields of this section are stored.
   const known = Object.fromEntries(Object.entries(value).filter(([field]) => Object.hasOwn(defaultContent[key], field)));
-  await saveContent(key, cleanContent(known));
+  // Fields that the form does not show keep their value.
+  await saveContent(key, { ...(await getContent(key)), ...(cleanContent(known) as object) });
 });

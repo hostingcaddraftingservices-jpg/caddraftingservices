@@ -78,6 +78,7 @@ const paths = {
   upload: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />,
   external: <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />,
   logout: <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,
+  code: <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />,
   inbox: <path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z" />,
   swap: <path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" />,
   pinSolid: <path fill="currentColor" strokeWidth="0" fillRule="evenodd" d="M12 1a8.5 8.5 0 0 0-8.5 8.5C3.5 15.5 12 23 12 23s8.5-7.5 8.5-13.5A8.5 8.5 0 0 0 12 1zm0 11.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />,

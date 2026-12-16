@@ -1,13 +1,16 @@
 import "server-only";
 import type { Metadata } from "next";
-import { getContent } from "@/lib/cms";
+import { getContent, getPageExtra } from "@/lib/cms";
+import { defaultContent } from "@/lib/cms/defaults";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
 export const absolute = (path: string) => (path.startsWith("/") ? SITE_URL + path : path);
 
+type MetaInput = { title: string; description: string; path: string; image?: string; type?: "website" | "article" };
+
 /** Title, description, canonical, and social tags for one page. */
-export const buildMetadata = ({ title, description, path, image, type = "website" }: { title: string; description: string; path: string; image?: string; type?: "website" | "article" }): Metadata => ({
+export const buildMetadata = ({ title, description, path, image, type = "website" }: MetaInput): Metadata => ({
   title,
   description,
   alternates: { canonical: path },
@@ -15,11 +18,25 @@ export const buildMetadata = ({ title, description, path, image, type = "website
   twitter: { card: "summary_large_image", title, description, images: image ? [image] : undefined },
 });
 
-/** Metadata for fixed pages, editable under Admin > Page SEO. */
+/** The same, with the canonical, robots, and sharing settings from Admin > Pages SEO. */
+export async function seoMetadata(input: MetaInput): Promise<Metadata> {
+  const extra = await getPageExtra(input.path);
+  const share = buildMetadata({ ...input, title: extra.ogTitle || input.title, description: extra.ogDescription || input.description, image: extra.ogImage || input.image });
+  return {
+    ...share,
+    title: input.title,
+    description: input.description,
+    alternates: { canonical: extra.canonical || input.path },
+    robots: extra.index && extra.follow ? undefined : { index: extra.index, follow: extra.follow },
+  };
+}
+
+/** Metadata for fixed pages, editable under Admin > Pages SEO. */
 export async function pageMetadata(path: string): Promise<Metadata> {
   const seo = await getContent("seo");
-  const page = seo.pages.find((p) => p.path === path);
-  return buildMetadata({ title: page?.title || seo.title, description: page?.description || seo.description, path, image: seo.ogImage });
+  const find = (from: typeof seo) => (path === "/" ? from : from.pages.find((p) => p.path === path));
+  const [page, starter] = [find(seo), find(defaultContent.seo)];
+  return seoMetadata({ title: page?.title || starter?.title || seo.title, description: page?.description || starter?.description || seo.description, path, image: seo.ogImage });
 }
 
 /** Structured data for search engines. */
@@ -30,3 +47,21 @@ export const breadcrumbLd = (items: { label: string; href: string }[]) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.label, item: absolute(item.href) })),
 });
+
+/** Writes saved image descriptions into images inside rich text. */
+export function withAlts<T>(value: T, alts: { src: string; alt: string }[]): T {
+  if (!alts.length) return value;
+  if (typeof value === "string") {
+    if (!value.includes("<img")) return value;
+    return value.replace(/<img\b[^>]*>/g, (tag) => {
+      const src = tag.match(/\ssrc="([^"]*)"/)?.[1].replace(/&amp;/g, "&");
+      const alt = alts.find((a) => a.src === src)?.alt;
+      if (!alt) return tag;
+      const safe = alt.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      return tag.replace(/\salt="[^"]*"/, "").replace("<img", () => `<img alt="${safe}"`);
+    }) as T;
+  }
+  if (Array.isArray(value)) return value.map((v) => withAlts(v, alts)) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withAlts(v, alts)])) as T;
+  return value;
+}

@@ -322,7 +322,12 @@ export const seo = {
     "High quality CAD Drafting, BIM Modeling, Scan to BIM, and 3D Rendering services for AEC professionals worldwide. 22+ years serving global clients.",
   ogImage: "/images/blog/dummy-03.webp",
   googleVerification: "",
+  bingVerification: "",
   googleAnalyticsId: "",
+  tagManagerId: "",
+  metaPixelId: "",
+  clarityId: "",
+  robotsBlocked: [] as string[],
   pages: [
     { path: "/services", title: "Services | CAD Drafting Services", description: "CAD drafting, BIM modeling, Scan to BIM, 3D rendering, façade, and shop drawing services." },
     { path: "/blogs", title: "Blog | CAD Drafting Services", description: "Stay updated with the latest trends in digital construction, LOD standards, and international CAD/BIM compliance." },

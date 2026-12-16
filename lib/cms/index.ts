@@ -1,9 +1,10 @@
 import "server-only";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { cache } from "react";
 import { defaultContent } from "@/lib/cms/defaults";
 import { getRow, listRows, readContent } from "@/lib/cms/store";
 import type { ContentKey, PostSummary, ServiceSummary, SiteContent } from "@/lib/cms/types";
+import { emptyExtra, type SeoExtra } from "@/lib/seo-rules";
 
 /* Read functions for public pages. cache() means one request per page, however many components ask. */
 
@@ -12,6 +13,11 @@ const savedContent = cache(readContent);
 export async function getContent<K extends ContentKey>(key: K): Promise<SiteContent[K]> {
   const saved = (await savedContent())[key] as Partial<SiteContent[K]> | undefined;
   return { ...defaultContent[key], ...saved };
+}
+
+/** Robots, sharing, schema, and image settings of one page, from Admin > Pages SEO. */
+export async function getPageExtra(path: string): Promise<SeoExtra> {
+  return { ...emptyExtra, ...((await savedContent())[`seo:${path}`] as Partial<SeoExtra> | undefined) };
 }
 
 export const getSite = () => getContent("site");
@@ -46,6 +52,7 @@ export const getMenu = cache(async () => {
 export async function redirectOrNotFound(path: string): Promise<never> {
   const { items } = await getContent("redirects");
   const match = items.find((r) => r.from.replace(/\/$/, "") === path);
-  if (match) permanentRedirect(match.to);
+  if (match?.temporary) redirect(match.to);
+  if (match?.to) permanentRedirect(match.to);
   notFound();
 }

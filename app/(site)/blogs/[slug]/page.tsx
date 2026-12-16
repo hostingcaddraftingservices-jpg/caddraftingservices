@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import PageSeo from "@/components/PageSeo";
 import ArticleView from "@/components/blog/ArticleView";
-import { getContent, getPost, getPosts, redirectOrNotFound } from "@/lib/cms";
-import { absolute, breadcrumbLd, buildMetadata, jsonLd } from "@/lib/seo";
+import { getContent, getPageExtra, getPost, getPosts, redirectOrNotFound } from "@/lib/cms";
+import { absolute, breadcrumbLd, seoMetadata, withAlts } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [post, site] = await Promise.all([getPost(slug), getContent("site")]);
   if (!post) return {};
-  return buildMetadata({
+  return seoMetadata({
     title: post.seo_title || `${post.title} | ${site.name}`,
     description: post.seo_description || post.excerpt,
     path: `/blogs/${slug}`,
@@ -24,7 +25,7 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return redirectOrNotFound(`/blogs/${slug}`);
-  const site = await getContent("site");
+  const [site, { alts }] = await Promise.all([getContent("site"), getPageExtra(`/blogs/${slug}`)]);
   const data = [
     {
       "@context": "https://schema.org",
@@ -41,9 +42,8 @@ export default async function ArticlePage({ params }: Props) {
     breadcrumbLd([{ label: "Home", href: "/" }, { label: "Blog", href: "/blogs" }, { label: post.title, href: `/blogs/${slug}` }]),
   ];
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
-      <ArticleView post={post} />
-    </>
+    <PageSeo path={`/blogs/${slug}`} schema={data}>
+      <ArticleView post={withAlts(post, alts)} />
+    </PageSeo>
   );
 }

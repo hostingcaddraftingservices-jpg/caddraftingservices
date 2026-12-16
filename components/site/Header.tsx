@@ -9,8 +9,8 @@ import ServicesMenu from "@/components/site/ServicesMenu";
 import { useSite } from "@/components/site/SiteProvider";
 import { btnPrimary, telHref } from "@/lib/ui";
 
-const contactLink = "flex items-center gap-1.5 font-medium text-muted transition-colors hover:text-brand";
-const metaLink = "font-semibold transition-colors hover:text-brand";
+const contactLink = "flex items-center gap-1.5 font-medium text-white transition-opacity hover:opacity-80";
+const metaLink = "font-semibold text-white transition-opacity hover:opacity-80";
 const bar = "h-0.5 w-full rounded bg-ink transition-all duration-300";
 
 export default function Header() {
@@ -71,7 +71,7 @@ export default function Header() {
       ref={header}
       className="site-original sticky top-0 z-[1000] border-b border-[#eaeaea] bg-white/95 text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
     >
-      <div className="h-10 border-b border-[#eaeaea] bg-white text-xs max-lg:hidden">
+      <div className="h-10 bg-brand text-xs text-white max-lg:hidden">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-10">
           <div className="flex items-center gap-[25px]">
             <a href={telHref(site.phone)} className={contactLink}>
@@ -79,16 +79,16 @@ export default function Header() {
               {site.phone}
             </a>
             <a href={`mailto:${site.email}`} className={contactLink}>
-              <Icon name="mail" size={14} className="text-[#3b82f6]" />
+              <Icon name="mail" size={14} />
               {site.email}
             </a>
           </div>
           <div className="flex items-center gap-5">
             <Link href="/news-updates" className={metaLink}>News &amp; Updates</Link>
             <Link href="/blogs" className={metaLink}>Blog</Link>
-            <div className="flex items-center gap-3 border-l border-[#eaeaea] pl-[15px]">
+            <div className="flex items-center gap-3 border-l border-white/35 pl-[15px]">
               {site.socials.map((s) => (
-                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="text-muted transition-all hover:-translate-y-px hover:text-brand">
+                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="text-white transition-all hover:-translate-y-px hover:opacity-80">
                   <Icon name={s.name} size={14} />
                 </a>
               ))}

@@ -2,8 +2,9 @@ import HomeBlueprint from "@/components/homes/HomeBlueprint";
 import HomeBright from "@/components/homes/HomeBright";
 import HomeDark from "@/components/homes/HomeDark";
 import HomeOriginal from "@/components/homes/HomeOriginal";
+import PageSeo from "@/components/PageSeo";
 import { getHome, getSite } from "@/lib/cms";
-import { absolute, jsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
+import { absolute, pageMetadata, SITE_URL } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/");
 
@@ -27,9 +28,8 @@ export default async function HomePage() {
     areaServed: home.countries.map((c) => ({ "@type": "Country", name: c.name })),
   };
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organization)} />
+    <PageSeo path="/" schema={[organization]}>
       <Design />
-    </>
+    </PageSeo>
   );
 }

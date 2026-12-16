@@ -28,35 +28,36 @@ export type PostSummary = Omit<Post, "content" | "takeaways">;
 export type IconItem = { icon: string; title: string; text: string };
 /** Sections used only by service designs 5 to 9. */
 export type ExactContent = {
-  clients: { label: string; title: string; text: string; button: string; items: { name: string; image: string }[] };
-  second: { title: string; html: string; image: string };
+  clients: { label: string; title: string; text: string; button: string; items: { name: string; image: string }[]; clientsOnly?: boolean };
+  second: { title: string; html: string; image: string; imageAlt?: string };
+  banner2: { title: string; text: string };
   helper: { title: string; text: string };
   levels: { label: string; title: string; text: string; image: string; items: { name: string; title: string; text: string }[] };
-  detailing: { label: string; title: string; html: string; image: string; points: string[] };
-  pair: { title?: string; items: { title: string; html: string }[] };
+  detailing: { label: string; title: string; html: string; image: string; imageAlt?: string; points: string[] };
+  pair: { title?: string; items: { title: string; html: string; image?: string; imageAlt?: string }[] };
   advantages: { title: string; points: string[] };
   improvements: { label?: string; title: string; text: string; items: IconItem[] };
   industries: { label: string; title: string; text: string; items: { icon: string; title: string }[] };
-  reviews: { title: string };
-  coverage: { title: string; html: string; note: string; endHtml: string };
+  reviews: { title: string; items?: { quote: string; name: string; role: string }[] };
+  coverage: { title: string; html: string; note: string; endHtml: string; hideRegions?: boolean };
   articles: { title: string; text: string };
   start: { title: string; text: string; image: string };
   compare: { label: string; title: string; text: string; before: string; beforeLabel: string; beforeText: string; image: string; afterLabel: string; afterText: string; items: IconItem[] };
 };
 
 export type ServiceContent = ExactContent & {
-  hero: { eyebrow: string; title: string; text: string; points: string[]; inputsLabel: string; inputs: string[]; image: string; before: string; beforeLabel: string; afterLabel: string };
-  intro: { title: string; text: string; image: string };
+  hero: { eyebrow: string; title: string; text: string; points: string[]; inputsLabel: string; inputs: string[]; button?: string; image: string; imageAlt?: string; before: string; beforeLabel: string; afterLabel: string };
+  intro: { title: string; text: string; image: string; imageAlt?: string };
   offerings: { label?: string; title: string; text: string; items: (IconItem & { href: string; image: string })[] };
   banner: { label?: string; title: string; text: string };
-  detail: { label?: string; title: string; html: string };
+  detail: { label?: string; title: string; html: string; image?: string; imageAlt?: string };
   audience: { label?: string; title: string; text: string; items: IconItem[] };
-  process: { label?: string; title: string; text: string; image: string; note?: string; steps: { title: string; text: string; icon?: string }[] };
+  process: { label?: string; title: string; text: string; image: string; imageAlt?: string; note?: string; steps: { title: string; text: string; icon?: string }[] };
   benefits: { title: string; text: string; image: string; items: { title: string; text: string; icon?: string }[] };
   sectors: { title: string; text: string };
   projects: { label?: string; title: string; text: string; items: { image: string; title: string; text: string; location: string; area: string; sector: string; scope: string }[] };
   faqs: { label?: string; title: string; items: { question: string; answer: string }[] };
-  closing: { title: string; text: string };
+  closing: { title: string; text: string; button?: string };
 };
 
 export type Service = {
@@ -96,7 +97,7 @@ export type SiteContent = {
   menu: typeof menu;
   home: typeof home;
   seo: typeof seo;
-  redirects: { items: { from: string; to: string }[] };
+  redirects: { items: { from: string; to: string; temporary?: boolean }[] };
   pricing: typeof pricing;
   news: typeof news;
   privacy: typeof privacy;

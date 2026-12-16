@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import PageSeo from "@/components/PageSeo";
 import ServiceView from "@/components/service/ServiceView";
-import { getContent, getService, getServices, redirectOrNotFound } from "@/lib/cms";
-import { absolute, breadcrumbLd, buildMetadata, jsonLd } from "@/lib/seo";
+import { getContent, getPageExtra, getService, getServices, redirectOrNotFound } from "@/lib/cms";
+import { absolute, breadcrumbLd, seoMetadata, withAlts } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [service, site] = await Promise.all([getService(slug), getContent("site")]);
   if (!service) return {};
-  return buildMetadata({
+  return seoMetadata({
     title: service.seo_title || `${service.title} | ${site.name}`,
     description: service.seo_description || service.excerpt,
     path: `/services/${slug}`,
@@ -23,7 +24,7 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = await getService(slug);
   if (!service) return redirectOrNotFound(`/services/${slug}`);
-  const site = await getContent("site");
+  const [site, { alts }] = await Promise.all([getContent("site"), getPageExtra(`/services/${slug}`)]);
   const faqs = service.content.faqs?.items ?? [];
   const data = [
     {
@@ -41,9 +42,8 @@ export default async function ServicePage({ params }: Props) {
       : []),
   ];
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
-      <ServiceView service={service} />
-    </>
+    <PageSeo path={`/services/${slug}`} schema={data}>
+      <ServiceView service={withAlts(service, alts)} />
+    </PageSeo>
   );
 }

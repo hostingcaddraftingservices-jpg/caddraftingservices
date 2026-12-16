@@ -16,7 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
     ...base,
-    verification: seo.googleVerification ? { google: seo.googleVerification } : undefined,
+    verification: {
+      google: seo.googleVerification || undefined,
+      other: seo.bingVerification ? { "msvalidate.01": seo.bingVerification } : undefined,
+    },
   };
 }
 

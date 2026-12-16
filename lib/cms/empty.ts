@@ -7,7 +7,7 @@ export const emptyPost: Post = {
   status: "draft", featured: false, published_at: null, minutes: 1, seo_title: "", seo_description: "", focus_keyword: "", updated_at: "",
 };
 
-const emptyExact: ExactContent = {
+const emptyExact: any = {
   clients: { label: "", title: "", text: "", button: "", items: [] },
   second: { title: "", html: "", image: "" },
   helper: { title: "", text: "" },

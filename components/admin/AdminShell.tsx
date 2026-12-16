@@ -22,7 +22,16 @@ const groups = [
       { label: "Images", href: "/admin/media", icon: "image" },
     ],
   },
-  { title: "SEO", links: [{ label: "Page SEO", href: "/admin/content/seo", icon: "search" }, { label: "Redirects", href: "/admin/content/redirects", icon: "swap" }] },
+  {
+    title: "SEO",
+    links: [
+      { label: "Pages SEO", href: "/admin/seo", icon: "globe" },
+      { label: "SEO Audit", href: "/admin/seo/audit", icon: "check" },
+      { label: "Keywords", href: "/admin/seo/keywords", icon: "key" },
+      { label: "Redirects", href: "/admin/content/redirects", icon: "swap" },
+      { label: "Tracking & Sitemap", href: "/admin/content/seo", icon: "code" },
+    ],
+  },
   { title: "Settings", links: [{ label: "Mega menu", href: "/admin/content/menu", icon: "menu" }, { label: "Company details", href: "/admin/content/site", icon: "settings" }] },
 ];
 const allLinks = [...groups.flatMap((g) => g.links), { label: "New blog post", href: "/admin/posts/new", icon: "plus" }, { label: "New service", href: "/admin/services/new", icon: "plus" }];
@@ -56,7 +65,12 @@ export default function AdminShell({ email, local, logo, newEnquiries, children 
     await api("logout", { method: "POST" }).catch(() => {});
     window.location.href = "/admin/login";
   };
-  const isCurrent = (href: string) => (href === "/admin" ? pathname === href : pathname.startsWith(href));
+  // The most exact match wins, so /admin/seo/audit does not also mark /admin/seo.
+  const current = groups
+    .flatMap((g) => g.links.map((l) => l.href))
+    .filter((href) => pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`)))
+    .sort((a, b) => b.length - a.length)[0];
+  const isCurrent = (href: string) => href === current;
 
   return (
     <div className="min-h-screen bg-cream text-slate-900 lg:pl-[264px]">

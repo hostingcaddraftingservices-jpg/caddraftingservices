@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ImageField from "@/components/admin/ImageField";
 import { Basics, EditorHeader, useItem } from "@/components/admin/ItemEditor";
+import JsonTransfer from "@/components/admin/JsonTransfer";
 import SchemaForm from "@/components/admin/SchemaForm";
 import SeoBox from "@/components/admin/SeoBox";
 import { Card, inputClass, Labeled, quietBtn } from "@/components/admin/ui";
@@ -42,6 +43,8 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
   const editor = useItem("services", service);
   const { item, change } = editor;
   const [copied, setCopied] = useState(false);
+  // A new number draws the form again after an import.
+  const [imported, setImported] = useState(0);
   const menuLink = `/services/${item.slug}`;
 
   return (
@@ -68,12 +71,19 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
           <Card><Basics item={item} base="/services/" change={change} stopAutoSlug={editor.stopAutoSlug} /></Card>
           <div className="space-y-3">
             <h2 className="text-xl font-black">Page content</h2>
-            <SchemaForm key={item.design} fields={fieldsForDesign(item.design)} value={item.content as unknown as Record<string, unknown>} onChange={(content) => change({ content: content as unknown as Service["content"] })} />
+            <SchemaForm key={`${item.design}-${imported}`} fields={fieldsForDesign(item.design)} value={item.content as unknown as Record<string, unknown>} onChange={(content) => change({ content: content as unknown as Service["content"] })} />
           </div>
-          <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={menuLink} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.image)} text={plainText(item.content)} minWords={300} />
+          <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={menuLink} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.image)} text={plainText(item.content)} minWords={300} saved={Boolean(item.id) && item.slug === service.slug} />
         </div>
 
         <div className="space-y-6">
+          <JsonTransfer
+            service={item}
+            onImport={(values) => {
+              change(values);
+              setImported(imported + 1);
+            }}
+          />
           <Card title="Organization">
             <p className="flex items-center justify-between">Status <strong className={item.status === "published" ? "text-green-700" : "text-slate-600"}>{item.status === "published" ? "Published" : "Draft"}</strong></p>
             <Labeled label="Category">

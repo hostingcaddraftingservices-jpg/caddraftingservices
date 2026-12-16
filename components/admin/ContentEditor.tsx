@@ -22,7 +22,7 @@ export default function ContentEditor({ section, initial }: { section: ContentKe
     setBusy(true);
     setNotice(null);
     try {
-      await api(`content/${section}`, { method: "POST", body: value });
+      await api(`content/${section}`, { method: "POST", body: Object.fromEntries(form.fields.map((f) => [f.name, value[f.name]])) });
       setDirty(false);
       setNotice({ type: "success", text: "Saved. The website is updated." });
       router.refresh();

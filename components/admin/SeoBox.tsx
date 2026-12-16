@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { Card, inputClass, Labeled } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
+import { DESCRIPTION, editHref, inRange, TITLE } from "@/lib/seo-rules";
 
 type Values = { seo_title: string; seo_description: string; focus_keyword: string };
 type Props = {
@@ -16,9 +18,10 @@ type Props = {
   /** Plain text of the page, for the keyword and length checks */
   text: string;
   minWords: number;
+  saved: boolean;
 };
 
-export default function SeoBox({ value, onChange, title, excerpt, path, siteUrl, siteName, hasImage, text, minWords }: Props) {
+export default function SeoBox({ value, onChange, title, excerpt, path, siteUrl, siteName, hasImage, text, minWords, saved }: Props) {
   const seoTitle = value.seo_title || `${title} | ${siteName}`;
   const description = value.seo_description || excerpt;
   const keyword = value.focus_keyword.trim().toLowerCase();
@@ -26,8 +29,8 @@ export default function SeoBox({ value, onChange, title, excerpt, path, siteUrl,
   const has = (s: string) => s.toLowerCase().includes(keyword);
 
   const checks = [
-    { ok: seoTitle.length >= 30 && seoTitle.length <= 65, label: `Title length: ${seoTitle.length} characters (30 to 65 is best)` },
-    { ok: description.length >= 80 && description.length <= 165, label: `Description length: ${description.length} characters (80 to 165 is best)` },
+    { ok: inRange(seoTitle.length, TITLE), label: `Title length: ${seoTitle.length} characters (${TITLE.min} to ${TITLE.max} is best)` },
+    { ok: inRange(description.length, DESCRIPTION), label: `Description length: ${description.length} characters (${DESCRIPTION.min} to ${DESCRIPTION.max} is best)` },
     { ok: path.split("/").pop()!.length > 0 && path.split("/").pop()!.length <= 60, label: "Short, readable address" },
     { ok: hasImage, label: "Has a main image" },
     { ok: words >= minWords, label: `Content length: ${words} words (${minWords} or more is best)` },
@@ -49,13 +52,13 @@ export default function SeoBox({ value, onChange, title, excerpt, path, siteUrl,
         <p className="mt-1 line-clamp-1 text-lg text-[#1a0dab]">{seoTitle}</p>
         <p className="mt-0.5 line-clamp-2 text-sm text-slate-600">{description || "Add a description."}</p>
       </div>
-      <Labeled label="SEO title" count={`${value.seo_title.length}/65`} help="Leave empty to use the page title.">
+      <Labeled label="SEO title" count={`${value.seo_title.length}/${TITLE.max}`} help="Leave empty to use the page title.">
         {(id) => <input id={id} value={value.seo_title} onChange={(e) => onChange({ seo_title: e.target.value })} maxLength={200} className={inputClass} />}
       </Labeled>
-      <Labeled label="SEO description" count={`${value.seo_description.length}/165`} help="Leave empty to use the short description.">
+      <Labeled label="SEO description" count={`${value.seo_description.length}/${DESCRIPTION.max}`} help="Leave empty to use the short description.">
         {(id) => <textarea id={id} rows={3} value={value.seo_description} onChange={(e) => onChange({ seo_description: e.target.value })} maxLength={400} className={inputClass} />}
       </Labeled>
-      <Labeled label="Focus keyword" help="Used only for the checks below.">
+      <Labeled label="Focus keyword" help="Used for the checks below and the Keywords page.">
         {(id) => <input id={id} value={value.focus_keyword} onChange={(e) => onChange({ focus_keyword: e.target.value })} maxLength={100} className={inputClass} />}
       </Labeled>
       <ul className="space-y-2 text-[15px]">
@@ -66,6 +69,7 @@ export default function SeoBox({ value, onChange, title, excerpt, path, siteUrl,
           </li>
         ))}
       </ul>
+      {saved && <Link href={editHref(path)} className="inline-block font-bold text-brand underline underline-offset-4">Robots, sharing, schema, and image settings</Link>}
     </Card>
   );
 }

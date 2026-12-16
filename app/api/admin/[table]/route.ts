@@ -1,5 +1,6 @@
 import { adminRoute } from "@/lib/api";
 import { getContent } from "@/lib/cms";
+import { movePageSeo } from "@/lib/cms/page-seo";
 import { getRow, listRows, saveContent, saveRow, StoreError, type Table } from "@/lib/cms/store";
 import { rowSchemas } from "@/lib/cms/validate";
 
@@ -19,9 +20,11 @@ export const POST = adminRoute<{ table: string }>(async (request, params) => {
   const before = row.id ? await getRow(table, "id", row.id, "admin") : null;
   const saved = (await saveRow(table, row as never)) as { slug: string };
 
+  const base = table === "posts" ? "/blogs" : "/services";
+  if (before && before.slug !== saved.slug) await movePageSeo(`${base}/${before.slug}`, `${base}/${saved.slug}`);
+
   // When the address of a live page changes, keep the old address working.
   if (before?.status === "published" && before.slug !== saved.slug) {
-    const base = table === "posts" ? "/blogs" : "/services";
     const [from, to] = [`${base}/${before.slug}`, `${base}/${saved.slug}`];
     const { items } = await getContent("redirects");
     const kept = items.filter((r) => r.from !== from && r.from !== to).map((r) => (r.to === from ? { ...r, to } : r));

@@ -49,7 +49,7 @@ export default function PostEditor({ post, topics, categories, siteUrl, siteName
               )}
             </Labeled>
           </Card>
-          <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={`/blogs/${item.slug}`} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.cover)} text={text} minWords={300} />
+          <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={`/blogs/${item.slug}`} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.cover)} text={text} minWords={300} saved={Boolean(item.id) && item.slug === post.slug} />
         </div>
 
         <div className="space-y-6">
