@@ -46,7 +46,7 @@ create table if not exists public.services (
   category text not null default '',
   parent text not null default '',
   image text not null default '',
-  design int not null default 1 check (design between 1 and 15),
+  design int not null default 1 check (design between 1 and 19),
   sort int not null default 0,
   status text not null default 'draft' check (status in ('draft', 'published')),
   content jsonb not null default '{}',
@@ -58,7 +58,7 @@ create table if not exists public.services (
 
 -- Older databases allowed fewer designs
 alter table public.services drop constraint if exists services_design_check;
-alter table public.services add constraint services_design_check check (design between 1 and 15);
+alter table public.services add constraint services_design_check check (design between 1 and 19);
 
 -- Menu, home page, settings, SEO, redirects, pricing, news, privacy
 create table if not exists public.site_content (

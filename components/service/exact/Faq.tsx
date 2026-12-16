@@ -14,6 +14,15 @@ const styles = {
     answer: "mt-2 rounded-[12px] border border-line bg-white px-[22px] pt-[18px] pb-5",
     text: "text-[15px]/[26.25px] mb-[15px] text-slate-600",
   },
+  joined: {
+    list: "border border-line bg-white",
+    head: "min-h-[60px] flex-row-reverse justify-between gap-4 px-[22px] py-[18px]",
+    open: "",
+    closed: "",
+    title: "text-[16px]/[23.8px] lg:text-[17px]/[25px]",
+    answer: "border-t border-line px-[22px] pt-2 pb-1",
+    text: "text-[15px]/[26.25px] mb-[15px] text-slate-600",
+  },
   lines: {
     list: "",
     head: "border-b py-6 gap-2.5",
@@ -35,7 +44,7 @@ export default function Faq({ items, variant }: { items: { question: string; ans
       {items.map((faq, i) => {
         const isOpen = open === i;
         return (
-          <div key={i}>
+          <div key={i} className={variant === "joined" ? "border-b border-line last:border-0" : undefined}>
             <h3>
               <button
                 type="button"

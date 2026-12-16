@@ -44,10 +44,10 @@ const starterColumns = [
   {
     title: "Conversion & Visuals",
     links: [
-      { label: "CAD to BIM Services", href: "/services/architectural-bim-services#cad-to-bim" },
-      { label: "Scan to BIM Services", href: "/#contact" },
-      { label: "Revit Family Creation Services", href: "/services/architectural-bim-services#revit-families" },
-      { label: "3D Rendering Services", href: "/services/architectural-3d-modeling-services#rendering" },
+      { label: "CAD to BIM Services", href: "/services/cad-to-bim-services" },
+      { label: "Scan to BIM Services", href: "/services/scan-to-bim-services" },
+      { label: "Revit Family Creation Services", href: "/services/revit-family-creation-services" },
+      { label: "3D Rendering Services", href: "/services/3d-rendering-services" },
     ],
   },
 ];

@@ -48,7 +48,7 @@ export type ServiceContent = ExactContent & {
   hero: { eyebrow: string; title: string; text: string; points: string[]; inputsLabel: string; inputs: string[]; image: string; before: string; beforeLabel: string; afterLabel: string };
   intro: { title: string; text: string; image: string };
   offerings: { label?: string; title: string; text: string; items: (IconItem & { href: string; image: string })[] };
-  banner: { title: string; text: string };
+  banner: { label?: string; title: string; text: string };
   detail: { label?: string; title: string; html: string };
   audience: { label?: string; title: string; text: string; items: IconItem[] };
   process: { label?: string; title: string; text: string; image: string; note?: string; steps: { title: string; text: string; icon?: string }[] };

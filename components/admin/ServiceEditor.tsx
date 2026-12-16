@@ -26,6 +26,10 @@ const designs = [
   { id: 13, name: "Clash Detection", note: "Before and after pictures, report section, text boxes" },
   { id: 14, name: "BIM Consulting", note: "Numbered reasons, dark benefit cards, three text boxes" },
   { id: 15, name: "4D Simulation", note: "Four icon cards, dark benefits with picture, projects" },
+  { id: 16, name: "CAD to BIM", note: "Services that open, who benefits, step cards" },
+  { id: 17, name: "Scan to BIM", note: "Many icon cards, benefits with picture, reviews" },
+  { id: 18, name: "Revit Families", note: "Nine icon cards, reasons, dark section" },
+  { id: 19, name: "3D Rendering", note: "Two text columns, picture tabs, dark process" },
 ];
 
 /** All text in the content, for the SEO checks. */

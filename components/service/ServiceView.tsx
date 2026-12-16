@@ -5,6 +5,10 @@ import Design12 from "@/components/service/Design12";
 import Design13 from "@/components/service/Design13";
 import Design14 from "@/components/service/Design14";
 import Design15 from "@/components/service/Design15";
+import Design16 from "@/components/service/Design16";
+import Design17 from "@/components/service/Design17";
+import Design18 from "@/components/service/Design18";
+import Design19 from "@/components/service/Design19";
 import Design2 from "@/components/service/Design2";
 import Design3 from "@/components/service/Design3";
 import Design4 from "@/components/service/Design4";
@@ -17,7 +21,7 @@ import { deadServiceLink, getHome, getPosts, getServices, getSite } from "@/lib/
 import { emptyService } from "@/lib/cms/empty";
 import type { Service, ServiceContent } from "@/lib/cms/types";
 
-const designs = { 1: Design1, 2: Design2, 3: Design3, 4: Design4, 5: Design5, 6: Design6, 7: Design7, 8: Design8, 9: Design9, 10: Design10, 11: Design11, 12: Design12, 13: Design13, 14: Design14, 15: Design15 };
+const designs = { 1: Design1, 2: Design2, 3: Design3, 4: Design4, 5: Design5, 6: Design6, 7: Design7, 8: Design8, 9: Design9, 10: Design10, 11: Design11, 12: Design12, 13: Design13, 14: Design14, 15: Design15, 16: Design16, 17: Design17, 18: Design18, 19: Design19 };
 
 const topicFor: Record<string, string> = {
   "BIM Services": "BIM",
@@ -55,7 +59,7 @@ export default async function ServiceView({ service }: { service: Service }) {
     trail.splice(1, 0, { label: parent.title, href: `/services/${parent.slug}` });
     slug = parent.parent;
   }
-  const topic = /^(mep|mechanical|electrical|plumbing)/.test(service.slug) ? "MEP" : topicFor[service.category];
+  const topic = /^(mep|mechanical|electrical|plumbing)/.test(service.slug) ? "MEP" : /^scan-/.test(service.slug) ? "Scan to BIM" : /render/.test(service.slug) ? "Rendering" : topicFor[service.category];
   // Same topic first, skipping repeated covers.
   const covers = new Set<string>();
   const related = [...posts.filter((p) => p.topic === topic), ...posts.filter((p) => p.topic !== topic)]

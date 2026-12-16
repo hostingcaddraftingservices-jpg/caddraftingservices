@@ -28,52 +28,52 @@ const listHelp = "Remove all items to hide this section.";
 
 const only = (designs: number[], field: Field): Field => ({ ...field, designs });
 const html = (name: string, label: string): Field => ({ name, label, type: "html" });
-const label = only([5, 7, 8, 11, 12, 13, 14, 15], text("label", "Small label above the title"));
+const label = only([5, 7, 8, 11, 12, 13, 14, 15, 17, 18], text("label", "Small label above the title"));
 const blankLine = "Leave an empty line between paragraphs.";
 
 /** In the order of the page. The editor shows only the fields that the chosen design uses. */
 export const serviceFields: Field[] = [
   group("hero", "Top section", [
-    only([1, 3, 5, 6, 7, 8, 11, 12, 13, 14, 15], text("eyebrow", "Small label above the title")),
+    only([1, 3, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18], text("eyebrow", "Small label above the title")),
     text("title", "Title"),
     area("text", "Text", blankLine),
     image("image", "Main image"),
     only([1, 2, 3, 4], image("before", "Before image (optional)", "Add one to show a before/after slider. The main image becomes the 'after' side.")),
     only([1, 2, 3, 4], text("beforeLabel", "Before label")),
     only([1, 2, 3, 4], text("afterLabel", "After label")),
-    only([2, 6, 9], lines("points", "Check points")),
-    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15], text("inputsLabel", "Heading for accepted files")),
-    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15], lines("inputs", "Accepted files")),
+    only([2, 6, 9, 19], lines("points", "Check points")),
+    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19], text("inputsLabel", "Heading for accepted files")),
+    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19], lines("inputs", "Accepted files")),
   ]),
-  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], group("clients", "Logo wall", [
+  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], group("clients", "Logo wall", [
     text("label", "Small label"),
     text("title", "Title"),
     area("text", "Text"),
     text("button", "Button text"),
     list("items", "Logos", "logo", "name", [text("name", "Name"), image("image", "Logo", "Without a logo, the name is shown. Use client logos only with their permission.")], "Seven logos fit in one row."),
   ], hideHelp)),
-  only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15], group("intro", "Introduction", [text("title", "Title"), area("text", "Text", blankLine), only([1, 2, 3, 4, 5, 7, 8, 11, 12, 13, 14, 15], image("image", "Image"))], hideHelp)),
-  only([9], group("second", "Second introduction column", [text("title", "Title"), html("html", "Text")], hideHelp)),
+  only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19], group("intro", "Introduction", [text("title", "Title"), area("text", "Text", blankLine), only([1, 2, 3, 4, 5, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18], image("image", "Image"))], hideHelp)),
+  only([9, 19], group("second", "Second introduction column", [text("title", "Title"), html("html", "Text")], hideHelp)),
   only([8], group("levels", "Levels of development", [label, text("title", "Title"), area("text", "Text"), image("image", "Image"), list("items", "Levels", "level", "name", [text("name", "Level"), text("title", "Title"), area("text", "Text")], "Four fit in one row.")], hideHelp)),
-  only([6, 9, 10], group("detail", "Text panel", [only([10], text("label", "Small label above the title")), text("title", "Title"), html("html", "Text")], hideHelp)),
+  only([6, 9, 10, 19], group("detail", "Text panel", [only([10], text("label", "Small label above the title")), text("title", "Title"), html("html", "Text")], hideHelp)),
   group("offerings", "Services or deliverables", [
     label,
-    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15], text("title", "Title")),
-    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15], area("text", "Text")),
-    list("items", "Items", "item", "title", [only([1, 2, 3, 4, 5, 7, 11, 15, 12, 13, 14], icon), text("title", "Title"), area("text", "Text"), text("href", "Link (optional)", "For example /services/bim-services"), only([2, 6, 8, 9, 10], image("image", "Image"))]),
+    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19], text("title", "Title")),
+    only([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19], area("text", "Text")),
+    list("items", "Items", "item", "title", [only([1, 2, 3, 4, 5, 7, 11, 12, 13, 14, 15, 17, 18], icon), text("title", "Title"), area("text", "Text"), text("href", "Link (optional)", "For example /services/bim-services"), only([2, 6, 8, 9, 10, 19], image("image", "Image"))]),
   ], listHelp),
-  only([1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 15], group("banner", "Call to action", [text("title", "Title"), area("text", "Text")], hideHelp)),
-  only([6, 7, 8, 9, 10, 11, 12, 13, 14, 15], group("helper", "Call to action: not sure which service", [text("title", "Title"), area("text", "Text")], hideHelp)),
-  only([1, 2, 3, 4, 5, 7, 12, 13], group("detail", "Detailed text", [only([5, 7, 12, 13], text("label", "Small label above the title")), text("title", "Title"), html("html", "Text")], hideHelp)),
+  only([1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18], group("banner", "Call to action", [only([18], text("label", "Small label above the title")), text("title", "Title"), area("text", "Text")], hideHelp)),
+  only([6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], group("helper", "Call to action: not sure which service", [text("title", "Title"), area("text", "Text")], hideHelp)),
+  only([1, 2, 3, 4, 5, 7, 12, 13, 17], group("detail", "Detailed text", [only([5, 7, 12, 13, 17], text("label", "Small label above the title")), text("title", "Title"), html("html", "Text")], hideHelp)),
   only([5, 7], group("second", "Picture with text", [text("title", "Title"), html("html", "Text"), image("image", "Image")], hideHelp)),
-  only([2, 3, 4, 12], group("audience", "Who we work with", [only([12], text("label", "Small label above the title")), text("title", "Title"), area("text", "Text"), list("items", "Items", "item", "title", [icon, text("title", "Title"), area("text", "Text")])], listHelp)),
-  only([1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13], group("process", "Process", [
-    only([5, 7, 12, 13], text("label", "Small label above the title")),
+  only([2, 3, 4, 12, 16, 18, 19], group("audience", "Who we work with", [only([12, 16, 18], text("label", "Small label above the title")), only([2, 3, 4, 12, 16, 18], text("title", "Title")), only([2, 3, 4, 12, 16, 18], area("text", "Text")), list("items", "Items", "item", "title", [icon, text("title", "Title"), only([2, 3, 4, 12, 18, 19], area("text", "Text"))])], listHelp)),
+  only([1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 16, 17, 19], group("process", "Process", [
+    only([5, 7, 12, 13, 16, 17], text("label", "Small label above the title")),
     text("title", "Title"),
-    only([1, 2, 3, 4, 5, 7, 12, 13], area("text", "Text")),
-    only([1, 3, 5, 7, 12, 13], image("image", "Image")),
-    list("steps", "Steps", "step", "title", [only([6, 9, 10], icon), text("title", "Title"), area("text", "Text")]),
-    only([5, 7, 12, 13], area("note", "Closing line")),
+    only([1, 2, 3, 4, 5, 7, 12, 13, 17], area("text", "Text")),
+    only([1, 3, 5, 7, 12, 13, 17], image("image", "Image")),
+    list("steps", "Steps", "step", "title", [only([6, 9, 10, 16, 19], icon), text("title", "Title"), area("text", "Text")]),
+    only([5, 7, 12, 13, 17], area("note", "Closing line")),
   ], listHelp)),
   only([13], group("compare", "Before and after", [
     text("label", "Small label above the title"), text("title", "Title"), area("text", "Text"),
@@ -81,25 +81,25 @@ export const serviceFields: Field[] = [
     image("image", "Picture after"), text("afterLabel", "Label after"), area("afterText", "Text after"),
     list("items", "Cards below", "card", "title", [icon, text("title", "Title"), area("text", "Text")], "Four fit in one row."),
   ], hideHelp)),
-  only([5, 7, 11, 12, 13, 15], group("detailing", "Dark section with check points", [text("label", "Small label above the title"), text("title", "Title"), html("html", "Text"), image("image", "Image"), lines("points", "Check points")], hideHelp)),
+  only([5, 7, 11, 12, 13, 15, 18], group("detailing", "Dark section with check points", [text("label", "Small label above the title"), text("title", "Title"), html("html", "Text"), image("image", "Image"), lines("points", "Check points")], hideHelp)),
   only([5, 7, 13, 14], group("pair", "Text boxes", [only([14], text("title", "Title")), list("items", "Boxes", "box", "title", [text("title", "Title"), html("html", "Text")])], listHelp)),
-  only([6, 9], group("advantages", "Dark box with check points", [text("title", "Title"), lines("points", "Check points")], hideHelp)),
-  only([1, 2, 3, 4, 6, 8, 9, 10, 14], group("benefits", "Why choose us", [text("title", "Title"), only([1, 2, 3, 4, 8, 10, 14], area("text", "Text")), only([1, 2, 3, 4], image("image", "Image")), list("items", "Items", "item", "title", [only([6, 9], icon), text("title", "Title"), area("text", "Text")])], listHelp)),
-  only([8, 14], group("improvements", "Icon cards", [only([14], text("label", "Small label above the title")), text("title", "Title"), area("text", "Text", blankLine), list("items", "Cards", "card", "title", [icon, text("title", "Title"), area("text", "Text", blankLine)], "Four fit in one row.")], hideHelp)),
+  only([6, 9, 16, 19], group("advantages", "Box with check points", [text("title", "Title or highlighted sentence"), lines("points", "Check points")], hideHelp)),
+  only([1, 2, 3, 4, 6, 8, 9, 10, 14, 17, 19], group("benefits", "Why choose us", [text("title", "Title"), only([1, 2, 3, 4, 8, 10, 14, 17], area("text", "Text")), only([1, 2, 3, 4, 17], image("image", "Image")), list("items", "Items", "item", "title", [only([6, 9, 17, 19], icon), text("title", "Title"), area("text", "Text")])], listHelp)),
+  only([8, 14, 16, 17], group("improvements", "Icon cards", [only([14, 17], text("label", "Small label above the title")), text("title", "Title"), area("text", "Text", blankLine), list("items", "Cards", "card", "title", [icon, text("title", "Title"), area("text", "Text", blankLine)], "Four fit in one row.")], hideHelp)),
   only([1, 3, 4], group("sectors", "Industries", [text("title", "Title"), area("text", "Text")], `${hideHelp} The industries themselves are edited under Home page.`)),
-  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], group("industries", "Industries", [label, text("title", "Title"), only([5, 6, 7, 9, 10, 12, 13, 14], area("text", "Text")), list("items", "Industries", "industry", "title", [icon, text("title", "Title")], "Six fit best.")], hideHelp)),
+  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], group("industries", "Industries", [label, text("title", "Title"), only([5, 6, 7, 9, 10, 12, 13, 14, 16, 17, 18, 19], area("text", "Text")), list("items", "Industries", "industry", "title", [icon, text("title", "Title")], "Six fit best.")], hideHelp)),
   group("projects", "Projects", [
-    only([5, 7, 12, 13, 14], text("label", "Small label above the title")),
+    only([5, 7, 12, 13, 14, 17, 18], text("label", "Small label above the title")),
     text("title", "Title"),
     area("text", "Text"),
     list("items", "Projects", "project", "title", [image("image", "Image"), text("title", "Title"), area("text", "Text"), text("location", "Location"), text("area", "Area"), text("sector", "Sector"), text("scope", "Scope")]),
   ], "Hidden until you add a project."),
-  only([5, 6, 7, 9, 10, 13, 14], group("reviews", "Client reviews", [text("title", "Title")], `${hideHelp} The reviews themselves are edited under Home page.`)),
-  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], group("coverage", "Where we work", [text("title", "Title"), html("html", "Text"), text("note", "Line under the text"), html("endHtml", "Text below the region list")], `${hideHelp} The regions themselves are edited under Home page.`)),
-  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 15], group("articles", "Related articles", [text("title", "Title"), only([6, 8, 9, 10, 11, 15], area("text", "Text"))], `${hideHelp} Articles with a matching topic appear first.`)),
+  only([5, 6, 7, 9, 10, 13, 14, 17], group("reviews", "Client reviews", [text("title", "Title")], `${hideHelp} The reviews themselves are edited under Home page.`)),
+  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], group("coverage", "Where we work", [text("title", "Title"), html("html", "Text"), text("note", "Line under the text"), html("endHtml", "Text below the region list")], `${hideHelp} The regions themselves are edited under Home page.`)),
+  only([5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19], group("articles", "Related articles", [text("title", "Title"), only([6, 8, 9, 10, 11, 15, 16, 19], area("text", "Text"))], `${hideHelp} Articles with a matching topic appear first.`)),
   group("faqs", "Questions and answers", [label, text("title", "Title"), list("items", "Questions", "question", "question", [text("question", "Question"), area("answer", "Answer")])], listHelp),
   group("closing", "Contact section", [text("title", "Title"), area("text", "Text", blankLine)]),
-  only([6, 9, 10], group("start", "Closing call to action", [text("title", "Title"), area("text", "Text", blankLine), only([6, 9], image("image", "Background image"))], hideHelp)),
+  only([6, 9, 10, 16, 19], group("start", "Closing call to action", [text("title", "Title"), area("text", "Text", blankLine), only([6, 9, 19], image("image", "Background image"))], hideHelp)),
 ];
 
 /** Only the fields that one service design shows. */
