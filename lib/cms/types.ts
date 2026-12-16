@@ -33,14 +33,15 @@ export type ExactContent = {
   helper: { title: string; text: string };
   levels: { label: string; title: string; text: string; image: string; items: { name: string; title: string; text: string }[] };
   detailing: { label: string; title: string; html: string; image: string; points: string[] };
-  pair: { items: { title: string; html: string }[] };
+  pair: { title?: string; items: { title: string; html: string }[] };
   advantages: { title: string; points: string[] };
-  improvements: { title: string; text: string; items: IconItem[] };
+  improvements: { label?: string; title: string; text: string; items: IconItem[] };
   industries: { label: string; title: string; text: string; items: { icon: string; title: string }[] };
   reviews: { title: string };
   coverage: { title: string; html: string; note: string; endHtml: string };
   articles: { title: string; text: string };
   start: { title: string; text: string; image: string };
+  compare: { label: string; title: string; text: string; before: string; beforeLabel: string; beforeText: string; image: string; afterLabel: string; afterText: string; items: IconItem[] };
 };
 
 export type ServiceContent = ExactContent & {
@@ -49,7 +50,7 @@ export type ServiceContent = ExactContent & {
   offerings: { label?: string; title: string; text: string; items: (IconItem & { href: string; image: string })[] };
   banner: { title: string; text: string };
   detail: { label?: string; title: string; html: string };
-  audience: { title: string; text: string; items: IconItem[] };
+  audience: { label?: string; title: string; text: string; items: IconItem[] };
   process: { label?: string; title: string; text: string; image: string; note?: string; steps: { title: string; text: string; icon?: string }[] };
   benefits: { title: string; text: string; image: string; items: { title: string; text: string; icon?: string }[] };
   sectors: { title: string; text: string };

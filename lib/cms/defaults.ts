@@ -173,7 +173,7 @@ export function withSampleData(service: Service): Partial<Service> {
   const fill = <T extends object>(saved: T | undefined, dummy: T): T =>
     Object.fromEntries(Object.entries(dummy).map(([key, value]) => [key, isEmpty(saved?.[key as keyof T]) ? value : saved![key as keyof T]])) as T;
   const content = Object.fromEntries(
-    Object.entries(sample.content).map(([section, dummy]) => [section, fill(service.content[section as keyof typeof service.content] as object, fill(dummy, template?.[section as keyof typeof dummy] ?? dummy))]),
+    Object.entries(sample.content).map(([section, dummy]) => [section, fill(service.content[section as keyof typeof service.content] as object, fill(dummy, template?.[section as keyof typeof template] ?? dummy))]),
   ) as Service["content"];
   return {
     content,

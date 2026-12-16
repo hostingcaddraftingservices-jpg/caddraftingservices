@@ -35,10 +35,10 @@ const starterColumns = [
   {
     title: "Coordination",
     links: [
-      { label: "BIM Coordination Services", href: "/services/mep-bim-services#coordination" },
-      { label: "Clash Detection Services", href: "/services/mep-bim-services#clash-detection" },
-      { label: "BIM Consulting Services", href: "/#contact" },
-      { label: "4D Construction Simulation Services", href: "/#contact" },
+      { label: "BIM Coordination Services", href: "/services/bim-coordination-services" },
+      { label: "Clash Detection Services", href: "/services/clash-detection-services" },
+      { label: "BIM Consulting Services", href: "/services/bim-consulting-services" },
+      { label: "4D Construction Simulation Services", href: "/services/4d-construction-simulation-services" },
     ],
   },
   {

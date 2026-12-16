@@ -268,8 +268,9 @@ export const Detailing = ({ detailing: d }: { detailing: C["detailing"] }) =>
 
 export const Pair = ({ pair }: { pair: C["pair"] }) =>
   pair.items.length > 0 && (
-    <section className="pt-10 pb-14 lg:pb-[88px]">
-      <ul className={`${box} grid gap-6 lg:grid-cols-2`}>
+    <section className={pair.title ? "py-14 lg:py-[88px]" : "pt-10 pb-14 lg:pb-[88px]"}>
+      {pair.title && <h2 className={`${box} mb-6 ${h38}`}>{pair.title}</h2>}
+      <ul className={`${box} grid gap-6 ${pair.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
         {pair.items.map((p) => (
           <li key={p.title} className="rounded-[16px] border border-line bg-blush px-6 py-8 lg:px-[34px] lg:py-9">
             <h2 className={`${semi} text-[24px]/[1.2] font-extrabold text-slate-900 lg:text-[22px]/[30px]`}>{p.title}</h2>
@@ -297,7 +298,7 @@ export const IconCards = ({ offerings: o, helper, phone }: { offerings: C["offer
         <Label>{o.label}</Label>
         <h2 className={`mt-5 max-w-[806px] lg:mt-7 ${h38}`}>{o.title}</h2>
         {o.text && <p className="mt-5 mb-[15px] max-w-[806px] text-[16px]/[28.8px] whitespace-pre-line text-slate-600 lg:mt-7">{o.text}</p>}
-        <ul className="mt-9 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+        <ul className={`mt-9 grid gap-[18px] md:grid-cols-2 ${o.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {o.items.map((item) => {
             const inside = (
               <>
@@ -317,6 +318,90 @@ export const IconCards = ({ offerings: o, helper, phone }: { offerings: C["offer
             <SmallButtons phone={phone} className="lg:justify-center" />
           </div>
         )}
+      </div>
+    </section>
+  );
+
+/** Who we help: heading with a red bar and icon cards, for design 12. */
+export const Audience = ({ audience: a }: { audience: C["audience"] }) =>
+  a.items.length > 0 && (
+    <section className={`${tint} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <Label>{a.label}</Label>
+        <BarTitle className={`mt-4 ${h36}`}>{a.title}</BarTitle>
+        {a.text && <p className="mt-5 max-w-[806px] text-[16px]/[28.8px] text-slate-600">{a.text}</p>}
+        <ul className="mt-7 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+          {a.items.map((i) => (
+            <li key={i.title} className={`${card} px-6 py-[26px]`}>
+              <span className="flex size-12 items-center justify-center rounded-[10px] bg-blush text-brand-dark"><Icon name={i.icon} size={20} /></span>
+              <h3 className={`${semi} mt-4 text-[17px]/[23.4px] font-bold text-slate-900`}>{i.title}</h3>
+              <p className="mt-2.5 text-[14px]/[23.1px] text-slate-600">{i.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+
+/** Two pictures side by side, before and after, for design 13. */
+export const Compare = ({ compare: c }: { compare: C["compare"] }) => {
+  if (!c.title) return null;
+  const sides = [
+    { image: c.before, label: c.beforeLabel, text: c.beforeText, style: "border border-line shadow-[0_18px_44px_rgba(38,37,37,.1)]", badge: "bg-night" },
+    { image: c.image, label: c.afterLabel, text: c.afterText, style: "border-2 border-brand shadow-[0_18px_44px_rgba(201,4,40,.16)]", badge: "bg-brand" },
+  ];
+  return (
+    <section className={`${tint} py-14 lg:py-24`}>
+      <div className={box}>
+        <div className="mx-auto max-w-[820px] text-center">
+          <Label>{c.label}</Label>
+          <h2 className={`mt-3.5 ${h38}`}>{c.title}</h2>
+          <p className={`mt-3.5 ${body17}`}>{c.text}</p>
+        </div>
+        <ul className="mt-10 grid gap-7 lg:mt-[59px] lg:grid-cols-2">
+          {sides.map((s) => (
+            <li key={s.label} className={`rounded-[20px] bg-white px-4 pt-4 pb-[22px] ${s.style}`}>
+              <p className={`inline-block rounded-[50px] px-3.5 py-[7px] text-[12px]/[12px] font-bold tracking-[1.5px] text-white uppercase ${s.badge}`}>{s.label}</p>
+              <Picture src={s.image} sizes="(max-width: 1024px) 100vw, 530px" className="mt-3.5 h-[230px] rounded-[12px] lg:h-[340px]" />
+              <p className="mt-3.5 px-1.5 text-[15px]/[24.75px] text-slate-600">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+        {c.items.length > 0 && (
+          <ul className="mt-7 grid gap-[18px] sm:grid-cols-2 lg:mt-11 lg:grid-cols-4">
+            {c.items.map((i) => (
+              <li key={i.title} className="rounded-[14px] border border-line bg-white px-[22px] py-6">
+                <Icon name={i.icon} size={26} strokeWidth={2.2} className="text-brand" />
+                <h3 className={`${semi} mt-3.5 text-[16px]/[21px] font-bold text-slate-900`}>{i.title}</h3>
+                <p className="mt-1.5 text-[14px]/[22.4px] text-slate-600">{i.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+};
+
+/** Dark section with the title on the left and icon cards on the right, for design 14. */
+export const DarkCards = ({ improvements: m }: { improvements: C["improvements"] }) =>
+  m.items.length > 0 && (
+    <section className={`${dark} py-14 lg:py-[88px]`}>
+      <div className={`${box} grid gap-9 lg:grid-cols-[411fr_685fr] lg:gap-14`}>
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Label light>{m.label}</Label>
+          <h2 className={`mt-3.5 ${h38} text-white!`}>{m.title}</h2>
+          <div className={`mt-3.5 ${body16} text-white/80!`}><Paragraphs text={m.text} /></div>
+        </div>
+        <ul className="grid gap-[18px] sm:grid-cols-2">
+          {m.items.map((i) => (
+            <li key={i.title} className="rounded-[14px] border border-white/15 bg-white/5 px-6 pt-7 pb-[26px]">
+              <Ring icon={i.icon} size={61} className="border-[#ff9aa2]! text-[#ff9aa2]!" />
+              <h3 className={`${semi} mt-4 text-[17px]/[24.7px] font-bold`}>{i.title}</h3>
+              <div className="mt-2 text-[15px]/[24.75px] text-white/70 [&>p+p]:mt-3"><Paragraphs text={i.text} /></div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -426,14 +511,14 @@ export const PhotoCta = ({ start, site }: { start: C["start"]; site: ServiceData
 
 /* ------------------------------- Process, reasons, industries ------------------------------- */
 
-const StepColumns = ({ children }: { children: React.ReactNode }) => <ol className="mt-9 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:pr-8">{children}</ol>;
+const StepColumns = ({ children, three = false }: { children: React.ReactNode; three?: boolean }) => <ol className={`mt-9 grid gap-x-5 gap-y-8 sm:grid-cols-2 ${three ? "lg:grid-cols-3 lg:gap-y-5" : "lg:grid-cols-4 lg:pr-8"}`}>{children}</ol>;
 const stepItem = "border-t-[3px] border-slate-900 pt-[18px] last:border-brand";
 
 export const Steps = ({ process: p }: { process: C["process"] }) =>
   p.steps.length > 0 && (
     <section className="py-14 lg:py-[88px]">
       <div className={box}>
-        <div className="grid items-center gap-9 lg:grid-cols-[593.7fr_502.3fr] lg:gap-14">
+        <div className={`grid items-center gap-9 lg:gap-14 ${p.image ? "lg:grid-cols-[593.7fr_502.3fr]" : "lg:max-w-[700px]"}`}>
           <div>
             <Label>{p.label}</Label>
             <h2 className={`mt-3.5 ${h38}`}>{p.title}</h2>
@@ -441,7 +526,7 @@ export const Steps = ({ process: p }: { process: C["process"] }) =>
           </div>
           <Picture src={p.image} className={`aspect-4/3 rounded-[16px] ${shadow}`} />
         </div>
-        <StepColumns>
+        <StepColumns three={p.steps.length % 3 === 0}>
           {p.steps.map((s, i) => (
             <li key={s.title} className={stepItem}>
               <p className="text-[13px]/[13px] font-bold text-brand-dark">Step {i + 1}</p>
@@ -576,7 +661,7 @@ export const Reasons = ({ advantages: a, benefits: b }: { advantages: C["advanta
   );
 
 /** Dark box with text, numbered reasons beside it. */
-export const NumberedReasons = ({ benefits: b }: { benefits: C["benefits"] }) =>
+export const NumberedReasons = ({ benefits: b, button = true }: { benefits: C["benefits"]; button?: boolean }) =>
   b.items.length > 0 && (
     <section className="py-14 lg:py-[104px]">
       <div className={`${box} grid gap-10 lg:grid-cols-[463fr_633fr] lg:gap-14`}>
@@ -584,7 +669,7 @@ export const NumberedReasons = ({ benefits: b }: { benefits: C["benefits"] }) =>
           <h2 className={`${semi} text-[28px]/[1.15] font-bold lg:text-[33px]/[42px]`}>{b.title}</h2>
           <span aria-hidden className="mt-[30px] block h-[3px] w-[70px] bg-brand" />
           <div className="mt-[30px] text-[16px]/[28px] text-white/80 lg:text-[18px]/[30.6px] [&>p]:mb-[15px]"><Paragraphs text={b.text} /></div>
-          <Button href="#contact" tone="red" size={16} arrow className="mt-9">Talk to our BIM Experts</Button>
+          {button && <Button href="#contact" tone="red" size={16} arrow className="mt-9">Talk to our BIM Experts</Button>}
         </div>
         <ol className="lg:pt-2">
           {b.items.map((i, n) => (

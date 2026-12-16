@@ -10,7 +10,7 @@ export default async function ServicesPage() {
     <>
     <ItemList
       title="Services"
-      intro="Edit each service page and choose one of eleven designs for it."
+      intro="Edit each service page and choose one of fifteen designs for it."
       table="services"
       newLabel="New service"
       items={services.map((s) => ({ id: s.id, title: s.title, slug: s.slug, category: s.category, image: s.image, status: s.status, scheduled: false, note: `design ${s.design}` }))}

@@ -21,6 +21,7 @@ const emptyExact: ExactContent = {
   coverage: { title: "", html: "", note: "", endHtml: "" },
   articles: { title: "", text: "" },
   start: { title: "", text: "", image: "" },
+  compare: { label: "", title: "", text: "", before: "", beforeLabel: "Before", beforeText: "", image: "", afterLabel: "After", afterText: "", items: [] },
 };
 
 export const emptyService: Service = {

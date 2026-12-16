@@ -22,6 +22,10 @@ const designs = [
   { id: 9, name: "MEP BIM", note: "Two text columns, dark service tabs, five process cards" },
   { id: 10, name: "Revit Drafting", note: "Light hero, picture cards, numbered reasons, light process" },
   { id: 11, name: "Shop Drawings", note: "Short page: icon cards, dark reasons section, projects" },
+  { id: 12, name: "BIM Coordination", note: "Who-we-help cards, six steps, dark reasons section" },
+  { id: 13, name: "Clash Detection", note: "Before and after pictures, report section, text boxes" },
+  { id: 14, name: "BIM Consulting", note: "Numbered reasons, dark benefit cards, three text boxes" },
+  { id: 15, name: "4D Simulation", note: "Four icon cards, dark benefits with picture, projects" },
 ];
 
 /** All text in the content, for the SEO checks. */

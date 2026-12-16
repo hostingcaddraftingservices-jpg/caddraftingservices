@@ -1424,6 +1424,399 @@ const shopDrawings = build({
   closing: { title: "Tell Us Which Shop Drawings You Need", text: "Send us your design drawings, the trade, and your production date. We check the files and reply with a sheet list, a fixed price, and a delivery date within 24 hours." },
 });
 
+const bimCoordination = build({
+  hero: {
+    eyebrow: "One model for every trade",
+    title: "BIM Coordination Services That Bring Architecture, Structure, and MEP Together",
+    text: "We collect the models of all trades, place them in one shared file, and keep them in step while the design moves forward. You receive a short list of real problems, a person responsible for each one, and a date by which it has to be solved. Your designers, engineers, and contractors discuss the same view, so decisions are made in the meeting and not weeks later on a ladder.",
+    inputsLabel: "We coordinate from the files you already have",
+    inputs: ["Revit models", "IFC files", "AutoCAD drawings", "Tekla models", "Point clouds", "PDF sets"],
+    image: img("coord-model"),
+  },
+  clients,
+  intro: {
+    title: "What Is BIM Coordination?",
+    text: "BIM coordination is the work between the models. Each trade designs its own part well, but nobody owns the space where the parts meet. A coordinator puts the models together, compares them, and leads the team to one solution that everyone can build.\n\nThis work starts with simple rules: a shared origin point, clear file names, and fixed upload days. After that, the models are reviewed in a steady rhythm until every floor is signed off and the drawings can be issued.",
+    image: img("clash-matrix"),
+  },
+  offerings: {
+    label: "What we do",
+    title: "Our Coordination Services",
+    text: "",
+    items: [
+      { icon: "layers", title: "Combined Project Models", text: "We join the files of all trades in one model, check their position, and update it after each upload. Your whole team can open it without special software.", href: "", image: "" },
+      { icon: "search", title: "Clash Checks by Discipline", text: "Tests are set up for pairs that matter, such as ducts and beams or pipes and cable trays. We sort the results, so you see causes and not a list of duplicates.", href: "/services/clash-detection-services", image: "" },
+      { icon: "users", title: "Online Meetings", text: "We prepare the views, lead the discussion, and send the decisions on the same day.", href: "", image: "" },
+      { icon: "droplet", title: "MEP Space Planning", text: "We plan zones for ducts, pipes, and trays above ceilings before anyone draws the final route.", href: "/services/mep-coordination-services", image: "" },
+      { icon: "grid", title: "Openings and Sleeves", text: "Every hole in a wall or slab is listed with its size and level, ready for the structural engineer.", href: "", image: "" },
+      { icon: "clipboard", title: "Coordination Drawings", text: "Combined plans and sections show all services with heights, so installers know who goes first.", href: "", image: "" },
+    ],
+  },
+  helper: { title: "Not Sure How Much Coordination Your Project Needs?", text: "Send us the models or drawings you have today. We look at the open points, suggest a sensible scope, and send a clear quote within 24 hours." },
+  detail: {
+    label: "Coordination workflow",
+    title: "A Steady Weekly Rhythm Keeps the Model Useful",
+    html: p(
+      "Coordination fails when it is done once, at the end, with a huge report. We work in short rounds. On a fixed day all trades upload their files. We combine them, run the checks, and look at the results ourselves before anyone else has to. What remains is a list that a busy team can finish in a week.",
+      "Every point in the list has a number, a picture, a place in the building, and one responsible trade. If two trades have to decide together, we show two possible solutions with their effect on ceiling height and access. This turns a long discussion into a simple choice, and the result is written down where everybody can find it.",
+      "At the end of each round you see how many points are new, solved, and still open. The trend tells you honestly if a floor will be ready in time. When it is, we mark the area as approved, freeze the routes, and prepare the drawings for the workshop and the site.",
+    ),
+  },
+  audience: {
+    label: "Who we help",
+    title: "Coordination Support for Every Role on the Project",
+    text: "",
+    items: [
+      { icon: "pencil", title: "Architects", text: "Your ceilings, shafts, and room heights stay as you designed them. We show early where a service needs more space, with a view and a suggestion, so you can protect the important rooms and adjust the others while changes are still easy. You keep control of the design and do not have to search through five models for one problem." },
+      { icon: "building", title: "Structural Engineers", text: "You receive one organized list of openings with sizes, levels, and grid positions. Beams and walls that cannot be cut are marked from the start, and the other trades plan around them. When a large opening is unavoidable, you hear about it early enough to check the loads and adapt the reinforcement without pressure." },
+      { icon: "settings", title: "MEP Engineers", text: "We reserve zones for ducts, pipes, and trays before the detailed routes are drawn. Your team sees the beams, the insulation, and the space needed for maintenance in one view. Fewer routes have to be drawn twice, and your calculations stay valid because major changes are known early." },
+      { icon: "helmet", title: "General Contractors", text: "You get a clear status for each floor and know which areas are ready for work. Open points have an owner and a date, so your site meetings are shorter. The combined model also helps you plan the order of trades in narrow corridors, where the installation sequence often matters more than the design." },
+      { icon: "wrench", title: "Trade Contractors", text: "Your crew receives routes that have already been checked against the other trades. Hangers, heights, and access are visible before parts are ordered. You can prepare more in the workshop, carry less to the site, and avoid the discussion about who has to move when two systems meet." },
+      { icon: "key", title: "Owners and Developers", text: "You do not need to read models to follow the progress. We send a short summary with pictures, open decisions, and their effect on the schedule. After handover you own a coordinated model that shows what is behind walls and ceilings, which is helpful for maintenance and later changes." },
+    ],
+  },
+  process: {
+    label: "How it works",
+    title: "Our Coordination Process in Six Steps",
+    text: "The same six steps are used on small and large projects. Only the number of rounds changes. You know at any time where your project stands and what comes next.",
+    image: img("clash-report"),
+    steps: [
+      { title: "Start Meeting", text: "We agree on goals, trades, areas, and dates. One page records who delivers which file, and on which day of the week." },
+      { title: "Model Check", text: "We test every file for origin, levels, and missing parts, then tell each author what to correct before the first round." },
+      { title: "Combined Model", text: "All trades come together in one file with clear colors and saved views for each floor and zone." },
+      { title: "Clash Review", text: "We run the tests, remove false results, and group the rest by cause, so the team sees what really has to be solved." },
+      { title: "Solutions Meeting", text: "We go through open points online, compare options, and write down the decision, the responsible trade, and the date." },
+      { title: "Approval and Handover", text: "Finished areas are signed off. You receive the final model, the closed list, and coordinated drawings for the site." },
+    ],
+    note: "",
+  },
+  detailing: {
+    label: "Why us",
+    title: "Why Project Teams Let Us Lead Their Coordination",
+    html: "",
+    image: img("mech-pipes"),
+    points: [
+      "You work with one contact person who knows your building and is present in every meeting.",
+      "We look at each result before we report it, so nobody wastes time on clashes that are not real.",
+      "Our suggestions consider insulation, hangers, slopes, and access, not only free space in the model.",
+      "Reports are short, have pictures, and can be understood without BIM knowledge.",
+      "We work with Revit, Navisworks, IFC, and BCF, so your partners can keep the software they use.",
+    ],
+  },
+  banner: { title: "Ready to Bring Your Models Together?", text: "Send us your current files or a short description. We check them for free and reply with a scope, a rhythm, and a price within 24 hours." },
+  industries: {
+    label: "Sectors",
+    title: "Building Types That Gain Most From Coordination",
+    text: "The more systems share one ceiling, the more coordination pays off. Hospitals and laboratories have dense corridors. Hotels repeat the same bathroom a hundred times, so one mistake is copied as often. Offices need flexible floors with low ceilings. We adapt the tests, the zones, and the meeting rhythm to the type of building you are planning.",
+    items: [{ icon: "building", title: "Offices and Retail" }, { icon: "shield", title: "Hospitals" }, { icon: "clipboard", title: "Schools" }, { icon: "key", title: "Hotels" }, { icon: "home", title: "Apartments" }, { icon: "factory", title: "Industrial" }],
+  },
+  projects: {
+    label: "Projects",
+    title: "BIM Coordination Project Examples",
+    items: [
+      project("Hospital Corridor Zones", "mep-duct", "Example entry. Ducts, medical gas, pipes, and trays in narrow hospital corridors, coordinated floor by floor with fixed zones for each trade.", "Boston, USA", "180,000 sq. ft.", "Healthcare", "MEP coordination"),
+      project("Office Tower Model", "massing", "Example entry. Architecture, steel, and building services of an office tower joined in one model, with weekly rounds until every typical floor was approved.", "London, UK", "320,000 sq. ft.", "Commercial", "Full coordination"),
+      project("School Plant Room", "mep-plant", "Example entry. Boilers, pumps, and air units placed in a small plant room, with clear paths for service and replacement.", "Munich, Germany", "64,000 sq. ft.", "Education", "Plant room model"),
+      project("Hotel Bathroom Shafts", "plumb-bath", "Example entry. Water, waste, and air lines in the shafts of a typical hotel floor, solved once and repeated on every level.", "Dubai, UAE", "210,000 sq. ft.", "Hospitality", "Typical floor"),
+    ],
+  },
+  coverage: { title: "BIM Coordination for Teams in Different Cities", html: p("Most project teams no longer sit in one office. We bring architects, engineers, and contractors together online, whatever city they work in. Meetings are planned in your time zone and recorded as a short list of decisions, so people who could not attend know exactly what was agreed."), ...draftingPlace("Coordination work") },
+  faqs: {
+    label: "FAQ",
+    title: "Questions About BIM Coordination",
+    items: [
+      { question: "When should coordination begin?", answer: "Start when the main routes and the structure are known, usually during design development. At this point a change costs a few minutes in the model. If your project is already further along, we can begin with the most crowded areas, such as corridors, shafts, and plant rooms." },
+      { question: "What is the difference between coordination and clash detection?", answer: "Clash detection is a test that finds conflicts. Coordination is the complete process around it: rules, meetings, decisions, and follow-up until the conflict is solved." },
+      { question: "Do all partners need the same software?", answer: "No. Revit, Tekla, AutoCAD MEP, and other programs can export IFC or NWC files. We combine these formats and send comments back as BCF or PDF." },
+      { question: "How often do you hold meetings?", answer: "Once a week is normal while the design is moving. In quiet phases every second week is enough. Short projects may need only two or three meetings." },
+      { question: "Can you also correct the models?", answer: "Yes. If you wish, we change the MEP routes ourselves and send them to your engineer for approval. Otherwise each trade corrects its own model." },
+      { question: "What do we receive at the end?", answer: "The combined model in NWD or IFC, the closed list of points with all decisions, and coordinated plans and sections if they are part of the scope." },
+    ],
+  },
+  articles: { title: "Articles About BIM Coordination", text: "" },
+  closing: { title: "Tell Us About the Project You Want to Coordinate", text: "Share your models, the trades involved, and your key dates. We review the files, point out the first critical areas, and send a fixed quote within 24 hours. The first look at your project is free and without obligation." },
+});
+
+const clashDetection = build({
+  hero: {
+    eyebrow: "Find it before you build it",
+    title: "Clash Detection Services for Conflict-Free Buildings",
+    text: "We find the places where ducts, pipes, trays, and beams want the same space, while they are still only lines in a model. Each conflict is checked by a person, sorted by importance, and sent to the right trade with a picture and a suggestion, so your crew can install without surprises.",
+    inputsLabel: "Disciplines we coordinate",
+    inputs: ["Architecture", "Structure", "HVAC", "Plumbing", "Electrical", "Fire protection"],
+    image: img("mech-clash"),
+  },
+  clients,
+  intro: {
+    title: "What Clash Detection Is, and Why It Belongs in the Design Phase of Every Project",
+    text: "Clash detection compares the 3D models of different trades and marks every point where two elements overlap or come too close. Software finds the overlaps in minutes. Deciding which ones matter takes people who know how a building is put together.\n\nA conflict found in the model is moved with a few clicks. The same conflict found on site stops two crews, delays a third, and may need new parts. That is why the check should run early and be repeated.",
+    image: img("mep-systems"),
+  },
+  offerings: {
+    label: "What we do",
+    title: "Clash Detection for Every Discipline",
+    text: "Order a single check before a deadline, or let us follow your project from the first model to the last floor. These are the services our clients use most.",
+    items: [
+      { icon: "building", title: "Structure and MEP", text: "Ducts and pipes are compared with beams, columns, and slabs, including insulation and the space that hangers need.", href: "", image: "" },
+      { icon: "swap", title: "MEP Against MEP", text: "Air, water, power, and sprinklers often share one ceiling. We show who crosses whom, and which route is easiest to move.", href: "/services/mep-clash-detection-services", image: "" },
+      { icon: "home", title: "Architecture and MEP", text: "We check ceilings, doors, shafts, and wall openings, so services fit behind the finishes the architect has planned.", href: "", image: "" },
+      { icon: "ruler", title: "Clearance and Access", text: "Valves, filters, and panels need free space in front of them. We test these zones like real objects and report each blocked one.", href: "", image: "" },
+      { icon: "list", title: "Reports With Priorities", text: "Conflicts are grouped by cause and sorted by effect, so your team solves the important ones first.", href: "", image: "" },
+      { icon: "check", title: "Repeat Checks", text: "After each update we test again, close solved points, and warn you if a correction has created a new conflict.", href: "", image: "" },
+    ],
+  },
+  helper: { title: "Not Sure Which Check Your Model Needs?", text: "Send us your files and the stage of the project. We suggest the right tests, name the trades involved, and send a quote within 24 hours." },
+  detail: {
+    label: "Navisworks clash detection",
+    title: "Navisworks Checks With Rules That Fit Your Building",
+    html:
+      p("Navisworks can compare thousands of elements in a short time. Without good rules, it also reports thousands of points that nobody needs. We prepare search sets, tolerances, and test pairs for your project before the first run, and we save them, so every later check is comparable.", "We look at three kinds of conflicts:") +
+      ul("Hard clashes, where two elements occupy the same space, for example a pipe that runs through a beam", "Clearance clashes, where the space for insulation or maintenance is too small", "Time clashes, where two trades need the same area in the same week") +
+      p("You do not need a Navisworks license. Reports can be opened as PDF or Excel files, and the combined model can be viewed with a free viewer. Teams that work in the cloud receive the points as issues in their own system, linked to the right view and the responsible person.", "The settings stay with your project. If you continue the checks with your own team later, you take over the complete file."),
+  },
+  compare: {
+    label: "Before and after",
+    title: "The Same Corridor, Before and After",
+    text: "This example model shows a typical ceiling zone. On the left, every trade has taken the shortest way. On the right, the routes have been planned together.",
+    before: img("clash-before"),
+    beforeLabel: "Before",
+    beforeText: "The duct runs through the beam zone, pipes cross the duct, and the cable tray has no free path.",
+    image: img("clash-after"),
+    afterLabel: "After",
+    afterText: "The duct is below the beams, pipes run next to each other, and the tray has its own level.",
+    items: [
+      { icon: "search", title: "Found Early", text: "Conflicts appear on the screen, not on the ladder." },
+      { icon: "layers", title: "Clear Zones", text: "Each trade has a fixed level above the ceiling." },
+      { icon: "wrench", title: "Easy Access", text: "Valves and filters can be reached for service." },
+      { icon: "clock", title: "Steady Progress", text: "Crews follow one another without waiting or removing finished work." },
+    ],
+  },
+  process: {
+    label: "How it works",
+    title: "Our Clash Detection Process From File to Fix",
+    text: "Four steps lead from separate models to an approved ceiling. The steps are repeated until no important conflict is open.",
+    image: "",
+    steps: [
+      { title: "Collect and Prepare", text: "We bring your models into one file, check origin and levels, and look for missing parts. If something does not fit, we tell the author before testing, because wrong positions create false results." },
+      { title: "Test and Sort", text: "We run the agreed tests, remove false results, and group points that have the same cause, so one decision can close many of them." },
+      { title: "Report and Discuss", text: "You receive a list with pictures, locations, and priorities. In a short online meeting, the trades agree on who will move." },
+      { title: "Correct and Repeat", text: "After the models are updated, we test again and compare the result with the last round. Solved points are closed, and anything new is marked. This continues until the area can be approved for drawings." },
+    ],
+    note: "Small projects often need two rounds. Larger buildings are checked floor by floor, every week or two.",
+  },
+  detailing: {
+    label: "Why us",
+    title: "Reports Your Team Can Act On",
+    html: p("A list of four thousand clashes helps nobody. We see our task as finished only when your team knows what to do next. That is why we spend more time on sorting the results than on running the test.", "Our coordinators also know how systems are installed. They can tell a harmless overlap from a problem that will stop the work, and they suggest a solution that can be built. This is what you can count on:"),
+    image: img("clash-report"),
+    points: [
+      "Every point has a number, a picture, a grid position, and one responsible trade, so nobody has to ask.",
+      "Priorities show which conflicts affect the structure, the ceiling height, or the schedule.",
+      "Each new report starts with the changes since the last one: closed, open, and new points.",
+    ],
+  },
+  banner: { title: "Want to See What Your Model Is Hiding?", text: "Send us your models or a link to your shared folder. We take a first look, tell you which areas are critical, and reply with a clear quote within 24 hours. You decide afterwards." },
+  pair: {
+    items: [
+      { title: "Clash Detection During Design", html: p("In the design phase, the aim is to keep space free. We check main routes, shafts, and plant rooms, while walls can still move and beams can change their height. Engineers see quickly if a concept works, and architects keep the ceilings they have promised to their client. The result is a tender set with fewer open questions.") },
+      { title: "Clash Detection Before Installation and Fabrication", html: p("Before parts are ordered, the check becomes more precise. We include hangers, insulation, flanges, and the real sizes of selected products. Contractors get routes that can be prepared in the workshop, and the site team receives drawings with confirmed heights for every trade.") },
+    ],
+  },
+  industries: {
+    label: "Sectors",
+    title: "Buildings Where Clash Checks Are Worth It",
+    text: "Any building with a suspended ceiling can have conflicts. The check is most valuable where many systems meet in a small space, and where work has to continue without interruption.",
+    items: [{ icon: "shield", title: "Hospitals and Laboratories" }, { icon: "building", title: "Office Buildings" }, { icon: "key", title: "Hotels and Restaurants" }, { icon: "clipboard", title: "Schools and Campuses" }, { icon: "home", title: "Residential Towers" }, { icon: "factory", title: "Factories and Data Centers" }],
+  },
+  projects: {
+    label: "Projects",
+    title: "Clash Detection Project Examples",
+    items: [
+      project("Laboratory Ceiling Check", "mep-duct", "Example entry. Supply air, exhaust air, gas, and water lines above laboratory rooms, tested every week with clearance rules for valves.", "Boston, USA", "90,000 sq. ft.", "Healthcare", "MEP clash checks"),
+      project("Apartment Tower Shafts", "plumb-drain", "Example entry. Waste pipes and ventilation shafts compared with the concrete structure. Openings were confirmed before the first slab was poured.", "Toronto, Canada", "210,000 sq. ft.", "Residential", "Structure and MEP"),
+      project("Data Center Trays", "mep-electrical", "Example entry. Cable trays, cooling pipes, and sprinklers sorted into levels, with free access to each cabinet row.", "Frankfurt, Germany", "130,000 sq. ft.", "Industrial", "Clearance checks"),
+      project("Hotel Corridor Review", "mech-pipes", "Example entry. Chilled water pipes, ducts, and trays above guest room corridors, solved once for a typical floor and then repeated.", "Dubai, UAE", "240,000 sq. ft.", "Hospitality", "Typical floor check"),
+    ],
+  },
+  reviews: { title: "What Our Clients Say" },
+  coverage: { title: "Clash Detection for Projects in Any Location", html: p("The check needs only your models and a stable connection. We work with design offices and contractors in many countries and adapt units, fire rules for openings, and report language to the place where the building will stand. Files are exchanged through your own platform or a protected folder."), ...draftingPlace("A clash check") },
+  faqs: {
+    label: "FAQ",
+    title: "Questions About Clash Detection",
+    items: [
+      { question: "Which files do you need for a check?", answer: "Send one 3D model for each trade. Revit, IFC, NWC, Tekla, and 3D DWG files all work. If a trade exists only in 2D, we can model it first. Please include the levels, the grid, and a short note that explains which areas are most urgent for your schedule." },
+      { question: "How long does one check take?", answer: "A small building can be tested and sorted within a few days. Larger projects are divided into floors or zones, and each zone gets a fixed date." },
+      { question: "What is a tolerance?", answer: "It is the overlap we allow before a point is reported. A small tolerance hides contacts that do not matter in practice." },
+      { question: "Can you solve the clashes too?", answer: "Yes. We can move the MEP routes in your model and send the changes to your engineer for approval." },
+      { question: "Do you check 2D drawings?", answer: "Yes. We build simple 3D models from your plans and sections, then test them in the same way." },
+    ],
+  },
+  articles: { title: "Articles About Clash Detection", text: "" },
+  closing: { title: "Send Us Your Models and See the Conflicts Before the Site Does", text: "Share the models you have and the date that matters most. We tell you which trades should be tested first, how many rounds make sense, and what the work will cost. You receive this reply within 24 hours, free of charge.\n\nMissing a model for one trade? We can create it from your drawings." },
+});
+
+const bimConsulting = build({
+  hero: {
+    eyebrow: "Advice and practical help",
+    title: "BIM Consulting Services for Teams That Want Simple Rules",
+    text: "BIM should make projects easier. Often it does the opposite: too many rules, models nobody opens, and staff who feel left alone with new software. We help architects, engineers, contractors, and owners to choose what they really need. Together we set goals, write short standards, build clean templates, and train your people on their own projects, until the new way of working feels normal.\n\nOur advice comes from daily production work. We model, draw, and coordinate buildings ourselves, so we know which ideas survive a busy week and which stay on paper. You can ask us for one workshop, a complete plan for your office, or support during a single project with special BIM requirements.",
+    inputsLabel: "Who we support",
+    inputs: ["Architects", "Engineers", "Contractors", "Building owners"],
+    image: img("arch-night"),
+  },
+  clients,
+  intro: {
+    title: "What a BIM Consultant Does for Your Office and Your Projects",
+    text: "A BIM consultant looks at how information moves through your projects. Who creates it, who needs it, and where does it get lost? The answers show which software, rules, and skills will help, and which would only cost money.\n\nWe begin by listening. Your drafters, project leads, and site managers tell us what slows them down. We look at two or three finished projects and compare the models with the drawings that were issued.\n\nAfter that, you receive a short plan in plain language. It names a few steps, in the right order, with the time and cost of each. You can carry it out alone or with our help. We stay available for questions, review the first projects, and adjust the rules where daily work shows that something does not fit. The aim is always the same: your team should be able to continue without us.",
+    image: img("arch-building"),
+  },
+  offerings: {
+    label: "What we do",
+    title: "BIM Consulting Services for Offices and Projects",
+    text: "",
+    items: [
+      { icon: "search", title: "Review of Your Current Way of Working", text: "We study your files, templates, and habits, and talk with the people who use them. You receive an honest picture with strengths, gaps, and quick improvements.", href: "", image: "" },
+      { icon: "clipboard", title: "BIM Execution Plans for Projects and Tenders", text: "We write the plan your client asks for: goals, roles, exchange dates, and model detail. It stays short enough that the project team really reads it and uses it.", href: "", image: "" },
+      { icon: "list", title: "Office Standards and Naming Rules", text: "Names, line weights, views, and folder structures are defined once. A new colleague understands a project on the first day and delivers sheets that match all others.", href: "", image: "" },
+      { icon: "cube", title: "Revit Templates and Families", text: "We build a template with your title blocks, views, schedules, and the families you use every week. New projects start with a clean file and not with an old copy.", href: "/services/revit-drafting-services", image: "" },
+      { icon: "users", title: "Training on Your Own Projects", text: "Short lessons replace long courses. Your team learns on its current project, with exercises for each role and a contact for questions afterwards.", href: "", image: "" },
+      { icon: "layers", title: "Coordination and Model Checks", text: "We set up clash tests, review rounds, and quality checks, then lead the first meetings until your own coordinator takes over.", href: "/services/bim-coordination-services", image: "" },
+    ],
+  },
+  helper: { title: "Not Sure Where to Start With BIM?", text: "Tell us how you work today and what annoys you most. We suggest a small first step and send a quote within 24 hours." },
+  benefits: {
+    title: "Why Offices Choose Us for BIM Consulting",
+    text: "Good advice should be easy to follow. We avoid thick manuals and expensive software lists. Each step has a clear purpose, and you see the result in your next project. Here is what makes our work different.",
+    image: "",
+    items: [
+      { title: "We Work in Production", text: "Our consultants build models and drawings every week. The advice is based on real deadlines and real files. If a rule does not help a drafter at five in the afternoon, we do not recommend it." },
+      { title: "Plain Language for All Participants", text: "No long lists of abbreviations. We explain every term once, and we write rules so that site managers and clients understand them too." },
+      { title: "Small Steps With Visible Results", text: "We change a few things at a time. After each step you can see what has become faster or clearer, and decide if you want to continue with the next one." },
+      { title: "Independent Software Advice", text: "We do not sell licenses. If your present software is good enough, we tell you so, and we show you how to use it better than before." },
+      { title: "Support After the First Project", text: "Questions come when the work begins. We stay reachable by phone and email, and we review the first live models." },
+      { title: "Everything Belongs to Your Office", text: "Templates, families, and standards are handed over as open files. Your team can change them at any time, without asking us first." },
+    ],
+  },
+  improvements: {
+    label: "Benefits",
+    title: "What Changes When BIM Is Set Up Well",
+    text: "You will notice it in small things first. Files open faster, sheets look the same, and fewer people ask where the latest version is. Later, the larger effects appear: better tenders, calmer deadlines, and clients who trust your information because it has been right every time.",
+    items: [
+      { icon: "check", title: "Fewer Corrections", text: "Plans, sections, and schedules come from one model. When something changes, it changes everywhere, so sheets no longer contradict each other." },
+      { icon: "clock", title: "Faster Starts", text: "A ready template replaces days of preparation. Your team begins with the design and not with settings." },
+      { icon: "users", title: "Easier Teamwork", text: "Everyone knows where files are, what they are called, and who may change them. Holidays stop being a risk." },
+      { icon: "list", title: "Reliable Quantities", text: "Areas, doors, and materials can be counted from the model, which supports your cost estimates." },
+      { icon: "eye", title: "Clearer Decisions", text: "Clients see rooms in 3D and understand options quickly. Meetings end with an answer and not a question." },
+      { icon: "send", title: "Stronger Tenders", text: "With a tested plan and clean sample files, you can answer BIM requirements with confidence." },
+    ],
+  },
+  pair: {
+    title: "Consulting for Each Stage, From the First Idea to Building Operation",
+    items: [
+      { title: "Before the Project Begins", html: p("The best time for clear rules is before the first model exists. We read the requirements of your client and explain what they mean for your team. Then we write the execution plan, agree on the level of detail for each stage, and prepare the shared folder with the right access for all partners. A short start meeting makes sure that everyone has understood the plan. Open questions are answered at that point, and nobody has to rebuild a model later because a rule was missing.") },
+      { title: "While the Design Is Moving", html: p("During design we act as a quiet helper in the background. We check models at fixed dates, show problems with names and file structure, and prepare the coordination meetings. If a partner delivers a file that does not follow the plan, we speak with them directly. Your team receives a short list of points and can stay with its own work. You also see early if the promised information will be ready for the next stage.") },
+      { title: "At Handover and in Operation", html: p("Owners need information they can use for many years. We check if rooms, equipment, and documents are complete, and if their names match the system used for maintenance. Extra detail that only served the construction work is removed, so the file becomes lighter. Finally, we show the people who run the building how to find a valve, a warranty, or a room size in the model. A short written guide stays with them, and new employees can use it without a training course.") },
+    ],
+  },
+  industries: {
+    label: "Sectors",
+    title: "Who Asks for Our BIM Consulting",
+    text: "We advise small offices with five people as well as larger project teams. The building type influences the rules: a hospital needs detailed room data, a housing project needs fast repetition, and a factory needs space for machines.",
+    items: [{ icon: "pencil", title: "Architecture and Design Offices" }, { icon: "settings", title: "Engineering Companies" }, { icon: "helmet", title: "Contractors and Builders" }, { icon: "bank", title: "Public Building Owners" }, { icon: "home", title: "Housing Companies" }, { icon: "factory", title: "Industrial Clients" }],
+  },
+  projects: {
+    label: "Projects",
+    title: "BIM Consulting Project Examples",
+    items: [
+      project("Template for a Small Architecture Office", "arch-plan", "Example entry. A new Revit template with title blocks, views, and door families for an office of eight people, followed by three short lessons.", "Dublin, Ireland", "8 people", "Architecture", "Template and training"),
+      project("Execution Plan for a School Tender", "massing", "Example entry. A short BIM execution plan with roles, exchange dates, and model detail, written for the tender of a new school building.", "Hamburg, Germany", "84,000 sq. ft.", "Education", "Execution plan"),
+      project("Standards for a Contractor", "site", "Example entry. Naming rules, folder structure, and weekly model checks, introduced on one live project and then used by all teams.", "Toronto, Canada", "Three project teams", "Construction", "Office standards"),
+      project("Room Data for a Hospital Owner", "interior", "Example entry. Rooms and equipment in the handover model compared with the maintenance system, with all missing information listed and completed.", "Manchester, UK", "160,000 sq. ft.", "Healthcare", "Handover check"),
+    ],
+  },
+  reviews: { title: "Feedback From Offices and Project Teams We Work With" },
+  coverage: {
+    title: "BIM Consulting Online, in Your Time Zone",
+    html: p("Workshops, training, and reviews take place in short online sessions, so nobody has to travel and your people can continue with their work in between. We respect the rules of your country, for example:") + ul("National BIM guides and client requirements", "Local units, sheets, and symbols") + p("If a requirement is new to us, we read it first and tell you openly how much time we need."),
+    note,
+    endHtml: p("Is your country not on the list? Ask us, we are happy to help."),
+  },
+  faqs: {
+    label: "FAQ",
+    title: "Questions About BIM Consulting",
+    items: [
+      { question: "Is our office too small for BIM consulting?", answer: "No. Small offices often gain the most, because one good template helps everybody at once. A first project can be as small as a file review and a half-day workshop. You see the result quickly and decide afterwards if you want to go further." },
+      { question: "How long does it take to introduce BIM?", answer: "A simple start needs a few weeks. Until all projects follow the new standard, several months are realistic, because people learn best on live work." },
+      { question: "Do we have to buy new software?", answer: "Not always. We look at what you already own. If a change makes sense, we explain why and compare the real cost." },
+      { question: "Can you help with a BIM requirement in a tender?", answer: "Yes. We read the documents, write the execution plan, and prepare sample files that show your client how you will work." },
+      { question: "Do you follow ISO 19650?", answer: "We can set up naming, status codes, and exchange steps according to ISO 19650. We do not issue certificates, but we prepare your files for a review." },
+    ],
+  },
+  closing: { title: "Tell Us What Should Become Easier in Your Daily Work", text: "Describe your office, your software, and the biggest problem you have with models or drawings. A few lines are enough.\n\nWe answer within 24 hours with first ideas, a suggestion for a small start, and a clear price. If we think you do not need a consultant, we will say that too, and tell you what you could try first with your own team." },
+});
+
+const simulation4d = build({
+  hero: {
+    eyebrow: "See the schedule before work begins",
+    title: "4D Construction Simulation Services for Clear, Realistic Schedules",
+    text: "We connect your 3D model with your construction schedule and turn both into a simulation. Your team sees week by week what will be built, where the crane stands, and which trades meet in the same area.",
+    inputsLabel: "What we need for your simulation",
+    inputs: ["3D model", "Primavera P6 file", "Microsoft Project file", "Excel schedule", "Site plan"],
+    image: img("sim-4d"),
+  },
+  clients,
+  intro: {
+    title: "What 4D Construction Simulation Shows You",
+    text: "A bar chart with six hundred lines is hard to read, even for experienced planners. In a 4D simulation, each line is linked to the parts of the building it describes. Time becomes the fourth dimension, and the schedule turns into a film of your construction site.\n\nMistakes that hide in a table become easy to see. A wall appears before the slab below it. Two crews need the same corridor in the same week. A delivery arrives when its storage area is still an open pit. You can correct these points while they cost nothing, and test a second sequence before you decide. The same simulation explains your plan to people who never read schedules.\n\nWe prepare simulations for tenders, for planning meetings, and for progress reviews during construction. You receive a video, still images, and the linked file, so your planners can continue to work with it.",
+    image: img("sim-phases"),
+  },
+  offerings: {
+    label: "What we do",
+    title: "4D Simulation Services for Each Phase",
+    text: "You can order a short film for a tender or a detailed simulation that is updated every month. We agree on the purpose first, because a film for neighbors needs other views than a study for crane operators. These four services cover most projects.",
+    items: [
+      { icon: "calendar", title: "Construction Sequences", text: "The complete building process from excavation to handover, shown week by week. Each activity has its own color, and dates are visible in every view of the film.", href: "", image: "" },
+      { icon: "pin", title: "Site Logistics", text: "Cranes, storage, gates, and truck routes are placed in the model. You see when space becomes narrow, and how the site changes from one phase to the next.", href: "", image: "" },
+      { icon: "compare", title: "Planned and Actual", text: "We compare the plan with the real progress and color the areas that are early, on time, or late, so a review meeting needs one picture.", href: "", image: "" },
+      { icon: "megaphone", title: "Tender Films", text: "A short, clear film with titles that explains your method to the client and the jury.", href: "", image: "" },
+    ],
+  },
+  helper: { title: "Not Sure if a 4D Simulation Is Worth It?", text: "Send us your model and your schedule, even if both are unfinished. We tell you honestly what a simulation would show and send a quote within 24 hours." },
+  detailing: {
+    label: "Why us",
+    title: "Why Planners Use Our Simulations",
+    html: "",
+    image: img("sim-logistics"),
+    points: [
+      "We check the logic of your schedule before we animate it, and report what looks wrong.",
+      "Your model is divided into the zones and stages your site team really uses, so the film matches the daily work on site.",
+      "Cranes, scaffolding, and storage areas are included, because they decide if a plan is possible.",
+      "Two or three sequences can be compared side by side with the same camera, so your team can choose based on what it sees and not on a feeling.",
+      "Updates are simple: when dates change, we load the new schedule and create the film again.",
+      "You receive the linked file as well as the video, so your own planners can continue with the simulation at any time.",
+    ],
+  },
+  banner: { title: "Want to See Your Schedule in Motion?", text: "Send us your model and your schedule. We reply within 24 hours with a scope, a delivery date, and a price." },
+  industries: {
+    label: "Sectors",
+    title: "Projects We Simulate in 4D",
+    items: [{ icon: "building", title: "Office Towers" }, { icon: "home", title: "Residential" }, { icon: "shield", title: "Hospitals" }, { icon: "factory", title: "Industrial" }, { icon: "compare", title: "Infrastructure" }, { icon: "bank", title: "Work in Occupied Buildings" }],
+  },
+  coverage: { title: "4D Simulation for Construction Teams Around the World", html: p("We work online with contractors, planners, and owners. Calendars, holidays, working hours, and units are set for the place where you build, so the dates in the film are correct."), ...draftingPlace("A 4D simulation") },
+  projects: {
+    title: "4D Simulation Project Examples",
+    text: "These sample entries show how your own simulations will look here, with a picture, a short description, and four quick facts about each project.",
+    items: [
+      project("Office Building Sequence", "sim-4d", "Example entry. Structure, facade, and interior work of an eight-storey office building, linked to a schedule of seven months.", "Chicago, USA", "160,000 sq. ft.", "Commercial", "Construction sequence"),
+      project("City Site Logistics", "sim-logistics", "Example entry. Crane position, storage areas, and truck routes on a narrow city site, checked for each phase.", "London, UK", "95,000 sq. ft.", "Residential", "Logistics study"),
+      project("Steel Hall Assembly Plan", "steel-frame", "Example entry. Columns, beams, and bracing shown in the order of assembly, with delivery groups for each working day. The crew used still images from the film as a daily guide.", "Leeds, UK", "120,000 sq. ft.", "Industrial", "Assembly sequence"),
+      project("Hospital Extension Film", "sim-phases", "Example entry. A short tender film that explains how an extension can be built while the hospital stays open.", "Munich, Germany", "88,000 sq. ft.", "Healthcare", "Tender film"),
+    ],
+  },
+  articles: { title: "Articles About Planning and 4D", text: "Short articles about schedules, site logistics, and working with models during construction." },
+  closing: { title: "Tell Us About the Schedule You Want to See in 4D", text: "Send your model, your schedule, and the date of your next meeting. We check both files and reply within 24 hours." },
+});
+
 type Exact = { category?: string; title: string; excerpt: string; seo_title: string; seo_description: string; image: string; design: number; content: ServiceContent };
 const entry = (design: number, title: string, excerpt: string, seo_title: string, seo_description: string, content: ServiceContent): Exact => ({ design, title, excerpt, seo_title, seo_description, image: content.hero.image, content });
 
@@ -1443,4 +1836,8 @@ export const exactServices: Record<string, Exact> = {
   "electrical-drafting-services": { ...entry(9, "Electrical Drafting Services", "Single-line diagrams, lighting plans, tray layouts, and control panel drawings.", "Electrical Drafting Services | CAD Electrical Drawings", "Electrical drafting services for single-line diagrams, lighting and power plans, trays, and control panels. Clear CAD drawings. Free quote in 24 hours.", electricalDrafting), category: "Drafting Services" },
   "plumbing-drafting-services": { ...entry(9, "Plumbing Drafting Services", "Plumbing plans, riser diagrams, isometric views, and drainage drawings.", "Plumbing Drafting Services | Piping CAD Drawings", "Plumbing drafting services for floor plans, riser diagrams, isometrics, and drainage. Clear CAD drawings with sizes and slopes. Free quote in 24 hours.", plumbingDrafting), category: "Drafting Services" },
   "shop-drawings-services": { ...entry(11, "Shop Drawings Services", "Shop drawings for steel, concrete, HVAC, electrical, plumbing, fire protection, and millwork.", "Shop Drawing Services | Fabrication and Installation", "Shop drawing services for structural, MEP, fire protection, and millwork. Complete dimensions, marks, and parts lists. Free quote within 24 hours.", shopDrawings), category: "Drafting Services" },
+  "bim-coordination-services": { ...entry(12, "BIM Coordination Services", "Architecture, structure, and MEP models combined, checked, and solved in a steady weekly rhythm.", "BIM Coordination Services | One Model for Every Trade", "BIM coordination services for architects, engineers, and contractors. Combined models, clash reviews, online meetings, and clear reports. Quote in 24 hours.", bimCoordination), category: "Coordination Services" },
+  "clash-detection-services": { ...entry(13, "Clash Detection Services", "Conflicts between ducts, pipes, trays, and beams found and sorted before work starts on site.", "Clash Detection Services | Navisworks Checks and Reports", "Clash detection services for structure and MEP. Navisworks checks, sorted reports with pictures, and repeat tests until it fits. Free quote in 24 hours.", clashDetection), category: "Coordination Services" },
+  "bim-consulting-services": { ...entry(14, "BIM Consulting Services", "Simple BIM standards, templates, execution plans, and training for offices and project teams.", "BIM Consulting Services | Standards, Templates, Training", "BIM consulting services for architects, engineers, contractors, and owners. Execution plans, Revit templates, and training. Free quote within 24 hours.", bimConsulting), category: "Coordination Services" },
+  "4d-construction-simulation-services": { ...entry(15, "4D Construction Simulation Services", "Your 3D model and your schedule linked in one clear simulation of the construction process.", "4D Construction Simulation Services | Schedule in 3D", "4D construction simulation services for contractors and planners. Sequences, site logistics, progress, and tender films. Free quote within 24 hours.", simulation4d), category: "Coordination Services" },
 };
