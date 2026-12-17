@@ -3,28 +3,31 @@
 @theme {
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 
-  --color-brand: #c90428;
-  --color-brand-dark: #8f0008;
-  --color-brand-bright: #ff333d;
-  --color-coral: #c90428;
-  --color-ink: #171717;
-  /* The three logo colors are brand, brand-dark, and night. Cream is the page, blush the light red bands. */
+  --color-brand: #e0112b;
+  --color-brand-dark: #8b0010;
+  --color-brand-bright: #ff2d48;
+  --color-coral: #e0112b;
+  --color-ink: #120809;
+  /* Cream is the page, blush the soft grey sections, mist the technology sections, white the navbar, cards and forms.
+     Keep brand red for headings, buttons, and highlights. */
   --color-cream: #faf9f6;
-  --color-blush: #fbeeed;
+  --color-blush: #f5f5f5;
+  --color-mist: #f0f0f0;
+  --color-white: #ffffff;
   --color-night: #383838;
-  --color-muted: #666;
-  --color-line: #eae4e0;
+  --color-muted: #666666;
+  --color-line: #e5e5e2;
 
   /* Neutral greys based on the logo grey */
-  --color-slate-100: #f1eeeb;
-  --color-slate-200: #e6e1dd;
+  --color-slate-100: #f0f0f0;
+  --color-slate-200: #e5e5e2;
   --color-slate-300: #d3ccc8;
   --color-slate-400: #a39d9a;
   --color-slate-500: #736e6c;
   --color-slate-600: #5b5755;
   --color-slate-700: #484544;
   --color-slate-800: #383838;
-  --color-slate-900: #262525;
+  --color-slate-900: #120809;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -66,6 +69,8 @@
     scrollbar-gutter: stable;
   }
   body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
     /* clip (not hidden) keeps the sticky header working */
     overflow-x: clip;
     line-height: 1.6;
@@ -88,23 +93,20 @@
   }
 }
 
-/* Exact colors of the first website: home design 1, header, and footer. Other pages keep the theme above. */
-.site-original {
-  --color-brand: #d2042d;
-  --color-brand-dark: #800000;
-  --color-coral: #de424a;
-  --color-blush: #f8fafc;
-  --color-night: #0f172a;
-  --color-line: #eaeaea;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
+/* Home, header, and footer now use the same soft palette as every other page (.site-original has no colors of its own). */
+
+/* Alternate sections fade in from and out to the page color, so there is no hard line between sections */
+@layer components {
+  section.bg-blush,
+  section.bg-mist {
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-cream) 0%,
+      transparent 80px,
+      transparent calc(100% - 80px),
+      var(--color-cream) 100%
+    );
+  }
 }
 
 /* Centered page column used by every section */
@@ -167,7 +169,7 @@
   .rich pre { background: var(--color-night); color: #fff; border-radius: 1rem; padding: 1.25rem; overflow-x: auto; }
   .rich pre code { background: none; padding: 0; }
   .rich table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; display: block; overflow-x: auto; }
-  .rich th, .rich td { border: 1px solid #e3d9d5; padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; min-width: 110px; }
+  .rich th, .rich td { border: 1px solid var(--color-line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; min-width: 110px; }
   .rich th { background: var(--color-blush); color: var(--color-slate-900); font-weight: 800; }
   .rich iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 1rem; }
 }

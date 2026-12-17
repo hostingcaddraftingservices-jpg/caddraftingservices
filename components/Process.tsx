@@ -18,8 +18,8 @@ export default function Process() {
   }, [active, paused]);
 
   return (
-    <section className="relative overflow-hidden border-y border-slate-200 bg-blush pt-[100px] pb-[115px]">
-      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-[300px] w-[700px] -translate-x-1/2 bg-[radial-gradient(#de424a0d_0%,transparent_70%)]" />
+    <section className="relative overflow-hidden border-y border-line bg-blush pt-[100px] pb-[115px]">
+      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-[300px] w-[700px] -translate-x-1/2 bg-[radial-gradient(#e0112b08_0%,transparent_70%)]" />
       <div
         className="relative mx-auto max-w-[860px] px-5"
         onMouseEnter={() => setPaused(true)}
@@ -38,7 +38,7 @@ export default function Process() {
               {i > 0 && (
                 <div
                   className={`mt-[25px] h-0.5 w-[110px] shrink-0 transition-colors duration-400 max-[769px]:w-[55px] max-[601px]:w-3 max-[481px]:mt-5 ${
-                    i <= active ? "bg-linear-to-r from-coral to-[#ff6b6b]" : "bg-slate-200"
+                    i <= active ? "bg-linear-to-r from-brand to-brand-bright" : "bg-line"
                   }`}
                 />
               )}
@@ -52,17 +52,17 @@ export default function Process() {
                 <span
                   className={`flex size-[52px] items-center justify-center rounded-full border-2 text-[.78rem] font-extrabold tracking-[.5px] transition-all duration-300 max-[481px]:size-[42px] max-[481px]:text-[.7rem] ${
                     i === active
-                      ? "scale-112 border-coral bg-coral text-white shadow-[0_0_0_5px_#de424a1f,0_8px_24px_#de424a4d]"
+                      ? "scale-112 border-brand bg-brand text-white shadow-[0_0_0_5px_#e0112b1f,0_8px_24px_#e0112b40]"
                       : i < active
-                        ? "border-coral/35 bg-coral/8 text-coral"
-                        : "border-slate-300 bg-white text-slate-400 shadow-[0_2px_8px_#0000000f]"
+                        ? "border-brand/35 bg-brand/8 text-brand"
+                        : "border-line bg-white text-slate-500 shadow-[0_2px_8px_#0000000f]"
                   }`}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
                   className={`text-center text-[.7rem] leading-[1.35] transition-colors duration-300 ${
-                    i === active ? "font-bold text-coral" : "font-semibold text-slate-400"
+                    i === active ? "font-bold text-brand" : "font-semibold text-slate-500"
                   }`}
                 >
                   {s.title}
@@ -74,12 +74,12 @@ export default function Process() {
 
         <div
           key={active}
-          className="animate-card-in rounded-[20px] border border-[#e8edf3] bg-white px-12 pt-14 pb-11 text-center shadow-[0_4px_6px_#0000000a,0_20px_50px_#0000000f] max-[769px]:px-6 max-[769px]:pt-10 max-[769px]:pb-8"
+          className="animate-card-in rounded-[20px] border border-line bg-white px-12 pt-14 pb-11 text-center shadow-[0_4px_6px_#0000000a,0_20px_50px_#0000000f] max-[769px]:px-6 max-[769px]:pt-10 max-[769px]:pb-8"
         >
-          <div className="mx-auto mb-7 flex size-[68px] items-center justify-center rounded-2xl bg-linear-135 from-coral to-[#ff6b6b] text-white shadow-[0_10px_28px_#de424a47]">
+          <div className="mx-auto mb-7 flex size-[68px] items-center justify-center rounded-2xl bg-linear-135 from-brand to-brand-bright text-white shadow-[0_10px_28px_#e0112b33]">
             <Icon name={step.icon} size={30} strokeWidth={2.2} />
           </div>
-          <h3 className="mb-3.5 text-[1.55rem] font-black tracking-[-.3px] text-slate-900 max-[769px]:text-[1.3rem]">{step.title}</h3>
+          <h3 className="mb-3.5 text-[1.55rem] font-black tracking-[-.3px] text-ink max-[769px]:text-[1.3rem]">{step.title}</h3>
           <p className="mx-auto mb-9 max-w-[520px] leading-[1.8] text-slate-500 min-[560px]:min-h-[5.4em]">{step.text}</p>
         </div>
       </div>

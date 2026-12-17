@@ -10,7 +10,7 @@ const heading =
 export default async function Footer() {
   const [site, { services }] = await Promise.all([getSite(), getHome()]);
   return (
-    <footer className="site-original border-t border-[#eaeaea] bg-[#f8f9fa] pt-[60px] text-muted">
+    <footer className="site-original border-t border-line bg-blush pt-[60px] text-muted">
       <div className="wrap grid gap-[30px] pb-[72px] min-[641px]:grid-cols-2 min-[993px]:grid-cols-[2fr_1.2fr_1fr] min-[993px]:gap-10">
         <div>
           <Link href="/" className="mb-5 inline-block">
@@ -53,7 +53,7 @@ export default async function Footer() {
           </p>
         </div>
       </div>
-      <div className="bg-[#e9ecef] py-5 text-sm/[22.4px]">
+      <div className="bg-mist py-5 text-sm/[22.4px]">
         <div className="wrap flex flex-wrap items-center justify-center gap-4 text-center">
           <span>{site.copyright}</span>
           <span aria-hidden>|</span>

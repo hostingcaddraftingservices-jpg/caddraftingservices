@@ -5,11 +5,11 @@ import { h2Responsive } from "@/lib/ui";
 export default async function TechStack() {
   const { tools } = await getHome();
   return (
-    <section className="relative overflow-hidden border-y border-slate-800 bg-night bg-[url(/images/software-bg.webp)] bg-cover bg-center py-20 text-center bg-blend-overlay">
-      <div className="absolute inset-0 bg-linear-to-b from-night/93 to-night/86" />
+    <section className="relative overflow-hidden border-y border-line bg-mist bg-[url(/images/software-bg.webp)] bg-cover bg-center py-20 text-center bg-blend-overlay">
+      <div className="absolute inset-0 bg-linear-to-b from-mist/93 to-mist/86" />
       <div className="wrap relative">
-        <h2 className={`mb-[15px] text-[2.8rem] font-extrabold text-white ${h2Responsive}`}>Industry-Standard Technology Stack</h2>
-        <p className="mx-auto mb-[50px] max-w-[850px] text-[1.15rem] leading-[1.6] text-slate-400">
+        <h2 className={`mb-[15px] text-[2.8rem] font-extrabold text-ink ${h2Responsive}`}>Industry-Standard Technology Stack</h2>
+        <p className="mx-auto mb-[50px] max-w-[850px] text-[1.15rem] leading-[1.6] text-slate-600">
           CAD Drafting Services provides BIM Services, BIM Coordination, Scan to BIM, Revit modeling, clash detection, and
           Dedicated BIM Resources for architects, engineers, contractors, and construction firms.
         </p>
@@ -22,7 +22,7 @@ export default async function TechStack() {
               {tools.map((tool) => (
                 <div
                   key={tool.name}
-                  className="flex h-[95px] w-[180px] items-center justify-center rounded-xl border-2 border-[#e20613] bg-white px-3 py-1.5 shadow-[0_8px_25px_#00000040] transition-all duration-300 hover:-translate-y-1 hover:scale-102 hover:border-brand-bright hover:shadow-[0_12px_30px_#e2061359]"
+                  className="flex h-[95px] w-[180px] items-center justify-center rounded-xl border-2 border-line bg-white px-3 py-1.5 shadow-[0_8px_25px_#0000000f] transition-all duration-300 hover:-translate-y-1 hover:scale-102 hover:border-brand hover:shadow-[0_12px_30px_#e0112b26]"
                 >
                   <Image src={tool.image} alt={group ? "" : tool.name} width={600} height={149} sizes="180px" className="size-full object-contain" />
                 </div>

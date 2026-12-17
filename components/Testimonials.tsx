@@ -9,7 +9,7 @@ function Stars({ rating }: { rating: number }) {
     <div role="img" aria-label={`${rating} out of 5 stars`} className="mb-5 flex gap-1">
       {[1, 2, 3, 4, 5].map((n) => (
         <svg key={n} width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-          <path d={starPath} fill={rating >= n ? "#fbbf24" : rating > n - 1 ? "url(#half-star)" : "#c0bfbf"} />
+          <path d={starPath} fill={rating >= n ? "#fbbf24" : rating > n - 1 ? "url(#half-star)" : "#d3ccc8"} />
         </svg>
       ))}
     </div>
@@ -32,7 +32,7 @@ export default async function Testimonials() {
       <svg className="absolute size-0" aria-hidden>
         <linearGradient id="half-star">
           <stop offset="50%" stopColor="#fbbf24" />
-          <stop offset="50%" stopColor="#e2e8f0" />
+          <stop offset="50%" stopColor="#d3ccc8" />
         </linearGradient>
       </svg>
 
@@ -43,15 +43,15 @@ export default async function Testimonials() {
               {testimonials.map((t) => (
                 <figure
                   key={t.name}
-                  className="flex w-[420px] flex-col rounded-[20px] border border-black/5 bg-white p-[35px] shadow-[0_10px_30px_#00000008] transition-all duration-300 ease-out-expo hover:-translate-y-[5px] hover:border-brand/15 hover:shadow-[0_20px_40px_#d2042d0f] max-[481px]:w-[85vw] max-[481px]:p-6"
+                  className="flex w-[420px] flex-col rounded-[20px] border border-line bg-white p-[35px] shadow-[0_10px_30px_#00000008] transition-all duration-300 ease-out-expo hover:-translate-y-[5px] hover:border-brand/15 hover:shadow-[0_20px_40px_#0000000f] max-[481px]:w-[85vw] max-[481px]:p-6"
                 >
                   <blockquote className="mb-[25px] grow text-[.98rem] leading-[1.75] text-slate-600 italic">
                     &quot;{t.quote}&quot;
                   </blockquote>
                   <Stars rating={Number(t.rating) || 5} />
-                  <figcaption className="border-t border-slate-100 pt-[15px]">
+                  <figcaption className="border-t border-line pt-[15px]">
                     <div className="border-l-3 border-brand pl-3">
-                      <div className="mb-0.5 text-[.95rem] leading-[1.2] font-bold text-slate-900">{t.name}</div>
+                      <div className="mb-0.5 text-[.95rem] leading-[1.2] font-bold text-ink">{t.name}</div>
                       <div className="text-[.8rem] text-slate-500">{t.role}</div>
                     </div>
                   </figcaption>
