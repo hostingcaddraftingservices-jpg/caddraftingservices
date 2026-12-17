@@ -49,7 +49,7 @@ export const HeroWide = ({ hero, service, trail, phone, portfolio = false, wide 
         {bar && <Bar className="mt-5" />}
         <div className="mt-4 text-[16px]/[28px] text-white/80 [&>p]:mb-[15px]"><Paragraphs text={hero.text} /></div>
         <div className="mt-[22px] flex flex-wrap gap-3">
-          <Button href="#contact" tone="red" arrow>{portfolio ? "Contact us" : "Get a Free Quote in 24 Hours"}</Button>
+          <Button href="#contact" tone="red" arrow>{portfolio ? "Contact us" : "Get a Quote"}</Button>
           {portfolio ? <Button href="#projects" tone="ghost" icon="external">View Our Projects</Button> : <CallButton phone={phone} tone="ghost" icon="phoneSolid" />}
         </div>
         {hero.inputs.length > 0 && <div className="mt-[30px]"><Inputs hero={hero} /></div>}
@@ -72,7 +72,7 @@ export const HeroPoints = ({ hero, service, trail, phone, wide = false }: { hero
           {hero.points.map((p) => <li key={p} className="flex gap-[17px]"><Check size={20} />{p}</li>)}
         </ul>
         <div className="mt-8 flex flex-wrap gap-3.5">
-          <Button href="#contact" tone="red" size={17} arrow>Get a Free Quote in 24 Hours</Button>
+          <Button href="#contact" tone="red" size={17} arrow>Get a Quote</Button>
           <CallButton phone={phone} tone="soft" size={17} icon="phoneSolid" />
         </div>
         <a href="#projects" className="mt-2.5 inline-block px-1.5 py-[17px] text-[16px]/[20px] font-semibold text-[#ff9aa2] underline underline-offset-4 hover:text-white">View Our Projects</a>
@@ -92,7 +92,7 @@ export const HeroLight = ({ hero, service, trail, phone }: { hero: C["hero"]; se
         <h1 className={`${semi} mt-[22px] text-[29px]/[1.15] font-extrabold text-slate-900 md:text-[38px] lg:text-[44px]/[52px]`}>{hero.title}</h1>
         <div className={`mt-[22px] ${body17}`}><Paragraphs text={hero.text} /></div>
         <div className="mt-[17px] flex flex-wrap gap-3.5">
-          <Button href="#contact" tone="red" size={17} arrow>Get a Free Quote in 24 Hours</Button>
+          <Button href="#contact" tone="red" size={17} arrow>Get a Quote</Button>
           <CallButton phone={phone} tone="light" size={17} icon="phoneSolid" />
         </div>
       </div>
@@ -299,7 +299,7 @@ export const Pair = ({ pair }: { pair: C["pair"] }) =>
 
 const SmallButtons = ({ phone, className = "" }: { className?: string } & Phone) => (
   <div className={`flex flex-wrap gap-3 ${className}`}>
-    <Button href="#contact" tone="dark" size={13}>Share Your Project Requirements</Button>
+    <Button href="#contact" tone="dark" size={13}>Share Your Project</Button>
     <CallButton phone={phone} tone="onRed" size={13} />
   </div>
 );
@@ -332,7 +332,7 @@ export const IconCards = ({ offerings: o, helper, phone, darkHelper = false }: {
               <p className="mt-2 text-[16px]/[26.4px] text-white/80">{helper.text}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Button href="#contact" tone="red" arrow>Share Your Project Requirements</Button>
+              <Button href="#contact" tone="red" arrow>Share Your Project</Button>
               <CallButton phone={phone} tone="ghost" icon="phoneSolid" />
             </div>
           </div>
@@ -489,7 +489,7 @@ export const Banner = ({ banner, phone, narrow = false }: { banner: C["banner"];
             <p className="mt-2 mb-[15px] text-[16px]/[26.4px] text-white/90">{banner.text}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href="#contact" tone="dark">Share Your Project Requirements</Button>
+            <Button href="#contact" tone="dark">Share Your Project</Button>
             <CallButton phone={phone} tone="onRed" />
           </div>
         </div>
@@ -508,7 +508,7 @@ export const GradientCta = ({ helper, phone, tight = false, email }: { helper: C
           </div>
           <div className="flex flex-col gap-3">
             {email && <Button href={`mailto:${email}`} tone="onRedSoft" size={17} icon="mailSolid">Email Us</Button>}
-            <Button href="#contact" tone="dark" size={17} arrow>{email ? "Contact Us" : "Share Your Project Requirements"}</Button>
+            <Button href="#contact" tone="dark" size={17} arrow>{email ? "Contact Us" : "Share Your Project"}</Button>
             <CallButton phone={phone} tone="onRedSoft" size={17} icon="phoneSolid" />
           </div>
         </div>
@@ -554,7 +554,7 @@ export const DarkCta = ({ cta, phone, layout }: { cta: { label?: string; title: 
             <div className="mt-3 max-w-[820px] text-[16px]/[27.2px] text-white/80 [&>p+p]:mt-3"><Paragraphs text={cta.text} /></div>
           </div>
           <div className={layout === "side" ? "flex flex-col gap-3" : `flex flex-wrap gap-3 ${layout === "below" ? "mt-6" : ""}`}>
-            <Button href="#contact" tone="red" size={layout === "below" ? 15 : 17} arrow={layout !== "below"}>{layout === "row" ? "Talk to our BIM Experts" : "Share Your Project Requirements"}</Button>
+            <Button href="#contact" tone="red" size={layout === "below" ? 15 : 17} arrow={layout !== "below"}>{layout === "row" ? "Talk to our BIM Experts" : "Share Your Project"}</Button>
             {layout !== "row" && <CallButton phone={phone} tone="ghost" size={layout === "side" ? 17 : 15} icon={layout === "side" ? "phoneSolid" : undefined} />}
           </div>
         </div>

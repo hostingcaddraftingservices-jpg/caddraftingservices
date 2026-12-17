@@ -51,7 +51,7 @@ const starterColumns = [
     ],
   },
 ];
-const starterPromo = { title: "15000+ BIM Projects", text: "Get a Free Quote in 24 Hours", button: "All BIM Services", href: "/services" };
+const starterPromo = { title: "15000+ BIM Projects", text: "Get a Quote", button: "All BIM Services", href: "/services" };
 
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
