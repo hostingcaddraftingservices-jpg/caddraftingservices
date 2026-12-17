@@ -51,7 +51,7 @@ export const Trail = ({ trail, current }: { trail: ServiceData["trail"]; current
 
 export const HeroButtons = ({ phone }: { phone: string }) => (
   <div className="mt-8 flex flex-wrap gap-4">
-    <a href="#contact" className={btnPrimary}>Get a free quote in 24 hours</a>
+    <a href="#contact" className={btnPrimary}>Get a Quote</a>
     <a href={telHref(phone)} className={`${btnQuiet} inline-flex items-center gap-2 border-slate-300 bg-white hover:border-slate-900`}>
       <Icon name="phone" size={16} className="text-brand" /> Call {phone}
     </a>
@@ -177,7 +177,7 @@ export const Banner = ({ banner, phone, gradient = false }: { banner: ServiceCon
         <p className="mt-3 leading-[1.65] text-white/90">{banner.text}</p>
       </div>
       <div className="flex flex-wrap gap-3 lg:flex-col">
-        <a href="#contact" className={darkBtn}>Share your project requirements</a>
+        <a href="#contact" className={darkBtn}>Share your project</a>
         <a href={telHref(phone)} className="inline-block rounded-lg border border-white/60 px-6 py-3 text-center font-semibold transition-colors hover:bg-white hover:text-brand">Call {phone}</a>
       </div>
     </div>
