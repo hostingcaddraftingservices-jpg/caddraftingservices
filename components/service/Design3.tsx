@@ -6,7 +6,7 @@ import { lead, pageTitle, sectionPad, sectionTitle } from "@/lib/ui";
 export default function Design3({ service, c, home, site, trail, posts }: ServiceData) {
   return (
     <>
-      <section className="relative overflow-hidden bg-blush py-14 lg:py-20">
+          <section className="relative overflow-hidden bg-[#e5e7eb] py-14 lg:py-20">
         <div aria-hidden className="absolute inset-y-0 right-0 w-[34%] bg-brand max-lg:hidden" />
         <div className="wrap relative grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <div>

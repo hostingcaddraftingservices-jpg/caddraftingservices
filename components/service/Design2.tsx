@@ -10,8 +10,8 @@ export default function Design2({ service, c, home, site, trail, posts }: Servic
   const [quote, ...quotes] = home.testimonials;
   return (
     <>
-      <section className="relative overflow-hidden bg-cream py-16 lg:py-24">
-        <div className="pointer-events-none absolute inset-0 grid-paper-[40px] [--grid-line:#c904280d]" />
+          <section className="relative overflow-hidden bg-[#e5e7eb] py-16 lg:py-24">
+        <div className="pointer-events-none absolute inset-0 grid-paper-[40px] [--grid-line:#0f14230d]" />
         <div className="wrap relative grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
             <Trail trail={trail} current={service.title} />

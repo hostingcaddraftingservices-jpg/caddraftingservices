@@ -8,7 +8,7 @@ import { btnPrimary, itemTitle, lead, pageTitle, sectionPad, sectionTitle, telHr
 export default function Design4({ service, c, home, site, trail, posts }: ServiceData) {
   return (
     <>
-      <section className="border-b border-brand/15 bg-linear-to-r from-blush to-cream py-12 lg:py-16">
+          <section className="border-b border-[#0f1423]/10 bg-[#e5e7eb] py-12 lg:py-16">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
           <div>
             <Trail trail={trail} current={service.title} />

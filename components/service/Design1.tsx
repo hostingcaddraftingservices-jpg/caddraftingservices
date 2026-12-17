@@ -6,7 +6,7 @@ import { lead, pageTitle, sectionPad, sectionTitle } from "@/lib/ui";
 export default function Design1({ service, c, home, site, trail, posts }: ServiceData) {
   return (
     <>
-      <section className="bg-linear-120 from-cream via-blush to-[#f7d9da] py-14 lg:py-20">
+         <section className="bg-[#e5e7eb] py-14 lg:py-20">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
             <Trail trail={trail} current={service.title} />
