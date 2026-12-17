@@ -592,30 +592,48 @@ export const OfferCta = ({ banner, helper, phone }: { banner: C["banner"]; helpe
 const StepColumns = ({ children, three = false }: { children: React.ReactNode; three?: boolean }) => <ol className={`mt-9 grid gap-x-5 gap-y-8 sm:grid-cols-2 ${three ? "lg:grid-cols-3 lg:gap-y-5" : "lg:grid-cols-4 lg:pr-8"}`}>{children}</ol>;
 const stepItem = "border-t-[3px] border-slate-900 pt-[18px] last:border-brand";
 
-export const Steps = ({ process: p }: { process: C["process"] }) =>
-  p.steps.length > 0 && (
-    <section className="py-14 lg:py-[88px]">
+export const Steps = ({ process: p }: { process: C["process"] }) => {
+  if (p.steps.length === 0) return null;
+
+  // Up to 4 steps: image matches the height of the left column.
+  // More steps: image keeps 4:3 so it is not cropped.
+  const matchHeight = p.steps.length <= 4;
+
+  return (
+    <section className="py-12 lg:py-16">
       <div className={box}>
-        <div className={`grid items-center gap-9 lg:gap-14 ${p.image ? "lg:grid-cols-[593.7fr_502.3fr]" : "lg:max-w-[700px]"}`}>
+        <div
+          className={`grid gap-8 lg:gap-12 ${matchHeight ? "items-stretch" : "items-center"} ${
+            p.image ? "lg:grid-cols-[593.7fr_502.3fr]" : "lg:max-w-[700px]"
+          }`}
+        >
           <div>
             <Label>{p.label}</Label>
-            <h2 className={`mt-3.5 ${h38}`}>{p.title}</h2>
-            <div className={`mt-3.5 ${body16}`}><Paragraphs text={p.text} /></div>
+            <h2 className={`mt-3 ${h38}`}>{p.title}</h2>
+            <div className={`mt-3 ${body16}`}><Paragraphs text={p.text} /></div>
+
+            <ol className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {p.steps.map((s, i) => (
+                <li key={s.title} className="border-t-[3px] border-slate-900 pt-3.5 last:border-brand">
+                  <p className="text-[13px]/[13px] font-bold text-brand-dark">Step {i + 1}</p>
+                  <p className="mt-2 text-[15px]/[23px] text-slate-600">
+                    <strong className="font-bold text-slate-900">{s.title}:</strong> {s.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <Picture src={p.image} className={`aspect-4/3 rounded-[16px] ${shadow}`} />
+
+          <Picture
+            src={p.image}
+            className={`aspect-4/3 rounded-[16px] ${shadow} ${matchHeight ? "lg:aspect-auto lg:h-full" : ""}`}
+          />
         </div>
-        <StepColumns three={p.steps.length % 3 === 0}>
-          {p.steps.map((s, i) => (
-            <li key={s.title} className={stepItem}>
-              <p className="text-[13px]/[13px] font-bold text-brand-dark">Step {i + 1}</p>
-              <p className="mt-2 mb-[15px] text-[15px]/[25.5px] text-slate-600"><strong className="font-bold text-slate-900">{s.title}:</strong> {s.text}</p>
-            </li>
-          ))}
-        </StepColumns>
-        {p.note && <p className="mt-9 mb-[15px] text-[16px]/[28.8px] text-slate-600 italic">{p.note}</p>}
+        {p.note && <p className="mt-6 text-[16px]/[28.8px] text-slate-600 italic">{p.note}</p>}
       </div>
     </section>
   );
+};
 
 export const Levels = ({ levels: l }: { levels: C["levels"] }) =>
   l.title && (
