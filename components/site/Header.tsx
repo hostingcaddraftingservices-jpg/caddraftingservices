@@ -69,9 +69,9 @@ export default function Header() {
   return (
     <header
       ref={header}
-      className="site-original sticky top-0 z-[1000] border-b border-line bg-alabaster/95 text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
+      className="site-original sticky top-0 z-[1000] -mb-[20px] rounded-b-[20px] border-b border-line bg-alabaster/95 shadow-[0_10px_30px_-12px_#12080933] lg:-mb-[28px] lg:rounded-b-[28px] text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
     >
-      <div className="h-10 rounded-b-[28px] bg-brand text-xs text-white max-lg:hidden">
+      <div className="h-10 bg-brand text-xs text-white max-lg:hidden">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-10">
           <div className="flex items-center gap-[25px]">
             <a href={telHref(site.phone)} className={contactLink}>
