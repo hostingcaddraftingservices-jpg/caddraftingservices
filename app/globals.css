@@ -1,7 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;800;900&family=Manrope:wght@200..800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-heading: "Fira Sans", system-ui, -apple-system, sans-serif;
 
   --color-brand: #90000a;
   --color-brand-dark: #5c0006;
@@ -85,7 +87,6 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-     font-family: 'Yaldevi', sans-serif;
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -101,6 +102,21 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Global typography: Manrope for body, navigation, and forms;
+   Fira Sans for all semantic headings. Existing sizes and weights stay intact. */
+html,
+body {
+  font-family: var(--font-sans) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading) !important;
+}
+
+button, input, textarea, select, optgroup {
+  font-family: var(--font-sans);
 }
 
 /* Home, header, and footer use the same soft palette as every other page (.site-original has no colors of its own). */

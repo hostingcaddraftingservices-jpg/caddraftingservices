@@ -62,7 +62,7 @@ export default function Services() {
             <Link
               key={s.title}
               href={s.href}
-              className="group relative flex flex-col rounded-[28px] border border-line bg-white p-3 shadow-[0_1px_2px_#12080908,0_8px_24px_-12px_#12080914] transition-all duration-500 ease-out-expo hover:-translate-y-2 hover:border-brand/25 hover:shadow-[0_30px_60px_-20px_#90000a40] focus-visible:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+              className="group relative flex flex-col rounded-[28px] border border-line bg-white p-3 shadow-[0_1px_2px_#12080908,0_8px_24px_-12px_#12080914] transition-all duration-500 ease-out-expo hover:border-brand/25 hover:shadow-[0_30px_60px_-20px_#90000a40] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
               {/* Dark red accent bar that grows along the top edge on hover */}
               <span className="pointer-events-none absolute top-0 left-1/2 z-10 h-[3px] w-0 -translate-x-1/2 rounded-full bg-linear-to-r from-brand-dark via-brand to-brand-dark transition-all duration-500 ease-out-expo group-hover:w-2/3 group-focus-visible:w-2/3" />
@@ -110,7 +110,7 @@ export default function Services() {
                     Explore service
                   </span>
                   <span className="relative flex size-11 items-center justify-center overflow-hidden rounded-full border border-line bg-cream text-brand transition-all duration-500 ease-out-expo group-hover:border-brand group-hover:bg-brand group-hover:text-white group-hover:shadow-[0_0_0_6px_#90000a1a] group-focus-visible:border-brand group-focus-visible:bg-brand group-focus-visible:text-white">
-                    <span className="transition-transform duration-500 ease-out-expo group-hover:-rotate-45">
+                    <span className="flex">
                       <Icon name="arrow-right" size={18} />
                     </span>
                   </span>
