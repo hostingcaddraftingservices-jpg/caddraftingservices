@@ -12,7 +12,8 @@ export default async function About() {
       <div className="pointer-events-none absolute inset-0 grid-paper-[30px] [--grid-line:#38383808]" />
       <div className="wrap relative grid gap-10 min-[992px]:grid-cols-[1.15fr_.85fr] min-[992px]:gap-[60px]">
         <Reveal>
-          <span className="mb-[25px] inline-block bg-brand py-2 pr-[25px] pl-4 text-[.85rem] font-extrabold tracking-[1.5px] text-white shadow-[0_4px_10px_#90000a33] [clip-path:polygon(0_0,calc(100%-12px)_0,100%_100%,0_100%)]">
+          {/* Label: rounded corners (clip-path hata diya, warna radius kat jaata tha) */}
+          <span className="mb-[25px] inline-block rounded-[10px] bg-brand px-5 py-2 text-[.85rem] font-extrabold tracking-[1.5px] text-white shadow-[0_4px_10px_#90000a33]">
             ABOUT CAD DRAFTING SERVICES (CDS)
           </span>
           <h2 style={{ textAlign: "left", marginInline: 0 }} className={`mb-[30px] text-left text-[3.2rem] leading-[1.15] font-black tracking-[-1px] text-ink ${h2Responsive}`}>
