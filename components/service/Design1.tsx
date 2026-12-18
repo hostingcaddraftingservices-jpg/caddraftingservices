@@ -2,11 +2,14 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { Banner, Coverage, CtaStrip, DarkBenefits, Detail, HeroButtons, HeroMedia, IconCards, Inputs, Paragraphs, Projects, Quote, RelatedPosts, Sectors, type ServiceData, SplitIntro, Stats, StepsWithImage, Tools, Trail } from "@/components/service/parts";
 import { lead, pageTitle, sectionPad, sectionTitle } from "@/lib/ui";
 
-/** Design 1, "Studio": image hero, service cards, dark benefits, step-by-step process. */
+/** Design 1, "Studio": image hero, service cards, dark benefits, step-by-step process.
+ *  .stack-sections (globals.css) gives every section a rounded bottom curve and
+ *  alternates Warm Alabaster / Limestone Cream. Sections that must keep their own
+ *  colour (dark or red) are wrapped in data-keep-bg="ink" | "night" | "brand". */
 export default function Design1({ service, c, home, site, trail, posts }: ServiceData) {
   return (
-    <>
-         <section className="bg-[#e5e7eb] py-14 lg:py-20">
+    <div className="stack-sections">
+      <section className="py-14 lg:py-20">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
             <Trail trail={trail} current={service.title} />
@@ -21,9 +24,9 @@ export default function Design1({ service, c, home, site, trail, posts }: Servic
       </section>
       <Stats stats={home.stats} />
       <Tools tools={home.tools} />
-      <div className="border-t border-line"><SplitIntro intro={c.intro} /></div>
+      <SplitIntro intro={c.intro} />
       {c.offerings.items.length > 0 && (
-        <section className={`${sectionPad} bg-blush`}>
+        <section className={sectionPad}>
           <div className="wrap">
             <h2 className={sectionTitle}>{c.offerings.title}</h2>
             <p className={`mt-5 max-w-[62ch] text-slate-600 ${lead}`}>{c.offerings.text}</p>
@@ -31,9 +34,12 @@ export default function Design1({ service, c, home, site, trail, posts }: Servic
           </div>
         </section>
       )}
-      <div className="wrap pt-20 lg:pt-28"><Banner banner={c.banner} phone={site.phone} /></div>
+      {/* Full-width section so the banner gets its own curve */}
+      <section className="py-20 lg:py-28">
+        <div className="wrap"><Banner banner={c.banner} phone={site.phone} /></div>
+      </section>
       <Detail detail={c.detail} />
-      <DarkBenefits benefits={c.benefits} />
+      <div data-keep-bg="ink"><DarkBenefits benefits={c.benefits} /></div>
       <StepsWithImage process={c.process} columns={5} />
       <Sectors intro={c.sectors} sectors={home.sectors} />
       <Projects projects={c.projects} />
@@ -52,9 +58,9 @@ export default function Design1({ service, c, home, site, trail, posts }: Servic
           </div>
         </section>
       )}
-      <div className="border-t border-line"><Coverage regions={home.regions} email={site.email} /></div>
+      <Coverage regions={home.regions} email={site.email} />
       {c.faqs.items.length > 0 && (
-        <section className={`${sectionPad} bg-blush`}>
+        <section className={sectionPad}>
           <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
             <h2 className={sectionTitle}>{c.faqs.title}</h2>
             <FaqAccordion items={c.faqs.items} firstOpen />
@@ -63,7 +69,7 @@ export default function Design1({ service, c, home, site, trail, posts }: Servic
       )}
       <RelatedPosts posts={posts} />
       <Quote closing={c.closing} site={site} />
-      <CtaStrip phone={site.phone} />
-    </>
+      <div data-keep-bg="brand"><CtaStrip phone={site.phone} /></div>
+    </div>
   );
 }

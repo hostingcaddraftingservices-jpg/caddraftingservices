@@ -3,24 +3,33 @@
 @theme {
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 
-  --color-brand: #e0112b;
-  --color-brand-dark: #8b0010;
-  --color-brand-bright: #ff2d48;
-  --color-coral: #e0112b;
+  --color-brand: #90000a;
+  --color-brand-dark: #5c0006;
+  --color-brand-bright: #b8000d;
+  --color-coral: #90000a;
   --color-ink: #120809;
-  /* Cream is the page, blush the soft grey sections, mist the technology sections, white the navbar, cards and forms.
-     Keep brand red for headings, buttons, and highlights. */
-  --color-cream: #faf9f6;
-  --color-blush: #f5f5f5;
-  --color-mist: #f0f0f0;
+
+  /* Section palette, alternating down the page:
+     Section 1  #FAF7F2  Warm Alabaster   (bg-cream / page default)
+     Section 2  #EFEAE1  Limestone Cream  (bg-blush or bg-mist)
+     Section 3  #FAF7F2  Warm Alabaster
+     Section 4  #EFEAE1  Limestone Cream
+     Section 5  #FAF7F2  Warm Alabaster
+     White stays for the navbar, cards and forms. Keep brand red for headings, buttons, and highlights. */
+  --color-alabaster: #faf7f2;
+  --color-limestone: #efeae1;
+
+  --color-cream: #faf7f2;  /* Warm Alabaster: page + odd sections */
+  --color-blush: #efeae1;  /* Limestone Cream: even sections */
+  --color-mist: #efeae1;   /* Limestone Cream: even (technology) sections */
   --color-white: #ffffff;
   --color-night: #383838;
   --color-muted: #666666;
-  --color-line: #e5e5e2;
+  --color-line: #e3ddd2;   /* warm hairline that reads on both section colors */
 
-  /* Neutral greys based on the logo grey */
-  --color-slate-100: #f0f0f0;
-  --color-slate-200: #e5e5e2;
+  /* Neutral greys, warmed to sit with the alabaster/limestone palette */
+  --color-slate-100: #efeae1;
+  --color-slate-200: #e3ddd2;
   --color-slate-300: #d3ccc8;
   --color-slate-400: #a39d9a;
   --color-slate-500: #736e6c;
@@ -69,13 +78,14 @@
     scrollbar-gutter: stable;
   }
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-alabaster);
     color: var(--color-ink);
     /* clip (not hidden) keeps the sticky header working */
     overflow-x: clip;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+     font-family: 'Yaldevi', sans-serif;
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -93,28 +103,18 @@
   }
 }
 
-/* Home, header, and footer now use the same soft palette as every other page (.site-original has no colors of its own). */
+/* Home, header, and footer use the same soft palette as every other page (.site-original has no colors of its own). */
 
-/* Alternate sections fade in from and out to the page color, so there is no hard line between sections */
-@layer components {
-  section.bg-blush,
-  section.bg-mist {
-    background-image: linear-gradient(
-      to bottom,
-      var(--color-cream) 0%,
-      transparent 80px,
-      transparent calc(100% - 80px),
-      var(--color-cream) 100%
-    );
-  }
-}
-
-/* Centered page column used by every section */
+/* Centered page column used by the header AND every section, so their left and right
+   edges line up on every screen: 1440px wide, 20px side space on mobile, 40px from 1024px. */
 @utility wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin-inline: auto;
   padding-inline: 20px;
+  @media (width >= 64rem) {
+    padding-inline: 40px;
+  }
 }
 
 /* Faint grid-paper background, e.g. grid-paper-[30px] */
@@ -165,11 +165,154 @@
   .rich img { border-radius: 1rem; height: auto; }
   .rich hr { border-top: 1px solid var(--color-line); margin-block: 2.5rem; }
   .rich mark { padding: 0.1em 0.25em; border-radius: 0.25em; }
-  .rich code { background: var(--color-blush); border-radius: 0.3em; padding: 0.15em 0.4em; font-size: 0.9em; }
+  .rich code { background: var(--color-limestone); border-radius: 0.3em; padding: 0.15em 0.4em; font-size: 0.9em; }
   .rich pre { background: var(--color-night); color: #fff; border-radius: 1rem; padding: 1.25rem; overflow-x: auto; }
   .rich pre code { background: none; padding: 0; }
   .rich table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; display: block; overflow-x: auto; }
   .rich th, .rich td { border: 1px solid var(--color-line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; min-width: 110px; }
-  .rich th { background: var(--color-blush); color: var(--color-slate-900); font-weight: 800; }
+  .rich th { background: var(--color-limestone); color: var(--color-slate-900); font-weight: 800; }
   .rich iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 1rem; }
 }
+
+/* Stacked sections: every section gets big rounded bottom corners.
+   No overlapping: each section paints the NEXT section's colour into its two
+   bottom corners, so the curve looks cut out with no seam or line.
+   Put .stack-sections on <main>; its direct children are the sections. */
+.stack-sections {
+  --stack-r: 28px;
+}
+@media (min-width: 768px) {
+  .stack-sections { --stack-r: 56px; }
+}
+
+/* Section backgrounds, forced in this order (they win over bg-* classes in the components):
+   Section 1  #FAF7F2  Warm Alabaster
+   Section 2  #EFEAE1  Limestone Cream
+   Section 3  #FAF7F2  Warm Alabaster
+   Section 4  #EFEAE1  Limestone Cream
+   Section 5  #FAF7F2  Warm Alabaster ... and so on.
+   To keep a section's own background (e.g. a dark hero), add data-keep-bg to its <section>. */
+.stack-sections > * {
+  position: relative;
+  /* colour that shows in the corners = the next section's colour */
+  --stack-next: #efeae1;
+}
+.stack-sections > :nth-child(odd):not([data-keep-bg], [class~="bg-brand"], [class~="bg-slate-900"], [class~="bg-ink"], [class~="bg-night"]) {
+  background-color: #faf7f2 !important;
+}
+.stack-sections > :nth-child(even):not([data-keep-bg], [class~="bg-brand"], [class~="bg-slate-900"], [class~="bg-ink"], [class~="bg-night"]) {
+  background-color: #efeae1 !important;
+}
+.stack-sections > :nth-child(even) {
+  --stack-next: #faf7f2;
+}
+
+/* No lines between sections, and no top/bottom fades, so each section is one flat colour
+   that matches the curve exactly */
+.stack-sections > *,
+.stack-sections + footer,
+.stack-footer {
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+.stack-sections > section.bg-blush,
+.stack-sections > section.bg-mist,
+.stack-sections > section.bg-cream,
+.stack-sections > section.bg-white {
+  background-image: none !important;
+}
+
+/* The two curved corners */
+.stack-sections > *::before,
+.stack-sections > *::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  z-index: 50; /* always above the section's own content and decorations */
+  width: var(--stack-r);
+  height: var(--stack-r);
+  pointer-events: none;
+}
+.stack-sections > *::before {
+  left: 0;
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--stack-r) - 0.5px), var(--stack-next) var(--stack-r));
+}
+.stack-sections > *::after {
+  right: 0;
+  background: radial-gradient(circle at 0 0, transparent calc(var(--stack-r) - 0.5px), var(--stack-next) var(--stack-r));
+}
+
+/* Footer continues the pattern, so it is always the other colour from the last section.
+   If your footer is not right after <main>, add the class stack-footer to it. */
+.stack-sections:has(> :last-child:nth-child(odd)) + footer,
+body:has(.stack-sections > :last-child:nth-child(odd)) .stack-footer {
+  background-color: #efeae1 !important;
+}
+.stack-sections:has(> :last-child:nth-child(even)) + footer,
+body:has(.stack-sections > :last-child:nth-child(even)) .stack-footer {
+  background-color: #faf7f2 !important;
+}
+
+
+/* Red and dark sections keep their own colour. The section just before one paints
+   that colour into its curved corners. Detected automatically from the section's
+   classes (bg-brand, bg-slate-900, bg-ink, bg-night), from a full-width first child
+   with those classes, or from data-keep-bg="ink" | "night" | "brand". */
+.stack-sections > :has(+ [data-keep-bg]),
+.stack-sections > :has(+ [class~="bg-slate-900"]),
+.stack-sections > :has(+ [class~="bg-ink"]),
+.stack-sections > :has(+ * > [class~="bg-slate-900"]:first-child),
+.stack-sections > :has(+ * > [class~="bg-ink"]:first-child) {
+  --stack-next: #120809;
+}
+.stack-sections > :has(+ [data-keep-bg="night"]),
+.stack-sections > :has(+ [class~="bg-night"]),
+.stack-sections > :has(+ * > [class~="bg-night"]:first-child) {
+  --stack-next: #383838;
+}
+.stack-sections > :has(+ [data-keep-bg="brand"]),
+.stack-sections > :has(+ [class~="bg-brand"]),
+.stack-sections > :has(+ * > [class~="bg-brand"]:first-child) {
+  --stack-next: #90000a;
+}
+
+/* Light sections with a gradient class (e.g. a "tint" gradient) show the flat pattern colour instead,
+   so the curve always matches. Sections with data-keep-bg keep their gradient. */
+.stack-sections > [class*="bg-linear"]:not([data-keep-bg]),
+.stack-sections > [class*="bg-gradient"]:not([data-keep-bg]),
+.stack-sections > [class*="bg-radial"]:not([data-keep-bg]) {
+  background-image: none !important;
+}
+
+/* Service pages only (wrapper with .stack-center): centered headings in every section except the first one (the hero)
+   and the contact / quote form section (#contact), which stays left aligned.
+   Call-to-action boxes (rounded red or dark panels) also stay left aligned:
+   the label above the heading, the heading, the red bar under it and the first
+   line of text after it. Titles inside cards (li) stay as they are. */
+.stack-center > :not(:first-child, #contact, [data-align="left"]) h2:not(li h2, [class*="rounded"] h2),
+.stack-center > :not(:first-child, #contact, [data-align="left"]) :is(p, span, div):has(+ h2:not(li h2, [class*="rounded"] h2)),
+.stack-center > :not(:first-child, #contact, [data-align="left"]) h2:not(li h2, [class*="rounded"] h2) + :is(p, div, span),
+.stack-center > :not(:first-child, #contact, [data-align="left"]) h2:not(li h2, [class*="rounded"] h2) + span + :is(p, div) {
+  text-align: center;
+  margin-inline: auto;
+}
+/* Headings with a red bar on the left get no side bar once centered */
+.stack-center > :not(:first-child, #contact, [data-align="left"]) h2[class*="border-l"]:not(li h2) {
+  border-left-width: 0;
+  padding-left: 0;
+}
+
+/* Buttons inside sections: square buttons (e.g. the quote form's "Enquiry Now") get the same
+   rounded pill shape as the other buttons, with a soft shadow and a small lift on hover. */
+.stack-sections button[type="submit"],
+.stack-sections :is(a, button)[class*="bg-brand"]:not([class*="rounded"]) {
+  border-radius: 9999px;
+  box-shadow: 0 12px 26px -12px #90000a99;
+  transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+.stack-sections button[type="submit"]:hover,
+.stack-sections :is(a, button)[class*="bg-brand"]:not([class*="rounded"]):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -14px #90000aaa;
+}
+

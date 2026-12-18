@@ -4,11 +4,11 @@ import Icon from "@/components/Icon";
 import Faq from "@/components/service/exact/Faq";
 import QuoteForm from "@/components/service/exact/QuoteForm";
 import ServiceTabs from "@/components/service/exact/ServiceTabs";
+import BlogSlider from "@/components/service/exact/BlogSlider";
 import {
   Bar,
   body16,
   body17,
-  box,
   Button,
   CallButton,
   Check,
@@ -30,9 +30,54 @@ import type { ServiceData } from "@/components/service/parts";
 import { telHref } from "@/lib/ui";
 
 type C = ServiceData["c"];
+/** Same page column as the header (see the wrap utility in globals.css),
+ *  so section content lines up with the logo and the Get a Quote button on every screen. */
+const box = "wrap";
 type Phone = { phone: string };
 const shadow = "shadow-[0_24px_60px_-20px_rgba(38,37,37,.25)]";
-const card = "rounded-[12px] border border-line bg-white";
+/** Card look used across the sections: soft rounded corners, light shadow, lifts on hover. */
+const cardFx =
+  "transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_48px_-22px_#90000a59]";
+const card = `rounded-[20px] border border-line bg-white shadow-[0_2px_12px_#1208090a] ${cardFx}`;
+
+/** Centered section heading: label, title, red bar and intro text. */
+const SectionHead = ({
+  label,
+  title,
+  text,
+  light = false,
+  bar = true,
+  children,
+  className = "",
+  titleClass = h38,
+  textClass = body17,
+}: {
+  titleClass?: string;
+  textClass?: string;
+  label?: string;
+  title: string;
+  text?: string;
+  light?: boolean;
+  bar?: boolean;
+  children?: React.ReactNode;
+  className?: string;
+}) => (
+  <div className={`mx-auto max-w-[860px] text-center ${className}`}>
+    {label && (
+      <Label light={light} className="justify-center">
+        {label}
+      </Label>
+    )}
+    <h2 className={`${label ? "mt-3.5" : ""} ${titleClass} ${light ? "text-white!" : ""}`}>{title}</h2>
+    {bar && <Bar className="mx-auto mt-4" />}
+    {text && (
+      <div className={`mt-5 whitespace-pre-line ${textClass} ${light ? "text-white/80!" : ""} [&>p+p]:mt-3 [&_p]:mb-0!`}>
+        <Paragraphs text={text} />
+      </div>
+    )}
+    {children}
+  </div>
+);
 
 const DarkIcon = ({ icon }: { icon: string }) => (
   <span className="flex size-12 items-center justify-center rounded-[10px] bg-slate-900 text-[#ff9aa2]">
@@ -40,8 +85,11 @@ const DarkIcon = ({ icon }: { icon: string }) => (
   </span>
 );
 
+/** Every direct child section gets a rounded bottom curve and the
+ *  Alabaster / Limestone colour pattern (see .stack-sections in globals.css).
+ *  Dark or red sections keep their colour with data-keep-bg. */
 export const ExactPage = ({ children }: { children: React.ReactNode }) => (
-  <div>{children}</div>
+  <div className="stack-sections stack-center">{children}</div>
 );
 
 /* ------------------------------- Top of the page ------------------------------- */
@@ -114,7 +162,7 @@ export const HeroWide = ({
   bar?: boolean;
 } & Phone) => (
   <section
-    className={`bg-[#e5e7eb] text-[#0f1423] border-b-4 border-brand pt-10 pb-14 lg:pt-16 ${hero.inputs.length ? "lg:pb-20" : "lg:pb-[86px]"}`}
+    className={`text-[#0f1423] pt-10 pb-14 lg:pt-16 ${hero.inputs.length ? "lg:pb-20" : "lg:pb-[86px]"}`}
   >
     <div
       className={`${box} grid items-center gap-10 lg:grid-cols-[621.5fr_474.5fr] lg:gap-14`}
@@ -175,7 +223,7 @@ export const HeroPoints = ({
   trail: ServiceData["trail"];
   wide?: boolean;
 } & Phone) => (
-  <section className="bg-[#e5e7eb] pt-12 pb-14 text-[#0f1423] lg:py-24">
+  <section className="pt-12 pb-14 text-[#0f1423] lg:py-24">
     <div
       className={`${box} grid items-center gap-10 lg:grid-cols-[586.5fr_501.5fr] lg:gap-16`}
     >
@@ -183,11 +231,7 @@ export const HeroPoints = ({
         <div className="[&_*]:text-[#4a5568]!">
           <Trail trail={trail} current={service} />
         </div>
-        {hero.eyebrow && (
-          <Label className="mt-[30px]">
-            {hero.eyebrow}
-          </Label>
-        )}
+        {hero.eyebrow && <Label className="mt-[30px]">{hero.eyebrow}</Label>}
         <h1
           className={`${semi} mt-[22px] text-[29px]/[1.15] font-extrabold text-[#0f1423]! md:text-[38px] lg:text-[44px]/[52px]`}
         >
@@ -292,11 +336,8 @@ export const Numbers = ({
 }) => (
   <section
     aria-label="Our numbers"
-    className={
-      red
-        ? "bg-brand py-9 text-white lg:py-[54px]"
-        : `${tint} border-b border-line py-9`
-    }
+    data-keep-bg={red ? "brand" : undefined}
+    className={red ? "bg-brand py-9 text-white lg:py-[54px]" : "py-9"}
   >
     <dl
       className={`${box} grid grid-cols-2 gap-x-6 gap-y-6 text-center lg:grid-cols-4`}
@@ -338,8 +379,8 @@ export function LogoWall({
   if (!clients.title) return null;
   const items = clients.items.length ? clients.items : tools;
   return (
-    <section className="border-b border-line bg-linear-to-b from-blush to-cream py-14 lg:py-[72px]">
-      <div className={`${box} max-w-[1198px]! text-center`}>
+    <section className="py-14 lg:py-[72px]">
+      <div className={`${box} text-center`}>
         {clients.label && (
           <p className="inline-block rounded-[50px] border border-brand/40 bg-white px-4 py-[7px] text-[13px]/[13px] font-bold tracking-[2px] text-brand-dark uppercase max-md:tracking-[1px]">
             {clients.label}
@@ -394,18 +435,6 @@ export function LogoWall({
 
 /* ------------------------------- Text and pictures ------------------------------- */
 
-const BarTitle = ({
-  children,
-  className,
-}: {
-  children: string;
-  className: string;
-}) => (
-  <h2 className={`border-l-4 border-brand pl-[18px] ${className}`}>
-    {children}
-  </h2>
-);
-
 export const Intro = ({
   intro,
   wide = false,
@@ -415,16 +444,14 @@ export const Intro = ({
 }) =>
   intro.title && (
     <section className="py-14 lg:py-[88px]">
-      <div
-        className={`${box} grid items-center gap-9 lg:grid-cols-[502.3fr_593.7fr] lg:gap-14`}
-      >
-        <Picture
-          src={intro.image}
-          className={`${wide ? "aspect-[502/289]" : "aspect-4/3"} rounded-[16px] ${shadow}`}
-        />
-        <div>
-          <BarTitle className={h38}>{intro.title}</BarTitle>
-          <div className={`mt-3.5 ${body16}`}>
+      <div className={box}>
+        <SectionHead title={intro.title} />
+        <div className="mt-10 grid items-center gap-9 lg:mt-14 lg:grid-cols-[502.3fr_593.7fr] lg:gap-14">
+          <Picture
+            src={intro.image}
+            className={`${wide ? "aspect-[502/289]" : "aspect-4/3"} rounded-[20px] ${shadow}`}
+          />
+          <div className={body16}>
             <Paragraphs text={intro.text} />
           </div>
         </div>
@@ -441,11 +468,11 @@ export const PanelCards = ({
   items: C["offerings"]["items"];
 }) =>
   (detail.title || items.length > 0) && (
-    <section className="py-14">
+    <section data-align="left" className="py-14">
       <div className={box}>
         {detail.title && (
           <div
-            className={`${tint} grid gap-6 rounded-[24px] px-6 py-8 lg:grid-cols-[403.2fr_604.8fr] lg:gap-12 lg:p-12`}
+            className={`${tint} grid items-center gap-6 rounded-[24px] px-6 py-8 lg:grid-cols-[403.2fr_604.8fr] lg:gap-12 lg:p-12`}
           >
             <div>
               {detail.label && (
@@ -482,7 +509,7 @@ export const PanelCards = ({
                   </p>
                 </>
               );
-              const style = `group block h-full rounded-[14px] border border-line ${tint} p-7`;
+              const style = `group block h-full rounded-[20px] border border-line bg-white p-7 shadow-[0_2px_12px_#1208090a] ${cardFx}`;
               return (
                 <li key={item.title}>
                   {item.href ? (
@@ -504,16 +531,13 @@ export const PanelCards = ({
     </section>
   );
 
-/** Title on the left, long text on the right. */
+/** Centered title, long text below. */
 export const LongText = ({ detail }: { detail: C["detail"] }) =>
   detail.title && (
     <section className="py-14 lg:py-[88px]">
-      <div className={`${box} grid gap-6 lg:grid-cols-[408fr_680fr] lg:gap-16`}>
-        <div>
-          <Label>{detail.label}</Label>
-          <h2 className={`mt-3 ${h38}`}>{detail.title}</h2>
-        </div>
-        <Rich html={detail.html} className={body16} />
+      <div className={box}>
+        <SectionHead label={detail.label} title={detail.title} />
+        <Rich html={detail.html} className={`mx-auto mt-10 max-w-[900px] ${body16}`} />
       </div>
     </section>
   );
@@ -521,16 +545,11 @@ export const LongText = ({ detail }: { detail: C["detail"] }) =>
 export const PictureText = ({ second }: { second: C["second"] }) =>
   second.title && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
-      <div
-        className={`${box} grid items-center gap-9 lg:grid-cols-[525.2fr_570.8fr] lg:gap-14`}
-      >
-        <Picture
-          src={second.image}
-          className={`aspect-4/3 rounded-[16px] ${shadow}`}
-        />
-        <div>
-          <BarTitle className={h36}>{second.title}</BarTitle>
-          <Rich html={second.html} className={`mt-3.5 ${body16}`} />
+      <div className={box}>
+        <SectionHead titleClass={h36} title={second.title} />
+        <div className="mt-10 grid items-center gap-9 lg:mt-14 lg:grid-cols-[525.2fr_570.8fr] lg:gap-14">
+          <Picture src={second.image} className={`aspect-4/3 rounded-[20px] ${shadow}`} />
+          <Rich html={second.html} className={body16} />
         </div>
       </div>
     </section>
@@ -615,33 +634,23 @@ export const TextPanel = ({
 
 export const Detailing = ({ detailing: d }: { detailing: C["detailing"] }) =>
   d.title && (
-    <section className={`${dark} py-14 lg:py-[88px]`}>
-      <div
-        className={`${box} grid items-center gap-9 lg:grid-cols-[570.8fr_525.2fr] lg:gap-14`}
-      >
-        <div>
-          <Label light>{d.label}</Label>
-          <h2 className={`mt-3.5 ${h38} text-white!`}>{d.title}</h2>
-          <Rich
-            html={d.html}
-            className={`mt-3.5 ${body16} text-white/80! [&_a]:text-[#ff9aa2]!`}
-          />
-          <ul className="mt-2 text-[15px]/[24px] text-white/85">
-            {d.points.map((p) => (
-              <li
-                key={p}
-                className="flex items-center gap-4 border-b border-white/12 py-[6.5px]"
-              >
-                <Check size={16} />
-                {p}
-              </li>
-            ))}
-          </ul>
+    <section data-keep-bg="ink" className={`${dark} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <SectionHead label={d.label} title={d.title} light />
+        <div className="mt-10 grid items-center gap-9 lg:mt-14 lg:grid-cols-[570.8fr_525.2fr] lg:gap-14">
+          <div>
+            <Rich html={d.html} className={`${body16} text-white/80! [&_a]:text-[#ff9aa2]!`} />
+            <ul className="mt-2 text-[15px]/[24px] text-white/85">
+              {d.points.map((p) => (
+                <li key={p} className="flex items-center gap-4 border-b border-white/12 py-[6.5px]">
+                  <Check size={16} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Picture src={d.image} className="aspect-4/3 rounded-[20px] border border-white/15" />
         </div>
-        <Picture
-          src={d.image}
-          className="aspect-4/3 rounded-[16px] border border-white/15"
-        />
       </div>
     </section>
   );
@@ -651,14 +660,18 @@ export const Pair = ({ pair }: { pair: C["pair"] }) =>
     <section
       className={pair.title ? "py-14 lg:py-[88px]" : "pt-10 pb-14 lg:pb-[88px]"}
     >
-      {pair.title && <h2 className={`${box} mb-6 ${h38}`}>{pair.title}</h2>}
+      {pair.title && (
+        <div className={`${box} mb-10 lg:mb-14`}>
+          <SectionHead title={pair.title} />
+        </div>
+      )}
       <ul
         className={`${box} grid gap-6 ${pair.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}
       >
         {pair.items.map((p) => (
           <li
             key={p.title}
-            className="rounded-[16px] border border-line bg-blush px-6 py-8 lg:px-[34px] lg:py-9"
+            className={`rounded-[20px] border border-line bg-white px-6 py-8 shadow-[0_2px_12px_#1208090a] lg:px-[34px] lg:py-9 ${cardFx}`}
           >
             <h2
               className={`${semi} text-[24px]/[1.2] font-extrabold text-slate-900 lg:text-[22px]/[30px]`}
@@ -703,15 +716,9 @@ export const IconCards = ({
   o.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <Label>{o.label}</Label>
-        <h2 className={`mt-5 max-w-[806px] lg:mt-7 ${h38}`}>{o.title}</h2>
-        {o.text && (
-          <p className="mt-5 mb-[15px] max-w-[806px] text-[16px]/[28.8px] whitespace-pre-line text-slate-600 lg:mt-7">
-            {o.text}
-          </p>
-        )}
+        <SectionHead textClass="text-[16px]/[28.8px] text-slate-600" label={o.label} title={o.title} text={o.text} />
         <ul
-          className={`mt-9 grid gap-[18px] md:grid-cols-2 ${o.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+          className={`mt-10 grid lg:mt-14 gap-[18px] md:grid-cols-2 ${o.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
         >
           {o.items.map((item) => {
             const inside = (
@@ -786,14 +793,8 @@ export const Audience = ({ audience: a }: { audience: C["audience"] }) =>
   a.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <Label>{a.label}</Label>
-        <BarTitle className={`mt-4 ${h36}`}>{a.title}</BarTitle>
-        {a.text && (
-          <p className="mt-5 max-w-[806px] text-[16px]/[28.8px] text-slate-600">
-            {a.text}
-          </p>
-        )}
-        <ul className="mt-7 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+        <SectionHead titleClass={h36} textClass="text-[16px]/[28.8px] text-slate-600" label={a.label} title={a.title} text={a.text} />
+        <ul className="mt-10 lg:mt-14 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
           {a.items.map((i) => (
             <li key={i.title} className={`${card} px-6 py-[26px]`}>
               <span className="flex size-12 items-center justify-center rounded-[10px] bg-blush text-brand-dark">
@@ -868,7 +869,7 @@ export const Compare = ({ compare: c }: { compare: C["compare"] }) => {
             {c.items.map((i) => (
               <li
                 key={i.title}
-                className="rounded-[14px] border border-line bg-white px-[22px] py-6"
+                className={`${card} px-[22px] py-6`}
               >
                 <Icon
                   name={i.icon}
@@ -893,36 +894,24 @@ export const Compare = ({ compare: c }: { compare: C["compare"] }) => {
   );
 };
 
-/** Dark section with the title on the left and icon cards on the right, for design 14. */
+/** Dark section with a centered title and icon cards below, for design 14. */
 export const DarkCards = ({
   improvements: m,
 }: {
   improvements: C["improvements"];
 }) =>
   m.items.length > 0 && (
-    <section className={`${dark} py-14 lg:py-[88px]`}>
-      <div className={`${box} grid gap-9 lg:grid-cols-[411fr_685fr] lg:gap-14`}>
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Label light>{m.label}</Label>
-          <h2 className={`mt-3.5 ${h38} text-white!`}>{m.title}</h2>
-          <div className={`mt-3.5 ${body16} text-white/80!`}>
-            <Paragraphs text={m.text} />
-          </div>
-        </div>
-        <ul className="grid gap-[18px] sm:grid-cols-2">
+    <section data-keep-bg="ink" className={`${dark} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <SectionHead textClass={body16} label={m.label} title={m.title} text={m.text} light />
+        <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {m.items.map((i) => (
             <li
               key={i.title}
-              className="rounded-[14px] border border-white/15 bg-white/5 px-6 pt-7 pb-[26px]"
+              className="rounded-[20px] border border-white/15 bg-white/5 px-6 pt-7 pb-[26px] transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-[#ff9aa2]/40 hover:bg-white/8"
             >
-              <Ring
-                icon={i.icon}
-                size={61}
-                className="border-[#ff9aa2]! text-[#ff9aa2]!"
-              />
-              <h3 className={`${semi} mt-4 text-[17px]/[24.7px] font-bold`}>
-                {i.title}
-              </h3>
+              <Ring icon={i.icon} size={61} className="border-[#ff9aa2]! text-[#ff9aa2]!" />
+              <h3 className={`${semi} mt-4 text-[17px]/[24.7px] font-bold`}>{i.title}</h3>
               <div className="mt-2 text-[15px]/[24.75px] text-white/70 [&>p+p]:mt-3">
                 <Paragraphs text={i.text} />
               </div>
@@ -941,21 +930,15 @@ export const PictureCards = ({
   o.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <Label>{o.label}</Label>
-        <h2 className={`mt-5 max-w-[806px] lg:mt-7 ${h38}`}>{o.title}</h2>
-        <p
-          className={`mt-5 mb-[15px] max-w-[829px] whitespace-pre-line lg:mt-7 ${body17}`}
-        >
-          {o.text}
-        </p>
-        <ul className="mt-9 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+        <SectionHead label={o.label} title={o.title} text={o.text} />
+        <ul className="mt-10 lg:mt-14 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
           {o.items.map((item) => {
             const inside = (
               <>
                 <Picture
                   src={item.image}
                   sizes="(max-width: 768px) 100vw, 350px"
-                  className="h-[190px] rounded-[10px]"
+                  className="h-[190px] rounded-[14px]"
                 />
                 <div className="px-1.5 pt-3">
                   <h3
@@ -970,7 +953,7 @@ export const PictureCards = ({
               </>
             );
             const style =
-              "group block h-full rounded-[14px] border border-line bg-white px-3 pt-3 pb-[22px]";
+              `group block h-full ${card} px-3 pt-3 pb-[22px]`;
             return (
               <li key={item.title}>
                 {item.href ? (
@@ -1004,15 +987,12 @@ export const PictureCards = ({
 
 export const DarkTabs = ({ offerings: o }: { offerings: C["offerings"] }) =>
   o.items.length > 0 && (
-    <section className="bg-slate-900 py-14 text-white lg:py-[104px]">
+    <section
+      data-keep-bg="ink"
+      className="bg-slate-900 py-14 text-white lg:py-[104px]"
+    >
       <div className={box}>
-        <h2 className={h44}>{o.title}</h2>
-        <Bar className="mt-5" />
-        {o.text && (
-          <p className="mt-7 max-w-[820px] text-[16px]/[27.2px] whitespace-pre-line text-white/75 lg:mt-[53px] lg:text-[17px]/[29.75px]">
-            {o.text}
-          </p>
-        )}
+        <SectionHead titleClass={h44} textClass="text-[16px]/[27.2px] text-white/75 lg:text-[17px]/[29.75px]" title={o.title} text={o.text} light />
         <div className={o.text ? "mt-10 lg:mt-[63px]" : "mt-10 lg:mt-[73px]"}>
           <ServiceTabs items={o.items} />
         </div>
@@ -1031,19 +1011,21 @@ export const Banner = ({
     <section className="pt-12 pb-6 lg:pt-16">
       <div className={box}>
         <div
-          className={`grid items-center gap-6 rounded-[16px] bg-brand px-6 py-8 text-white lg:gap-8 lg:px-11 lg:py-10 ${narrow ? "lg:grid-cols-[387fr_645fr]" : "lg:grid-cols-[710fr_322fr]"}`}
+          data-narrow={narrow || undefined}
+          className="flex flex-col items-center gap-6 rounded-[24px] bg-brand px-6 py-10 text-center text-white lg:px-16 lg:py-14"
         >
-          <div>
+          <div className="max-w-[820px]">
             <h2
               className={`${semi} text-[23px]/[1.2] font-extrabold lg:text-[27px]/[34px]`}
             >
               {banner.title}
             </h2>
-            <p className="mt-2 mb-[15px] text-[16px]/[26.4px] text-white/90">
+            <Bar className="mx-auto mt-4 bg-white!" />
+            <p className="mt-4 text-[16px]/[26.4px] text-white/90 lg:text-[17px]/[28px]">
               {banner.text}
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <Button href="#contact" tone="dark">
               Share Your Project
             </Button>
@@ -1063,8 +1045,8 @@ export const GradientCta = ({
   helper.title && (
     <section className={tight ? "py-6" : "pt-10 pb-14 lg:pb-24"}>
       <div className={box}>
-        <div className="grid items-center gap-7 rounded-[24px] bg-linear-120 from-brand to-brand-dark px-6 py-9 text-white shadow-[0_24px_50px_-10px_rgba(143,0,8,.45)] lg:grid-cols-[585.6fr_390.4fr] lg:gap-12 lg:rounded-[28px] lg:px-16 lg:py-14">
-          <div>
+        <div className="flex flex-col items-center gap-7 rounded-[24px] bg-linear-120 from-brand to-brand-dark px-6 py-10 text-center text-white shadow-[0_24px_50px_-10px_rgba(143,0,8,.45)] lg:rounded-[28px] lg:px-16 lg:py-14">
+          <div className="max-w-[820px]">
             <h2
               className={`${semi} text-[27px]/[1.12] font-bold lg:text-[32px]/[40px]`}
             >
@@ -1074,7 +1056,7 @@ export const GradientCta = ({
               {helper.text}
             </p>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             {email && (
               <Button
                 href={`mailto:${email}`}
@@ -1108,7 +1090,10 @@ export const PhotoCta = ({
   site: ServiceData["site"];
 }) =>
   start.title && (
-    <section className="relative isolate overflow-hidden bg-slate-900 py-16 text-center text-white lg:py-[120px]">
+    <section
+      data-keep-bg="ink"
+      className="relative isolate overflow-hidden bg-slate-900 py-16 text-center text-white lg:py-[120px]"
+    >
       {start.image && (
         <Image
           src={start.image}
@@ -1188,6 +1173,7 @@ export const DarkCta = ({
             </Label>
             {layout === "side" && <Bar className="mb-4" />}
             <h2
+            style={{textAlign:"center"}}
               className={`${semi} font-extrabold ${layout === "side" ? "text-[25px]/[1.2] lg:text-[32px]/[40px]" : "text-[23px]/[1.25] lg:text-[28px]/[36px]"}`}
             >
               {cta.title}
@@ -1285,56 +1271,35 @@ const stepItem = "border-t-[3px] border-slate-900 pt-[18px] last:border-brand";
 
 export const Steps = ({ process: p }: { process: C["process"] }) => {
   if (p.steps.length === 0) return null;
-
-  // Up to 4 steps: image matches the height of the left column.
-  // More steps: image keeps 4:3 so it is not cropped.
   const matchHeight = p.steps.length <= 4;
-
   return (
     <section className="py-12 lg:py-16">
       <div className={box}>
+        <SectionHead textClass={body16} label={p.label} title={p.title} text={p.text} />
         <div
-          className={`grid gap-8 lg:gap-12 ${matchHeight ? "items-stretch" : "items-center"} ${
-            p.image ? "lg:grid-cols-[593.7fr_502.3fr]" : "lg:max-w-[700px]"
+          className={`mt-10 grid gap-8 lg:mt-14 lg:gap-12 ${matchHeight ? "items-stretch" : "items-center"} ${
+            p.image ? "lg:grid-cols-[593.7fr_502.3fr]" : "mx-auto lg:max-w-[760px]"
           }`}
         >
-          <div>
-            <Label>{p.label}</Label>
-            <h2 className={`mt-3 ${h38}`}>{p.title}</h2>
-            <div className={`mt-3 ${body16}`}>
-              <Paragraphs text={p.text} />
-            </div>
-
-            <ol className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2">
-              {p.steps.map((s, i) => (
-                <li
-                  key={s.title}
-                  className="border-t-[3px] border-slate-900 pt-3.5 last:border-brand"
-                >
-                  <p className="text-[13px]/[13px] font-bold text-brand-dark">
-                    Step {i + 1}
-                  </p>
-                  <p className="mt-2 text-[15px]/[23px] text-slate-600">
-                    <strong className="font-bold text-slate-900">
-                      {s.title}:
-                    </strong>{" "}
-                    {s.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
+          <ol className="grid content-start gap-x-6 gap-y-5 sm:grid-cols-2">
+            {p.steps.map((s, i) => (
+              <li
+                key={s.title}
+                className={`rounded-[20px] border border-line border-t-[3px] border-t-slate-900 bg-white p-5 last:border-t-brand ${cardFx}`}
+              >
+                <p className="text-[13px]/[13px] font-bold text-brand-dark">Step {i + 1}</p>
+                <p className="mt-2 text-[15px]/[23px] text-slate-600">
+                  <strong className="font-bold text-slate-900">{s.title}:</strong> {s.text}
+                </p>
+              </li>
+            ))}
+          </ol>
           <Picture
             src={p.image}
-            className={`aspect-4/3 rounded-[16px] ${shadow} ${matchHeight ? "lg:aspect-auto lg:h-full" : ""}`}
+            className={`aspect-4/3 rounded-[20px] ${shadow} ${matchHeight ? "lg:aspect-auto lg:h-full" : ""}`}
           />
         </div>
-        {p.note && (
-          <p className="mt-6 text-[16px]/[28.8px] text-slate-600 italic">
-            {p.note}
-          </p>
-        )}
+        {p.note && <p className="mt-6 text-center text-[16px]/[28.8px] text-slate-600 italic">{p.note}</p>}
       </div>
     </section>
   );
@@ -1342,33 +1307,21 @@ export const Steps = ({ process: p }: { process: C["process"] }) => {
 
 export const Levels = ({ levels: l }: { levels: C["levels"] }) =>
   l.title && (
-    <section className="pb-14 lg:py-[88px]">
+    <section className="py-14 lg:py-[88px]">
       <div className={box}>
-        <div className="grid items-center gap-9 lg:grid-cols-[593.7fr_502.3fr] lg:gap-14">
-          <div>
-            <Label>{l.label}</Label>
-            <h2 className={`mt-3.5 ${h38}`}>{l.title}</h2>
-            <div className={`mt-3.5 ${body16}`}>
-              <Paragraphs text={l.text} />
-            </div>
-          </div>
+        <SectionHead textClass={body16} label={l.label} title={l.title} text={l.text} />
+        {l.image && (
           <Picture
             src={l.image}
-            className={`aspect-[502/289] rounded-[16px] ${shadow}`}
+            className={`mx-auto mt-10 aspect-[502/289] max-w-[760px] rounded-[20px] lg:mt-14 ${shadow}`}
           />
-        </div>
+        )}
         <StepColumns>
           {l.items.map((s) => (
-            <li key={s.name} className={stepItem}>
-              <p className="text-[27px]/[30px] font-extrabold text-brand">
-                {s.name}
-              </p>
-              <p className="mt-2 mb-[15px] text-[15px]/[25.5px] font-bold text-slate-900">
-                {s.title}
-              </p>
-              <p className="mb-[15px] text-[15px]/[25.5px] text-slate-600">
-                {s.text}
-              </p>
+            <li key={s.name} className={`${stepItem} rounded-b-[20px] bg-white px-5 pb-1 ${cardFx}`}>
+              <p className="text-[27px]/[30px] font-extrabold text-brand">{s.name}</p>
+              <p className="mt-2 mb-[15px] text-[15px]/[25.5px] font-bold text-slate-900">{s.title}</p>
+              <p className="mb-[15px] text-[15px]/[25.5px] text-slate-600">{s.text}</p>
             </li>
           ))}
         </StepColumns>
@@ -1377,7 +1330,7 @@ export const Levels = ({ levels: l }: { levels: C["levels"] }) =>
   );
 
 const centerCard = (onDark: boolean) =>
-  `flex flex-col items-center rounded-[14px] border px-5 pt-[30px] pb-[26px] text-center ${onDark ? "border-white/15 bg-white/5" : "border-line bg-white"}`;
+  `flex flex-col items-center rounded-[20px] border px-5 pt-[30px] pb-[26px] text-center transition-all duration-500 ease-out-expo hover:-translate-y-1 ${onDark ? "border-white/15 bg-white/5 hover:border-[#ff9aa2]/40" : "border-line bg-white shadow-[0_2px_12px_#1208090a] hover:border-brand/30 hover:shadow-[0_24px_48px_-22px_#90000a59]"}`;
 
 /** Centered white step cards, for design 10. */
 export const LightProcess = ({ process: p }: { process: C["process"] }) =>
@@ -1407,7 +1360,10 @@ export const LightProcess = ({ process: p }: { process: C["process"] }) =>
 
 export const DarkProcess = ({ process: p }: { process: C["process"] }) =>
   p.steps.length > 0 && (
-    <section className="bg-linear-to-b from-slate-900 to-[#302f2f] py-14 text-white lg:py-[104px]">
+    <section
+      data-keep-bg="ink"
+      className="bg-linear-to-b from-slate-900 to-[#302f2f] py-14 text-white lg:py-[104px]"
+    >
       <div className={box}>
         <h2 className={`${h44} text-center`}>{p.title}</h2>
         <Bar className="mx-auto mt-5" />
@@ -1442,7 +1398,7 @@ export const StepCards = ({ process: p }: { process: C["process"] }) =>
           {p.steps.map((s, i) => (
             <li
               key={s.title}
-              className="rounded-[12px] border-t-4 border-brand bg-white px-6 pt-7 pb-8 shadow-[0_10px_30px_rgba(38,37,37,.06)]"
+              className={`rounded-[20px] border-t-4 border-brand bg-white px-6 pt-7 pb-8 shadow-[0_10px_30px_rgba(38,37,37,.06)] ${cardFx}`}
             >
               <DarkIcon icon={s.icon || "check"} />
               <h3
@@ -1485,7 +1441,7 @@ export const CenteredCards = ({
           {m.items.map((i) => (
             <li
               key={i.title}
-              className={`rounded-[14px] border border-line bg-white ${boxed ? "px-6 py-[26px]" : "px-[22px] py-6"}`}
+              className={`${card} ${boxed ? "px-6 py-[26px]" : "px-[22px] py-6"}`}
             >
               {boxed ? (
                 <span className="flex size-12 items-center justify-center rounded-[10px] bg-blush text-brand-dark">
@@ -1516,7 +1472,7 @@ export const CenteredCards = ({
     </section>
   );
 
-/** Title with a picture, dark icons on white cards below, for design 17. */
+/** Centered title, picture, and dark icons on white cards below, for design 17. */
 export const BenefitCards = ({
   benefits: b,
   blog,
@@ -1525,45 +1481,29 @@ export const BenefitCards = ({
   blog?: string;
 }) =>
   b.items.length > 0 && (
-    <section className={`${tint} py-14 lg:pt-24 lg:pb-14`}>
+    <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <div
-          className={`grid items-center gap-9 lg:gap-[92px] ${b.image ? "lg:grid-cols-[599fr_461fr]" : ""}`}
-        >
-          <div>
-            <Label>Benefits</Label>
-            <h2 className={`mt-3.5 ${h38}`}>{b.title}</h2>
-            <div className={`mt-3.5 ${body16}`}>
-              <Paragraphs text={b.text} />
-            </div>
-            {blog && (
-              <p className="mt-4 rounded-r-[10px] border-l-[3px] border-brand bg-white px-[18px] py-3.5 text-[15px]/[27px] font-bold text-slate-900">
-                <Link href="/blogs" className="text-brand-dark hover:underline">
-                  {blog}
-                </Link>
-              </p>
-            )}
-          </div>
+        <SectionHead textClass={body16} label="Benefits" title={b.title} text={b.text}>
+          {blog && (
+            <p className="mt-5 inline-block rounded-[14px] border border-line bg-white px-[18px] py-3 text-[15px]/[24px] font-bold">
+              <Link href="/blogs" className="text-brand-dark hover:underline">
+                {blog}
+              </Link>
+            </p>
+          )}
+        </SectionHead>
+        {b.image && (
           <Picture
             src={b.image}
-            className="aspect-4/3 rounded-[16px] border border-line shadow-[0_18px_44px_rgba(38,37,37,.14)]"
+            className="mx-auto mt-10 aspect-4/3 max-w-[640px] rounded-[20px] border border-line shadow-[0_18px_44px_rgba(38,37,37,.14)] lg:mt-14"
           />
-        </div>
+        )}
         <ul className="mt-10 grid gap-[18px] md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {b.items.map((i) => (
-            <li
-              key={i.title}
-              className="rounded-[14px] border border-line bg-white px-[26px] py-7 shadow-[0_10px_30px_rgba(38,37,37,.06)]"
-            >
+            <li key={i.title} className={`${card} px-[26px] py-7`}>
               <DarkIcon icon={i.icon || "check"} />
-              <h3
-                className={`${semi} mt-4 text-[17px]/[23.4px] font-bold text-slate-900`}
-              >
-                {i.title}
-              </h3>
-              <p className="mt-2 text-[14px]/[23.1px] text-slate-600">
-                {i.text}
-              </p>
+              <h3 className={`${semi} mt-4 text-[17px]/[23.4px] font-bold text-slate-900`}>{i.title}</h3>
+              <p className="mt-2 text-[14px]/[23.1px] text-slate-600">{i.text}</p>
             </li>
           ))}
         </ul>
@@ -1571,7 +1511,7 @@ export const BenefitCards = ({
     </section>
   );
 
-/** Who benefits: text and a note on the left, small icon boxes on the right, for design 16. */
+/** Who benefits: centered title and text, small icon boxes below, for design 16. */
 export const AudienceSplit = ({
   audience: a,
   advantages: v,
@@ -1581,103 +1521,55 @@ export const AudienceSplit = ({
 }) =>
   a.title && (
     <section className="py-14 lg:py-[88px]">
-      <div
-        className={`${box} grid gap-9 lg:grid-cols-[405fr_685fr] lg:gap-[62px]`}
-      >
-        <div className="lg:self-center">
-          <Label className="leading-[1.6]!">{a.label}</Label>
-          <BarTitle className={`mt-3.5 ${h38}`}>{a.title}</BarTitle>
-          <div className={`mt-4 ${body17}`}>
-            <Paragraphs text={a.text} />
-          </div>
+      <div className={box}>
+        <SectionHead label={a.label} title={a.title} text={a.text}>
           {v.title && (
-            <p className="mt-4 rounded-r-[10px] border-l-4 border-brand bg-blush px-5 py-[18px] text-[16px]/[25.6px] font-semibold text-slate-800">
+            <p className="mt-5 inline-block rounded-[14px] border border-brand/20 bg-brand/5 px-5 py-3.5 text-[16px]/[25.6px] font-semibold text-slate-800">
               {v.title}
             </p>
           )}
-        </div>
-        <ul className="grid gap-3.5 self-start sm:grid-cols-2">
-          {a.items.map((i, n) => (
-            <li
-              key={i.title}
-              className={`flex items-center gap-3.5 rounded-[12px] border border-line bg-blush p-[18px] ${n === a.items.length - 1 && n % 2 === 0 ? "sm:col-span-2" : ""}`}
-            >
-              <span className="flex size-[41px] shrink-0 items-center justify-center rounded-[10px] bg-slate-900 text-[#ff8a93]">
+        </SectionHead>
+        <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {a.items.map((i) => (
+            <li key={i.title} className={`flex items-center gap-3.5 ${card} p-[18px]`}>
+              <span className="flex size-[41px] shrink-0 items-center justify-center rounded-[12px] bg-slate-900 text-[#ff8a93]">
                 <Icon name={i.icon} size={17} />
               </span>
-              <p className="text-[15px]/[21.75px] font-semibold text-slate-900">
-                {i.title}
-              </p>
+              <p className="text-[15px]/[21.75px] font-semibold text-slate-900">{i.title}</p>
             </li>
           ))}
-          {v.points.length > 0 && (
-            <li className="sm:col-span-2">
-              <ul className="grid gap-3.5 sm:grid-cols-2">
-                {v.points.map((p) => (
-                  <li
-                    key={p}
-                    className="flex items-center gap-3.5 rounded-[12px] border border-line bg-white p-[18px]"
-                  >
-                    <span className="flex size-[41px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-white">
-                      <Icon name="tick" size={17} strokeWidth={3} />
-                    </span>
-                    <p className="text-[15px]/[21.75px] font-semibold text-slate-900">
-                      {p}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+          {v.points.map((p) => (
+            <li key={p} className={`flex items-center gap-3.5 ${card} p-[18px]`}>
+              <span className="flex size-[41px] shrink-0 items-center justify-center rounded-[12px] bg-brand text-white">
+                <Icon name="tick" size={17} strokeWidth={3} />
+              </span>
+              <p className="text-[15px]/[21.75px] font-semibold text-slate-900">{p}</p>
             </li>
-          )}
+          ))}
         </ul>
       </div>
     </section>
   );
 
-/** Services as a list that opens, for design 16. */
+/** Services as a list that opens, below a centered title, for design 16. */
 export const ServiceList = ({ offerings: o }: { offerings: C["offerings"] }) =>
   o.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
-      <div
-        className={`${box} grid gap-9 lg:grid-cols-[428fr_662fr] lg:gap-[62px]`}
-      >
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <BarTitle className={h38}>{o.title}</BarTitle>
-          <div className={`mt-4 ${body17} whitespace-pre-line`}>{o.text}</div>
-        </div>
-        <div className="flex flex-col gap-3">
+      <div className={box}>
+        <SectionHead title={o.title} text={o.text} />
+        <div className="mx-auto mt-10 flex max-w-[900px] flex-col gap-3 lg:mt-14">
           {o.items.map((i, n) => (
-            <details
-              key={i.title}
-              name="service-list"
-              open={n === 0}
-              className="group"
-            >
-              <summary className="flex min-h-[58.4px] cursor-pointer list-none items-center gap-2.5 rounded-[12px] border border-line bg-white px-[22px] py-[18px] text-slate-900 transition-colors group-open:border-slate-900 group-open:bg-slate-900 group-open:text-white hover:border-brand/40 [&::-webkit-details-marker]:hidden">
-                <Icon
-                  name="plus"
-                  size={14}
-                  strokeWidth={4}
-                  className="shrink-0 group-open:hidden"
-                />
-                <Icon
-                  name="minus"
-                  size={14}
-                  strokeWidth={4}
-                  className="hidden shrink-0 group-open:block"
-                />
-                <h3 className={`${semi} text-[16px]/[21px] font-bold`}>
-                  {i.title}
-                </h3>
+            <details key={i.title} name="service-list" open={n === 0} className="group">
+              <summary className="flex min-h-[58.4px] cursor-pointer list-none items-center gap-2.5 rounded-[16px] border border-line bg-white px-[22px] py-[18px] text-slate-900 transition-colors group-open:border-slate-900 group-open:bg-slate-900 group-open:text-white hover:border-brand/40 [&::-webkit-details-marker]:hidden">
+                <Icon name="plus" size={14} strokeWidth={4} className="shrink-0 group-open:hidden" />
+                <Icon name="minus" size={14} strokeWidth={4} className="hidden shrink-0 group-open:block" />
+                <h3 className={`${semi} text-[16px]/[21px] font-bold`}>{i.title}</h3>
               </summary>
-              <div className="mt-2 rounded-[12px] border border-line bg-white px-6 pt-[22px] pb-2.5 text-[15px]/[26.25px] text-slate-600 [&_p]:mb-[15px]">
+              <div className="mt-2 rounded-[16px] border border-line bg-white px-6 pt-[22px] pb-2.5 text-[15px]/[26.25px] text-slate-600 [&_p]:mb-[15px]">
                 <Paragraphs text={i.text} />
                 {i.href && (
                   <p>
-                    <Link
-                      href={i.href}
-                      className="font-semibold text-brand hover:underline"
-                    >
+                    <Link href={i.href} className="font-semibold text-brand hover:underline">
                       Read more about {i.title}
                     </Link>
                   </p>
@@ -1690,19 +1582,14 @@ export const ServiceList = ({ offerings: o }: { offerings: C["offerings"] }) =>
     </section>
   );
 
-/** Picture with text beside a red line, for design 16. */
+/** Centered title, picture with text beside it, for design 16. */
 export const IntroText = ({ intro }: { intro: C["intro"] }) =>
   intro.text && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
-      <div
-        className={`${box} grid items-center gap-9 lg:grid-cols-[502.3fr_593.7fr] lg:gap-14`}
-      >
-        <Picture
-          src={intro.image}
-          className={`aspect-4/3 rounded-[16px] ${shadow}`}
-        />
-        <div className="border-l-4 border-brand pl-[22px]">
-          {intro.title && <h2 className={`mb-3.5 ${h38}`}>{intro.title}</h2>}
+      <div className={box}>
+        {intro.title && <SectionHead title={intro.title} className="mb-10 lg:mb-14" />}
+        <div className="grid items-center gap-9 lg:grid-cols-[502.3fr_593.7fr] lg:gap-14">
+          <Picture src={intro.image} className={`aspect-4/3 rounded-[20px] ${shadow}`} />
           <div className="text-[16px]/[28px] text-slate-600 lg:text-[17px]/[30.6px] [&>p+p]:mt-[15px]">
             <Paragraphs text={intro.text} />
           </div>
@@ -1731,7 +1618,7 @@ export const CenteredIndustries = ({
           {s.items.map((i) => (
             <li
               key={i.title}
-              className="min-h-[142px] rounded-[12px] border border-line bg-blush px-[18px] py-[22px]"
+              className={`min-h-[142px] ${card} px-[18px] py-[22px]`}
             >
               <Icon
                 name={i.icon}
@@ -1782,7 +1669,7 @@ export const Improvements = ({
 const darkBox =
   "self-start rounded-[24px] bg-slate-900 px-6 py-8 text-white lg:px-11 lg:py-12";
 
-/** Dark box with check points, reasons with icons beside it. */
+/** Centered title, then a dark box with check points and reasons with icons beside it. */
 export const Reasons = ({
   advantages: a,
   benefits: b,
@@ -1792,50 +1679,39 @@ export const Reasons = ({
 }) =>
   (a.title || b.items.length > 0) && (
     <section className={`${tint} py-14 lg:py-[104px]`}>
-      <div
-        className={`${box} grid gap-10 lg:grid-cols-[463fr_633fr] lg:gap-14`}
-      >
-        {a.title && (
-          <div className={darkBox}>
-            <h2 className={h34}>{a.title}</h2>
-            <ul className="mt-7 text-[16px]/[24.65px] font-medium text-white/90 lg:text-[17px]/[24.65px]">
-              {a.points.map((p) => (
-                <li
-                  key={p}
-                  className="flex gap-[19px] border-b border-white/12 pb-3.5 not-first:pt-[13px] last:border-0 last:pb-0"
-                >
-                  <Check size={20} />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {b.items.length > 0 && (
-          <div className="lg:pt-2">
-            <h2 className={h40}>{b.title}</h2>
-            <ul className="mt-3">
+      <div className={box}>
+        {b.items.length > 0 && b.title && <SectionHead titleClass={h40} title={b.title} className="mb-10 lg:mb-14" />}
+        <div className="grid gap-10 lg:grid-cols-[463fr_633fr] lg:gap-14">
+          {a.title && (
+            <div className={darkBox}>
+              <h3 className={h34}>{a.title}</h3>
+              <ul className="mt-7 text-[16px]/[24.65px] font-medium text-white/90 lg:text-[17px]/[24.65px]">
+                {a.points.map((p) => (
+                  <li
+                    key={p}
+                    className="flex gap-[19px] border-b border-white/12 pb-3.5 not-first:pt-[13px] last:border-0 last:pb-0"
+                  >
+                    <Check size={20} />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {b.items.length > 0 && (
+            <ul className="grid content-start gap-4">
               {b.items.map((i) => (
-                <li
-                  key={i.title}
-                  className="flex gap-[22px] border-b border-slate-200 py-[26px] last:border-0"
-                >
+                <li key={i.title} className={`flex gap-[22px] ${card} p-6`}>
                   <Ring icon={i.icon || "check"} size={61} />
                   <div>
-                    <h3
-                      className={`${semi} text-[18px]/[25.2px] font-bold text-slate-900`}
-                    >
-                      {i.title}
-                    </h3>
-                    <p className="mt-2 text-[16px]/[26.4px] text-slate-600">
-                      {i.text}
-                    </p>
+                    <h3 className={`${semi} text-[18px]/[25.2px] font-bold text-slate-900`}>{i.title}</h3>
+                    <p className="mt-2 text-[16px]/[26.4px] text-slate-600">{i.text}</p>
                   </div>
                 </li>
               ))}
             </ul>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </section>
   );
@@ -1908,15 +1784,9 @@ export const IndustryCards = ({
   s.title && (
     <section className={`${tint} py-14 lg:py-20`}>
       <div className={box}>
-        <Label>{s.label}</Label>
-        <h2 className={`mt-5 ${h38}`}>{s.title}</h2>
-        {s.text && (
-          <div className={`mt-5 max-w-[864px] ${body16}`}>
-            <Paragraphs text={s.text} />
-          </div>
-        )}
+        <SectionHead textClass={body16} label={s.label} title={s.title} text={s.text} />
         <ul
-          className={`mt-8 grid grid-cols-2 gap-3.5 md:grid-cols-3 ${s.items.length > 6 && s.items.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}
+          className={`mt-10 lg:mt-14 grid grid-cols-2 gap-3.5 md:grid-cols-3 ${s.items.length > 6 && s.items.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}
         >
           {s.items.map((i) => (
             <li
@@ -1939,35 +1809,23 @@ export const IndustryCards = ({
     </section>
   );
 
-/** Text on the left, six icon boxes on the right. */
+/** Centered text, six icon boxes below. */
 export const IndustrySplit = ({
   industries: s,
 }: {
   industries: C["industries"];
 }) =>
   s.title && (
-    <section className="py-14 lg:pt-24 lg:pb-10">
-      <div
-        className={`${box} grid items-center gap-8 lg:grid-cols-[457fr_631fr] lg:gap-16`}
-      >
-        <div>
-          <h2 className={h40}>{s.title}</h2>
-          <div className={bodyWide}>
-            <Paragraphs text={s.text} />
-          </div>
-        </div>
-        <ul className="grid gap-3.5 sm:grid-cols-2">
+    <section className="py-14 lg:py-[88px]">
+      <div className={box}>
+        <SectionHead titleClass={h40} textClass="text-[16px]/[27.2px] text-slate-600 lg:text-[17px]/[29.75px]" title={s.title} text={s.text} />
+        <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {s.items.map((i) => (
-            <li
-              key={i.title}
-              className="flex min-h-[99px] items-center gap-3.5 rounded-[14px] border border-line bg-blush px-5 py-[18px]"
-            >
+            <li key={i.title} className={`flex min-h-[99px] items-center gap-3.5 ${card} px-5 py-[18px]`}>
               <span className="flex size-[48.6px] shrink-0 items-center justify-center rounded-full bg-slate-900 text-[#ff8a93]">
                 <Icon name={i.icon} size={18} />
               </span>
-              <p className="text-[16px]/[26px] font-semibold text-slate-900 lg:text-[17px]/[30.6px]">
-                {i.title}
-              </p>
+              <p className="text-[16px]/[26px] font-semibold text-slate-900 lg:text-[17px]/[30.6px]">{i.title}</p>
             </li>
           ))}
         </ul>
@@ -1984,12 +1842,12 @@ export const ReviewCards = ({ title, reviews }: Reviews) =>
   reviews.length > 0 && (
     <section className={`${tint} py-14 lg:pt-20 lg:pb-[88px]`}>
       <div className={box}>
-        <h2 className={h38}>{title}</h2>
-        <ul className="mt-6 grid gap-5 lg:grid-cols-3">
+        <SectionHead title={title} />
+        <ul className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-3">
           {reviews.slice(0, 3).map((r) => (
             <li
               key={r.name}
-              className="rounded-[14px] border border-line bg-white px-7 pt-[30px] pb-7"
+              className={`${card} px-7 pt-[30px] pb-7`}
             >
               <blockquote className="text-[16px]/[26px] text-slate-900 lg:text-[17px]/[27.2px]">
                 {r.quote}
@@ -2013,41 +1871,22 @@ export const ReviewWall = ({ title, reviews }: Reviews) => {
     title &&
     first && (
       <section className={`${tint} py-14 lg:py-[104px]`}>
-        <div
-          className={`${box} grid gap-8 lg:grid-cols-[348.2fr_739.8fr] lg:gap-16`}
-        >
-          <div>
-            <Icon
-              name="quote"
-              size={58}
-              className="-ml-1 rotate-180 text-brand"
-            />
-            <h2 className={`mt-[19px] ${h40}`}>{title}</h2>
+        <div className={box}>
+          <div className="text-center">
+            <Icon name="quote" size={52} className="mx-auto rotate-180 text-brand" />
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2">
-            <li className="rounded-[18px] bg-slate-900 px-6 pt-8 pb-8 text-white sm:col-span-2 lg:px-9 lg:pt-9">
-              <blockquote className="text-[18px]/[1.6] lg:text-[18px]/[31px]">
-                &ldquo;{first.quote}&rdquo;
-              </blockquote>
+          <SectionHead titleClass={h40} title={title} className="mt-4" />
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+            <li className="rounded-[20px] bg-slate-900 px-6 pt-8 pb-8 text-white sm:col-span-2 lg:col-span-3 lg:px-10 lg:pt-10">
+              <blockquote className="text-[18px]/[1.6] lg:text-[19px]/[32px]">&ldquo;{first.quote}&rdquo;</blockquote>
               <p className="mt-5 text-[16px]/[24px] font-bold">{first.name}</p>
-              <p className="text-[14px]/[14px] font-semibold text-[#ff9aa2]">
-                {first.role}
-              </p>
+              <p className="text-[14px]/[14px] font-semibold text-[#ff9aa2]">{first.role}</p>
             </li>
-            {rest.slice(0, 4).map((r) => (
-              <li
-                key={r.name}
-                className="rounded-[18px] border border-line bg-white px-7 pt-[30px] pb-7"
-              >
-                <blockquote className="text-[16px]/[27.2px] text-slate-700">
-                  &ldquo;{r.quote}&rdquo;
-                </blockquote>
-                <p className="mt-5 text-[16px]/[24px] font-bold text-slate-900">
-                  {r.name}
-                </p>
-                <p className="text-[14px]/[14px] font-semibold text-brand-dark">
-                  {r.role}
-                </p>
+            {rest.slice(0, 3).map((r) => (
+              <li key={r.name} className={`${card} px-7 pt-[30px] pb-7`}>
+                <blockquote className="text-[16px]/[27.2px] text-slate-700">&ldquo;{r.quote}&rdquo;</blockquote>
+                <p className="mt-5 text-[16px]/[24px] font-bold text-slate-900">{r.name}</p>
+                <p className="text-[14px]/[14px] font-semibold text-brand-dark">{r.role}</p>
               </li>
             ))}
           </ul>
@@ -2062,7 +1901,7 @@ export const ProjectCards = ({ items }: { items: C["projects"]["items"] }) => (
     {items.map((p) => (
       <li
         key={p.title}
-        className="flex flex-col overflow-hidden rounded-[12px] border border-line bg-blush"
+        className={`flex flex-col overflow-hidden ${card}`}
       >
         <Picture
           src={p.image}
@@ -2108,17 +1947,16 @@ export const Projects = ({ projects: p }: { projects: C["projects"] }) =>
   p.items.length > 0 && (
     <section id="projects" className="py-14 lg:pt-[88px] lg:pb-20">
       <div className={box}>
-        <Label>{p.label}</Label>
-        <h2 className={`mt-5 max-w-[806px] ${h38}`}>{p.title}</h2>
-        {p.text && (
-          <p className="mt-5 max-w-[806px] text-[16px]/[28.8px] text-slate-600">
-            {p.text}
-          </p>
-        )}
-        <Button href="#contact" tone="red" size={16} arrow className="my-5">
-          Discuss a Project
-        </Button>
-        <ProjectCards items={p.items} />
+        <SectionHead textClass="text-[16px]/[28.8px] text-slate-600" label={p.label} title={p.title} text={p.text}>
+          <div className="mt-7 flex justify-center">
+            <Button href="#contact" tone="red" size={16} arrow>
+              Discuss a Project
+            </Button>
+          </div>
+        </SectionHead>
+        <div className="mt-10 lg:mt-14">
+          <ProjectCards items={p.items} />
+        </div>
       </div>
     </section>
   );
@@ -2131,9 +1969,8 @@ const PlainProjects = ({
   phone?: string;
 }) => (
   <div id="projects" className="scroll-mt-24">
-    <h2 className={`${phone ? "" : "max-w-[691px]"} ${h40}`}>{p.title}</h2>
-    {p.text && <p className={`mt-5 ${body17}`}>{p.text}</p>}
-    <div className="mt-[35px] mb-8 flex flex-wrap gap-3">
+    <SectionHead titleClass={h40} title={p.title} text={p.text} />
+    <div className="mt-7 mb-10 flex flex-wrap justify-center gap-3 lg:mb-14">
       <Button href="#contact" tone="red" size={16} arrow>
         Discuss a Project
       </Button>
@@ -2166,6 +2003,54 @@ export const TintedProjects = ({
   );
 
 type Posts = { articles: C["articles"]; posts: ServiceData["posts"] };
+
+/** Dark blog card: picture on top with a "Blog" tab cut into its bottom-left corner,
+ *  title and excerpt, then a footer row with a white "Read More" pill. */
+const notch =
+  "pointer-events-none absolute size-[22px] bg-[radial-gradient(circle_at_100%_0,transparent_21.5px,#120809_22px)]";
+const BlogCard = ({ post }: { post: ServiceData["posts"][number] }) => (
+  <Link
+    href={`/blogs/${post.slug}`}
+    className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-ink text-white shadow-[0_24px_50px_-26px_#12080999] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_34px_60px_-26px_#90000a99]"
+  >
+    <div className="relative">
+      <div className="overflow-hidden">
+        <Picture
+          src={post.cover}
+          sizes="(max-width: 640px) 100vw, 420px"
+          className="aspect-[16/10] transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]"
+        />
+      </div>
+
+      {/* Arrow button in the top-right corner */}
+      <span className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-white text-[18px] font-bold text-ink shadow-lg transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
+        ↗
+      </span>
+
+      {/* "Blog" tab cut into the picture, with curved inner corners */}
+      <span className="absolute bottom-0 left-0 rounded-tr-[22px] bg-ink px-6 pt-3.5 pb-3 text-[11px]/[1] font-bold tracking-[2.5px] text-white uppercase">
+        Blog
+        <span aria-hidden className={`${notch} bottom-0 left-full`} />
+        <span aria-hidden className={`${notch} bottom-full left-0`} />
+      </span>
+    </div>
+
+    <div className="flex grow flex-col px-7 pt-6 pb-7">
+      <h3 className={`${semi} line-clamp-2 text-[20px]/[1.3] font-bold tracking-[-.3px]`}>{post.title}</h3>
+      <p className="mt-3 line-clamp-3 text-[15px]/[1.65] text-white/65">{post.excerpt}</p>
+      <div className="mt-auto pt-6">
+        <div className="flex items-center justify-between gap-3 border-t border-white/12 pt-5">
+          <span className="text-[14px]/[1.2] font-semibold text-white/90">Read the article</span>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px]/[1] font-semibold text-ink transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+            Read More <span aria-hidden>↗</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </Link>
+);
+
+
 const AllPosts = ({ className = "" }: { className?: string }) => (
   <Button href="/blogs" tone="red" size={16} arrow className={className}>
     View All Blogs
@@ -2192,35 +2077,17 @@ export const ProjectsAndPosts = ({
                 : ""
             }
           >
-            <h2 className={h40}>{articles.title}</h2>
-            <p className={`mt-5 max-w-[530px] ${body17}`}>{articles.text}</p>
-            <AllPosts className="mt-[35px] mb-8" />
-            <ul className="grid gap-5 lg:grid-cols-2">
-              {posts.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/blogs/${p.slug}`}
-                    className="group grid h-full bg-white sm:grid-cols-[215fr_351fr]"
-                  >
-                    <Picture
-                      src={p.cover}
-                      sizes="(max-width: 640px) 100vw, 220px"
-                      className="min-h-[200px]"
-                    />
-                    <div className="p-[30px] pb-7 lg:min-h-[236px]">
-                      <h3
-                        className={`${semi} line-clamp-2 text-[18px]/[21.6px] font-medium text-brand group-hover:underline`}
-                      >
-                        {p.title}
-                      </h3>
-                      <p className="mt-[18px] line-clamp-5 text-[14px]/[21px] text-slate-500">
-                        {p.excerpt}
-                      </p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <SectionHead titleClass={h40} title={articles.title} text={articles.text} />
+            <div className="mt-10 lg:mt-14">
+              <BlogSlider>
+                {posts.map((p) => (
+                  <BlogCard key={p.slug} post={p} />
+                ))}
+              </BlogSlider>
+            </div>
+            <div className="mt-10 flex justify-center lg:mt-12">
+              <AllPosts />
+            </div>
           </div>
         )}
       </div>
@@ -2238,43 +2105,17 @@ export const PostCards = ({
   posts.length > 0 && (
     <section className="py-14 lg:pt-20 lg:pb-[60px]">
       <div className={box}>
-        <h2
-          className={`${semi} text-[27px]/[1.1] font-extrabold text-slate-900 lg:text-[29px]/[36px]`}
-        >
-          {a.title}
-        </h2>
-        {large && a.text && (
-          <p className={`mt-5 mb-[15px] max-w-[829px] ${body17}`}>{a.text}</p>
-        )}
-        <AllPosts className="my-5" />
-        <ul
-          className={`grid gap-5 sm:grid-cols-2 ${large ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
-        >
-          {posts.slice(0, large ? 3 : 4).map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/blogs/${p.slug}`}
-                className="group block h-full border border-line bg-white transition-colors hover:border-brand/50"
-              >
-                <Picture
-                  src={p.cover}
-                  sizes="(max-width: 640px) 100vw, 370px"
-                  className="aspect-4/3"
-                />
-                <div className="p-[30px] pb-5">
-                  <h3
-                    className={`${semi} line-clamp-3 text-[16px]/[21.6px] font-medium text-slate-900 group-hover:text-brand`}
-                  >
-                    {p.title}
-                  </h3>
-                  <p className="mt-[18px] mb-[15px] line-clamp-4 text-[14px]/[21px] text-slate-600">
-                    {p.excerpt}
-                  </p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <SectionHead titleClass={`${semi} text-[27px]/[1.1] font-extrabold text-slate-900 lg:text-[29px]/[36px]`} title={a.title} text={large ? a.text : undefined} />
+        <div className="mt-10 lg:mt-14">
+          <BlogSlider>
+            {posts.map((p) => (
+              <BlogCard key={p.slug} post={p} />
+            ))}
+          </BlogSlider>
+        </div>
+        <div className="mt-10 flex justify-center lg:mt-12">
+          <AllPosts />
+        </div>
       </div>
     </section>
   );
@@ -2290,112 +2131,124 @@ export const OverlapPosts = ({
     <section className={plain ? "pb-14 lg:pb-[88px]" : `${tint} py-14`}>
       <div className={box}>
         {plain && <hr className="mt-14 mb-12 border-line lg:mb-14" />}
-        <h2 className={h40}>{a.title}</h2>
-        {a.text && <p className={`mt-5 ${body17}`}>{a.text}</p>}
-        <AllPosts className="mt-[35px] mb-8" />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {posts.slice(0, 4).map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/blogs/${p.slug}`}
-                className="group flex h-full flex-col bg-white pb-2.5"
-              >
-                <Picture
-                  src={p.cover}
-                  sizes="(max-width: 640px) 100vw, 280px"
-                  className="h-[240px] lg:h-[300px]"
-                />
-                <div className="relative mx-2.5 -mt-[50px] grow bg-white p-6 lg:p-[30px]">
-                  <h3
-                    className={`${semi} line-clamp-3 text-[17px]/[22px] font-medium text-brand group-hover:underline`}
-                  >
-                    {p.title}
-                  </h3>
-                  <p className="mt-4 line-clamp-4 text-[14px]/[21px] text-slate-500">
-                    {p.excerpt}
-                  </p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <SectionHead titleClass={h40} title={a.title} text={a.text} />
+        <div className="mt-10 lg:mt-14">
+          <BlogSlider>
+            {posts.map((p) => (
+              <BlogCard key={p.slug} post={p} />
+            ))}
+          </BlogSlider>
+        </div>
+        <div className="mt-10 flex justify-center lg:mt-12">
+          <AllPosts />
+        </div>
       </div>
     </section>
   );
 
 /* ------------------------------- Regions, questions, contact ------------------------------- */
 
+const countries = [
+  { code: "US", name: "USA", note: "United States", region: "North America" },
+  { code: "UK", name: "UK", note: "United Kingdom", region: "Europe" },
+  {
+    code: "AU",
+    name: "Australia",
+    note: "Sydney, Melbourne & more",
+    region: "Asia Pacific",
+  },
+  {
+    code: "CA",
+    name: "Canada",
+    note: "Toronto, Vancouver & more",
+    region: "North America",
+  },
+  { code: "SA", name: "KSA", note: "Saudi Arabia", region: "Middle East" },
+  { code: "AE", name: "UAE", note: "Including Dubai", region: "Middle East" },
+  {
+    code: "MY",
+    name: "Malaysia",
+    note: "Kuala Lumpur & more",
+    region: "Asia Pacific",
+  },
+  {
+    code: "NL",
+    name: "Netherlands",
+    note: "Amsterdam, Rotterdam & more",
+    region: "Europe",
+  },
+];
+
+/** Countries we serve: centered title and text, country cards in rows below. */
 export const Regions = ({
   coverage: c,
-  regions,
-  small = false,
 }: {
   coverage: C["coverage"];
-  regions: ServiceData["home"]["regions"];
+  regions?: ServiceData["home"]["regions"];
   small?: boolean;
 }) =>
   c.title && (
     <section className="py-14 lg:py-[104px]">
       <div className={box}>
-        <div className="grid gap-9 lg:grid-cols-[437.8fr_645.1fr] lg:gap-[69px]">
-          <div>
-            <h2
-              className={
-                small
-                  ? `${semi} text-[27px]/[1.12] font-bold text-slate-900 lg:text-[30px]/[38px]`
-                  : h40
-              }
-            >
-              {c.title}
-            </h2>
-            <Rich html={c.html} className={`mt-[18px] ${body17}`} />
-            {c.note && (
-              <p className="mt-[18px] border-t border-line pt-3.5 text-[15px]/[24px] font-semibold text-brand-dark">
-                {c.note}
-              </p>
-            )}
-          </div>
-          <div className="self-start border border-slate-700 bg-slate-900 text-white">
-            {regions.map((r, i) => (
-              <details
-                key={r.name}
-                name="regions"
-                open={i === 0}
-                className="group border-b border-white/15 last:border-0"
+        <SectionHead titleClass={h40} title={c.title}>
+          <Rich html={c.html} className={`mt-5 ${body17} [&_ol]:hidden [&_ul]:hidden`} />
+        </SectionHead>
+        {/* Country cards in rows across the full width */}
+          <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {countries.map((k) => (
+              <li
+                key={k.code}
+                className="group relative flex flex-col overflow-hidden rounded-[20px] border border-line bg-white transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_20px_40px_-20px_#90000a55]"
               >
-                <summary className="flex h-[54px] cursor-pointer list-none items-center gap-[22px] bg-night px-[22px] text-[17px]/[17px] font-bold transition-colors group-open:text-[#ff9aa2] hover:text-[#ff9aa2] [&::-webkit-details-marker]:hidden">
-                  <Icon
-                    name="plus"
-                    size={18}
-                    strokeWidth={4}
-                    className="text-[#ff5a68] group-open:hidden"
-                  />
-                  <Icon
-                    name="minus"
-                    size={18}
-                    strokeWidth={4}
-                    className="hidden text-[#ff5a68] group-open:block"
-                  />
-                  {r.name}
-                </summary>
-                <p className="border-t border-white/15 px-[22px] pt-4 pb-[29px] text-[16px]/[27.2px] text-white/80">
-                  {r.places}
-                </p>
-              </details>
+                {/* Top: code badge and name */}
+                <div className="relative grow p-5">
+                  <span
+                    aria-hidden
+                    className={`${semi} pointer-events-none absolute -right-2 -bottom-4 text-[78px]/[1] font-extrabold tracking-[-3px] text-slate-900/[.04] transition-colors duration-500 group-hover:text-brand/[.08]`}
+                  >
+                    {k.code}
+                  </span>
+                  <div className="relative flex items-center gap-4">
+                    <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-limestone text-[17px] font-extrabold tracking-[.5px] text-brand transition-all duration-500 group-hover:bg-brand group-hover:text-white">
+                      {k.code}
+                    </span>
+                    <div className="min-w-0">
+                      <h3
+                        className={`${semi} text-[18px]/[1.2] font-extrabold text-slate-900`}
+                      >
+                        {k.name}
+                      </h3>
+                      <p className="mt-1 truncate text-[14px]/[1.4] text-slate-600">
+                        {k.note}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom: separate horizontal band with the region */}
+                <div className="flex items-center justify-between gap-3 border-t border-line bg-limestone/70 px-5 py-3 transition-colors duration-500 group-hover:bg-brand">
+                  <span className="text-[11px]/[1] font-bold tracking-[1.5px] text-slate-600 uppercase transition-colors duration-500 group-hover:text-white">
+                    {k.region}
+                  </span>
+                  <span className="text-[15px]/[1] font-bold text-brand transition-all duration-500 group-hover:translate-x-1 group-hover:text-white">
+                    →
+                  </span>
+                </div>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+
         {c.endHtml && (
           <Rich
             html={c.endHtml}
-            className={`mt-9 border-t border-line pt-7 ${body17}`}
+            className={`mt-10 rounded-[18px] border border-line bg-white px-6 py-5 ${body17}`}
           />
         )}
       </div>
     </section>
   );
 
-/** Questions in one connected box, for designs 16 and 17. */
+/** Questions in one connected box, below a centered title, for designs 16 and 17. */
 export const JoinedQuestions = ({
   faqs: f,
   tinted = false,
@@ -2404,23 +2257,12 @@ export const JoinedQuestions = ({
   tinted?: boolean;
 }) =>
   f.items.length > 0 && (
-    <section
-      className={`${tinted ? tint : "border-t border-line"} py-14 lg:py-[88px]`}
-    >
-      <div
-        className={`${box} grid gap-8 lg:gap-14 ${tinted ? "lg:grid-cols-[365.3fr_730.7fr]" : "lg:grid-cols-[408fr_680fr] lg:gap-16"}`}
-      >
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          {tinted ? (
-            <BarTitle className={h38}>{f.title}</BarTitle>
-          ) : (
-            <>
-              <Label>{f.label}</Label>
-              <h2 className={`mt-3.5 ${h40}`}>{f.title}</h2>
-            </>
-          )}
+    <section className={`${tinted ? tint : ""} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <SectionHead titleClass={tinted ? h38 : h40} label={tinted ? undefined : f.label} title={f.title} />
+        <div className="mx-auto mt-10 max-w-[900px] lg:mt-14">
+          <Faq items={f.items} variant="joined" />
         </div>
-        <Faq items={f.items} variant="joined" />
       </div>
     </section>
   );
@@ -2433,17 +2275,12 @@ export const Questions = ({
   lines?: boolean;
 }) =>
   f.items.length > 0 && (
-    <section
-      className={lines ? "py-14 lg:py-[104px]" : `${tint} py-14 lg:py-[88px]`}
-    >
-      <div
-        className={`${box} grid gap-8 ${lines ? "lg:grid-cols-[408fr_680fr] lg:gap-16" : "lg:grid-cols-[365.3fr_730.7fr] lg:gap-14"}`}
-      >
-        <div>
-          {!lines && <Label>{f.label}</Label>}
-          <h2 className={lines ? h40 : `mt-3.5 ${h38}`}>{f.title}</h2>
+    <section className={lines ? "py-14 lg:py-[104px]" : `${tint} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <SectionHead titleClass={lines ? h40 : h38} label={lines ? undefined : f.label} title={f.title} />
+        <div className="mx-auto mt-10 max-w-[900px] lg:mt-14">
+          <Faq items={f.items} variant={lines ? "lines" : "boxes"} />
         </div>
-        <Faq items={f.items} variant={lines ? "lines" : "boxes"} />
       </div>
     </section>
   );
@@ -2455,7 +2292,11 @@ export const Quote = ({
   closing: C["closing"];
   site: ServiceData["site"];
 }) => (
-  <section id="contact" className={`${dark} py-14 lg:py-[104px]`}>
+  <section
+    id="contact"
+    data-keep-bg="ink"
+    className={`${dark} py-14 lg:py-[104px]`}
+  >
     <div
       className={`${box} grid gap-10 max-md:px-3 lg:grid-cols-[414.7fr_668.2fr] lg:gap-16`}
     >

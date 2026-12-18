@@ -69,9 +69,9 @@ export default function Header() {
   return (
     <header
       ref={header}
-      className="site-original sticky top-0 z-[1000] border-b border-[#eaeaea] bg-white/95 text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
+      className="site-original sticky top-0 z-[1000] border-b border-line bg-alabaster/95 text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
     >
-      <div className="h-10 bg-brand text-xs text-white max-lg:hidden">
+      <div className="h-10 rounded-b-[28px] bg-brand text-xs text-white max-lg:hidden">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-10">
           <div className="flex items-center gap-[25px]">
             <a href={telHref(site.phone)} className={contactLink}>
@@ -119,7 +119,7 @@ export default function Header() {
           id="main-nav"
           aria-label="Main"
           data-lenis-prevent
-          className={`flex max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:h-[calc(100dvh-80px)] max-lg:w-full max-lg:max-w-[380px] max-lg:flex-col max-lg:overflow-y-auto max-lg:border-l max-lg:border-[#eaeaea] max-lg:bg-white max-lg:px-8 max-lg:pt-6 max-lg:pb-[60px] max-lg:shadow-[-8px_0_30px_#0000000f] max-lg:transition-[translate,visibility] max-lg:duration-400 max-lg:ease-out-expo lg:items-center lg:gap-[30px] ${
+          className={`flex max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:h-[calc(100dvh-80px)] max-lg:w-full max-lg:max-w-[380px] max-lg:flex-col max-lg:overflow-y-auto max-lg:border-l max-lg:border-line max-lg:bg-alabaster max-lg:px-8 max-lg:pt-6 max-lg:pb-[60px] max-lg:shadow-[-8px_0_30px_#0000000f] max-lg:transition-[translate,visibility] max-lg:duration-400 max-lg:ease-out-expo lg:items-center lg:gap-[30px] ${
             open ? "" : "max-lg:invisible max-lg:translate-x-full"
           }`}
         >
@@ -129,7 +129,7 @@ export default function Header() {
               key={l.label}
               href={resolve(l.href)}
               onClick={close}
-              className={`font-medium transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-[#eaeaea] max-lg:py-4 max-lg:text-[16.5px] max-lg:font-semibold ${isCurrent(l.href) ? "text-brand" : ""}`}
+              className={`font-medium transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-line max-lg:py-4 max-lg:text-[16.5px] max-lg:font-semibold ${isCurrent(l.href) ? "text-brand" : ""}`}
             >
               {l.label}
             </Link>

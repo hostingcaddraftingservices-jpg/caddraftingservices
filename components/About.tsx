@@ -3,21 +3,23 @@ import Reveal from "@/components/Reveal";
 import { getHome } from "@/lib/cms";
 import { h2Responsive } from "@/lib/ui";
 
+/** Section 3 of the home page: Warm Alabaster (#FAF7F2), set here directly.
+ *  The rounded bottom curve still comes from .stack-sections on <main>. */
 export default async function About() {
   const { aboutParagraphs, stats } = await getHome();
   return (
-    <section id="about" className="relative bg-cream bg-[radial-gradient(circle_at_100%_0,#e0112b08_0%,transparent_40%)] pt-[110px] pb-[90px]">
+    <section id="about" data-align="left" className="relative bg-[#faf7f2] pt-[110px] pb-[90px]">
       <div className="pointer-events-none absolute inset-0 grid-paper-[30px] [--grid-line:#38383808]" />
       <div className="wrap relative grid gap-10 min-[992px]:grid-cols-[1.15fr_.85fr] min-[992px]:gap-[60px]">
         <Reveal>
-          <span className="mb-[25px] inline-block bg-brand py-2 pr-[25px] pl-4 text-[.85rem] font-extrabold tracking-[1.5px] text-white shadow-[0_4px_10px_#e0112b33] [clip-path:polygon(0_0,calc(100%-12px)_0,100%_100%,0_100%)]">
+          <span className="mb-[25px] inline-block bg-brand py-2 pr-[25px] pl-4 text-[.85rem] font-extrabold tracking-[1.5px] text-white shadow-[0_4px_10px_#90000a33] [clip-path:polygon(0_0,calc(100%-12px)_0,100%_100%,0_100%)]">
             ABOUT CAD DRAFTING SERVICES (CDS)
           </span>
-          <h2 className={`mb-[30px] text-[3.2rem] leading-[1.15] font-black tracking-[-1px] text-ink ${h2Responsive}`}>
+          <h2 style={{ textAlign: "left", marginInline: 0 }} className={`mb-[30px] text-left text-[3.2rem] leading-[1.15] font-black tracking-[-1px] text-ink ${h2Responsive}`}>
             Precision. Compliance. <br />
             <span className="text-brand">Global Scale.</span>
           </h2>
-          <div className="space-y-5 text-justify text-[1.1rem] leading-[1.8] text-slate-600">
+          <div style={{ marginInline: 0 }} className="space-y-5 text-left text-[1.1rem] leading-[1.8] text-slate-600 sm:text-justify">
             {aboutParagraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -29,7 +31,7 @@ export default async function About() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="group flex flex-col items-center justify-center bg-white px-5 py-[30px] text-center transition-all duration-300 ease-out-expo last:col-span-2 hover:z-2 hover:scale-102 hover:bg-brand hover:shadow-[0_10px_25px_-5px_#e0112b40] min-[992px]:py-[45px]"
+                className="group flex flex-col items-center justify-center bg-white px-5 py-[30px] text-center transition-all duration-300 ease-out-expo last:col-span-2 hover:z-2 hover:scale-102 hover:bg-brand hover:shadow-[0_10px_25px_-5px_#90000a40] min-[992px]:py-[45px]"
               >
                 <div className="mb-[15px] flex size-12 items-center justify-center rounded-xl bg-brand/5 text-brand transition-all duration-300 group-hover:scale-108 group-hover:bg-white/20 group-hover:text-white">
                   <Icon name={stat.icon} size={22} strokeWidth={2.2} />

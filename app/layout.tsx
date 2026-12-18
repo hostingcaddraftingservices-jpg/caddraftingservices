@@ -10,6 +10,7 @@ const inter = localFont({
   variable: "--font-inter",
 });
 
+
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getContent("seo");
   const { alternates: _, ...base } = buildMetadata({ title: seo.title, description: seo.description, path: "/", image: seo.ogImage });

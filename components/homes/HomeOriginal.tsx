@@ -9,19 +9,21 @@ import Standards from "@/components/Standards";
 import TechStack from "@/components/TechStack";
 import Testimonials from "@/components/Testimonials";
 
+// .stack-sections (in globals.css) gives every section a rounded bottom
+// that overlaps the next section, like stacked cards.
 export default function HomeOriginal() {
   return (
-    <main className="site-original bg-white">
-        <Hero />
-        <TechStack />
-        <About />
-        <Services />
-        <Industries />
-        <Standards />
-        <Process />
-        <GlobalPresence />
-        <Testimonials />
-        <FaqContact />
+    <main className="site-original stack-sections bg-alabaster">
+      <Hero />
+      <TechStack />
+      <About />
+      <Services />
+      <Industries />
+      <Standards />
+      <Process />
+      <GlobalPresence />
+      <Testimonials />
+      <FaqContact />
     </main>
   );
 }
