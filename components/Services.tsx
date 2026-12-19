@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "@/components/SiteImage";
-import Icon from "@/components/Icon";
 import { h2Responsive } from "@/lib/ui";
 
 // Change the links to match your service pages.
@@ -18,10 +17,10 @@ const services = [
     href: "/services/mep-bim-services",
   },
   {
-    title: "Shop Drawing Services",
-    description: "Accurate, fabrication-ready shop drawings taken from BIM models, so contractors can build right the first time.",
-    image: "/images/draw-rebar.webp",
-    href: "/services/shop-drawing-services",
+    title: "Scan to BIM Services",
+    description: "Point cloud laser scans converted into intelligent 3D BIM models for renovation, retrofit and as-built records.",
+    image: "/images/scan-split.webp",
+    href: "/services/scan-to-bim-services",
   },
   {
     title: "Architectural Drafting Services",
@@ -30,10 +29,10 @@ const services = [
     href: "/services/architectural-drafting-services",
   },
   {
-    title: "Scan to BIM Services",
-    description: "Point cloud laser scans converted into intelligent 3D BIM models for renovation, retrofit and as-built records.",
-    image: "/images/scan-split.webp",
-    href: "/services/scan-to-bim-services",
+    title: "Shop Drawing Services",
+    description: "Accurate, fabrication-ready shop drawings taken from BIM models, so contractors can build right the first time.",
+    image: "/images/draw-rebar.webp",
+    href: "/services/shop-drawing-services",
   },
   {
     title: "3D Rendering Services",
@@ -62,9 +61,9 @@ export default function Services() {
             <Link
               key={s.title}
               href={s.href}
-              className="group relative flex flex-col rounded-[28px] border border-line bg-white p-3 shadow-[0_1px_2px_#12080908,0_8px_24px_-12px_#12080914] transition-all duration-500 ease-out-expo hover:border-brand/25 hover:shadow-[0_30px_60px_-20px_#90000a40] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+              className="group relative flex flex-col rounded-[28px] border border-line bg-white p-3 shadow-[0_1px_2px_#0f172a08,0_8px_24px_-12px_#0f172a14] transition-all duration-500 ease-out-expo hover:border-brand/25 hover:shadow-[0_30px_60px_-20px_#d2042d40] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
-              {/* Dark red accent bar that grows along the top edge on hover */}
+              {/* Red accent bar that grows along the top edge on hover */}
               <span className="pointer-events-none absolute top-0 left-1/2 z-10 h-[3px] w-0 -translate-x-1/2 rounded-full bg-linear-to-r from-brand-dark via-brand to-brand-dark transition-all duration-500 ease-out-expo group-hover:w-2/3 group-focus-visible:w-2/3" />
 
               {/* Image: the whole picture is shown (object-contain), with a blurred copy filling any empty space */}
@@ -88,7 +87,7 @@ export default function Services() {
                 {/* Soft shine that sweeps across on hover */}
                 <span className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/30 to-transparent transition-all duration-1000 ease-out group-hover:left-[150%]" />
 
-                {/* Dark red tint + "View details" pill that slide in on hover */}
+                {/* Red tint + "View details" pill that slide in on hover */}
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-brand/55 via-brand/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
                 <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-4 rounded-full border border-white/40 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide whitespace-nowrap text-brand opacity-0 shadow-lg backdrop-blur-md transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   View details
@@ -109,9 +108,13 @@ export default function Services() {
                   <span className="text-sm font-bold text-ink transition-colors duration-300 group-hover:text-brand">
                     Explore service
                   </span>
-                  <span className="relative flex size-11 items-center justify-center overflow-hidden rounded-full border border-line bg-cream text-brand transition-all duration-500 ease-out-expo group-hover:border-brand group-hover:bg-brand group-hover:text-white group-hover:shadow-[0_0_0_6px_#90000a1a] group-focus-visible:border-brand group-focus-visible:bg-brand group-focus-visible:text-white">
-                    <span className="flex">
-                      <Icon name="arrow-right" size={18} />
+                  {/* Arrow circle: grid + place-items-center keeps the icon exactly in the middle */}
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white leading-none text-brand transition-all duration-500 ease-out-expo group-hover:border-brand group-hover:bg-brand group-hover:text-white group-hover:shadow-[0_0_0_6px_#d2042d1a] group-focus-visible:border-brand group-focus-visible:bg-brand group-focus-visible:text-white [&_svg]:block [&_svg]:shrink-0">
+                    <span className="grid size-5 place-items-center">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                      </svg>
                     </span>
                   </span>
                 </div>

@@ -9,8 +9,8 @@ import ServicesMenu from "@/components/site/ServicesMenu";
 import { useSite } from "@/components/site/SiteProvider";
 import { btnPrimary, telHref } from "@/lib/ui";
 
-const contactLink = "flex items-center gap-1.5 font-medium text-white transition-opacity hover:opacity-80";
-const metaLink = "font-semibold text-white transition-opacity hover:opacity-80";
+const contactLink = "flex items-center gap-1.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-80";
+const metaLink = "text-[13px] font-semibold text-white transition-opacity hover:opacity-80";
 const bar = "h-0.5 w-full rounded bg-ink transition-all duration-300";
 
 export default function Header() {
@@ -69,7 +69,7 @@ export default function Header() {
   return (
     <header
       ref={header}
-      className="site-original sticky top-0 z-[1000] -mb-[20px] rounded-b-[20px] border-b border-line bg-alabaster/95 shadow-[0_10px_30px_-12px_#12080933] lg:-mb-[28px] lg:rounded-b-[28px] text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
+      className="site-original sticky top-0 z-[1000] -mb-[20px] rounded-b-[20px] border-b border-line bg-alabaster/95 shadow-[0_10px_30px_-12px_#0f172a33] lg:-mb-[28px] lg:rounded-b-[28px] text-ink backdrop-blur-[10px] has-[:focus-visible]:transform-none! lg:-top-10"
     >
       <div className="h-10 bg-brand text-xs text-white max-lg:hidden">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-10">
@@ -119,7 +119,7 @@ export default function Header() {
           id="main-nav"
           aria-label="Main"
           data-lenis-prevent
-          className={`flex max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:h-[calc(100dvh-80px)] max-lg:w-full max-lg:max-w-[380px] max-lg:flex-col max-lg:overflow-y-auto max-lg:border-l max-lg:border-line max-lg:bg-alabaster max-lg:px-8 max-lg:pt-6 max-lg:pb-[60px] max-lg:shadow-[-8px_0_30px_#0000000f] max-lg:transition-[translate,visibility] max-lg:duration-400 max-lg:ease-out-expo lg:items-center lg:gap-[30px] ${
+          className={`flex max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:h-[calc(100dvh-80px)] max-lg:w-full max-lg:max-w-[380px] max-lg:flex-col max-lg:overflow-y-auto max-lg:border-l max-lg:border-line max-lg:bg-alabaster max-lg:px-8 max-lg:pt-6 max-lg:pb-[60px] max-lg:shadow-[-8px_0_30px_#0f172a0f] max-lg:transition-[translate,visibility] max-lg:duration-400 max-lg:ease-out-expo lg:items-center lg:gap-[30px] lg:text-[15px] lg:font-semibold ${
             open ? "" : "max-lg:invisible max-lg:translate-x-full"
           }`}
         >
@@ -129,12 +129,12 @@ export default function Header() {
               key={l.label}
               href={resolve(l.href)}
               onClick={close}
-              className={`font-medium transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-line max-lg:py-4 max-lg:text-[16.5px] max-lg:font-semibold ${isCurrent(l.href) ? "text-brand" : ""}`}
+              className={`text-[15px] font-semibold text-ink transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-line max-lg:py-4 max-lg:text-[16.5px] ${isCurrent(l.href) ? "text-brand!" : ""}`}
             >
               {l.label}
             </Link>
           ))}
-          <Link href={contactHref} onClick={close} className={`${btnPrimary} max-lg:mt-6 max-lg:py-3.5 max-lg:text-[15px]`}>{site.quoteButton}</Link>
+          <Link href={contactHref} onClick={close} className={`${btnPrimary} text-[15px] font-semibold max-lg:mt-6 max-lg:py-3.5`}>{site.quoteButton}</Link>
         </nav>
       </div>
     </header>

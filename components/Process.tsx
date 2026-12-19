@@ -1,9 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "@/components/SiteImage";
 import Icon from "@/components/Icon";
 import SectionHeader from "@/components/SectionHeader";
 import { useSite } from "@/components/site/SiteProvider";
+
+/** Dummy pictures for the card's left side, one per step (they repeat if there are more steps).
+ *  Swap these for real process photos whenever you have them. */
+const stepImages = [
+  "/images/draw-floor-plan.webp",
+  "/images/cad-to-bim-conversion-reduces-risk-5658e4b9.webp",
+  "/images/mep-systems.webp",
+  "/images/scan-split.webp",
+  "/images/render-dusk.webp",
+];
 
 export default function Process() {
   const { processSteps } = useSite().home;
@@ -19,9 +30,9 @@ export default function Process() {
 
   return (
     <section className="relative overflow-hidden border-y border-line bg-blush pt-[100px] pb-[115px]">
-      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-[300px] w-[700px] -translate-x-1/2 bg-[radial-gradient(#e0112b08_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-[300px] w-[700px] -translate-x-1/2 bg-[radial-gradient(#d2042d08_0%,transparent_70%)]" />
       <div
-        className="relative mx-auto max-w-[860px] px-5"
+        className="relative mx-auto max-w-[1100px] px-5"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -52,10 +63,10 @@ export default function Process() {
                 <span
                   className={`flex size-[52px] items-center justify-center rounded-full border-2 text-[.78rem] font-extrabold tracking-[.5px] transition-all duration-300 max-[481px]:size-[42px] max-[481px]:text-[.7rem] ${
                     i === active
-                      ? "scale-112 border-brand bg-brand text-white shadow-[0_0_0_5px_#e0112b1f,0_8px_24px_#e0112b40]"
+                      ? "scale-112 border-brand bg-brand text-white shadow-[0_0_0_5px_#d2042d1f,0_8px_24px_#d2042d40]"
                       : i < active
                         ? "border-brand/35 bg-brand/8 text-brand"
-                        : "border-line bg-white text-slate-500 shadow-[0_2px_8px_#0000000f]"
+                        : "border-line bg-white text-slate-500 shadow-[0_2px_8px_#0f172a0f]"
                   }`}
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -72,15 +83,43 @@ export default function Process() {
           ))}
         </ol>
 
+        {/* Step card: image on the left, content on the right (stacked on mobile) */}
         <div
           key={active}
-          className="animate-card-in rounded-[20px] border border-line bg-white px-12 pt-14 pb-11 text-center shadow-[0_4px_6px_#0000000a,0_20px_50px_#0000000f] max-[769px]:px-6 max-[769px]:pt-10 max-[769px]:pb-8"
+          className="grid animate-card-in overflow-hidden rounded-[24px] border border-line bg-white p-3 shadow-[0_4px_6px_#0f172a08,0_24px_50px_-20px_#0f172a26] min-[769px]:grid-cols-[0.95fr_1.05fr]"
         >
-          <div className="mx-auto mb-7 flex size-[68px] items-center justify-center rounded-2xl bg-linear-135 from-brand to-brand-bright text-white shadow-[0_10px_28px_#e0112b33]">
-            <Icon name={step.icon} size={30} strokeWidth={2.2} />
+          {/* Left: image */}
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-ink min-[769px]:aspect-auto min-[769px]:min-h-[340px]">
+            <Image
+              src={stepImages[active % stepImages.length]}
+              alt={step.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 520px"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-ink/60 via-ink/10 to-transparent" />
+            <span className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-[.72rem] font-bold tracking-[.15em] text-white uppercase backdrop-blur-md">
+              Step {String(active + 1).padStart(2, "0")} / {String(processSteps.length).padStart(2, "0")}
+            </span>
           </div>
-          <h3 className="mb-3.5 text-[1.55rem] font-black tracking-[-.3px] text-ink max-[769px]:text-[1.3rem]">{step.title}</h3>
-          <p className="mx-auto mb-9 max-w-[520px] leading-[1.8] text-slate-500 min-[560px]:min-h-[5.4em]">{step.text}</p>
+
+          {/* Right: content */}
+          <div className="relative flex flex-col justify-center px-6 py-8 min-[769px]:px-10 min-[769px]:py-10">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-4 right-6 text-[5.5rem] leading-none font-black text-slate-100 select-none max-[769px]:text-[4rem]"
+            >
+              {String(active + 1).padStart(2, "0")}
+            </span>
+            <div className="relative mb-6 grid size-[60px] place-items-center rounded-2xl bg-linear-135 from-brand to-brand-bright text-white shadow-[0_10px_28px_#d2042d33] [&_svg]:block">
+              <Icon name={step.icon} size={26} strokeWidth={2.2} />
+            </div>
+            <span className="relative mb-3 h-[3px] w-10 rounded-full bg-brand" />
+            <h3 className="relative mb-3.5 text-[1.55rem] leading-tight font-black tracking-[-.3px] text-ink max-[769px]:text-[1.3rem]">
+              {step.title}
+            </h3>
+            <p className="relative leading-[1.8] text-slate-600">{step.text}</p>
+          </div>
         </div>
       </div>
     </section>
