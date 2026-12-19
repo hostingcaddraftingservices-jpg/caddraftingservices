@@ -5,40 +5,44 @@
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-heading: "Fira Sans", system-ui, -apple-system, sans-serif;
 
-  --color-brand: #90000a;
-  --color-brand-dark: #5c0006;
-  --color-brand-bright: #b8000d;
-  --color-coral: #90000a;
-  --color-ink: #120809;
+  /* Homepage theme: crimson red + slate/navy + clean white */
+  --color-brand: #d2042d;
+  --color-brand-dark: #a80324;
+  --color-brand-bright: #e20613;
+  --color-coral: #de424a;
+  --color-ink: #0f172a;
 
   /* Section palette, alternating down the page:
-     Section 1  #FAF7F2  Warm Alabaster   (bg-cream / page default)
-     Section 2  #EFEAE1  Limestone Cream  (bg-blush or bg-mist)
-     Section 3  #FAF7F2  Warm Alabaster
-     Section 4  #EFEAE1  Limestone Cream
-     Section 5  #FAF7F2  Warm Alabaster
-     White stays for the navbar, cards and forms. Keep brand red for headings, buttons, and highlights. */
-  --color-alabaster: #faf7f2;
-  --color-limestone: #efeae1;
+     Section 1  #FFFFFF  White        (bg-cream / page default)
+     Section 2  #F1F5F9  Slate Mist   (bg-blush or bg-mist)
+     Section 3  #FFFFFF  White
+     Section 4  #F1F5F9  Slate Mist
+     Section 5  #FFFFFF  White
+     Cards and forms get a slate hairline + soft shadow so they still read on white.
+     Brand red for headings, buttons, and highlights. */
+  --color-alabaster: #ffffff;
+  --color-limestone: #f1f5f9;
 
-  --color-cream: #faf7f2;  /* Warm Alabaster: page + odd sections */
-  --color-blush: #efeae1;  /* Limestone Cream: even sections */
-  --color-mist: #efeae1;   /* Limestone Cream: even (technology) sections */
+  --color-cream: #ffffff;  /* White: page + odd sections */
+  --color-blush: #f1f5f9;  /* Slate Mist: even sections */
+  --color-mist: #f1f5f9;   /* Slate Mist: even (technology) sections */
   --color-white: #ffffff;
-  --color-night: #383838;
-  --color-muted: #666666;
-  --color-line: #e3ddd2;   /* warm hairline that reads on both section colors */
+  --color-night: #1e293b;
+  --color-deep: #060913;   /* darkest navy, as in the homepage standards section */
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;   /* slate hairline that reads on both section colors */
 
-  /* Neutral greys, warmed to sit with the alabaster/limestone palette */
-  --color-slate-100: #efeae1;
-  --color-slate-200: #e3ddd2;
-  --color-slate-300: #d3ccc8;
-  --color-slate-400: #a39d9a;
-  --color-slate-500: #736e6c;
-  --color-slate-600: #5b5755;
-  --color-slate-700: #484544;
-  --color-slate-800: #383838;
-  --color-slate-900: #120809;
+  /* Slate greys, same as the homepage */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -81,12 +85,16 @@
   }
   body {
     background-color: var(--color-alabaster);
-    color: var(--color-ink);
+    color: #171717;
     /* clip (not hidden) keeps the sticky header working */
     overflow-x: clip;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: #d2042d1f;
+    color: var(--color-ink);
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -119,7 +127,7 @@ button, input, textarea, select, optgroup {
   font-family: var(--font-sans);
 }
 
-/* Home, header, and footer use the same soft palette as every other page (.site-original has no colors of its own). */
+/* Home, header, and footer use the same palette as every other page (.site-original has no colors of its own). */
 
 /* Centered page column used by the header AND every section, so their left and right
    edges line up on every screen: 1440px wide, 20px side space on mobile, 40px from 1024px. */
@@ -135,7 +143,7 @@ button, input, textarea, select, optgroup {
 
 /* Faint grid-paper background, e.g. grid-paper-[30px] */
 @utility grid-paper-* {
-  --grid-line: #38383808;
+  --grid-line: #0f172a0a;
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
@@ -147,7 +155,7 @@ button, input, textarea, select, optgroup {
   .rich {
     font-size: 1.125rem;
     line-height: 1.8;
-    color: var(--color-slate-700);
+    color: var(--color-slate-600);
     overflow-wrap: break-word;
   }
   .rich > * + * { margin-top: 1.25rem; }
@@ -163,6 +171,7 @@ button, input, textarea, select, optgroup {
   .rich h3 { font-size: 1.45rem; margin-top: 2.25rem; }
   .rich h4 { font-size: 1.2rem; margin-top: 1.75rem; }
   .rich a { color: var(--color-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .rich a:hover { color: var(--color-brand-dark); }
   .rich ul, .rich ol { padding-left: 1.5rem; }
   .rich ul { list-style: disc; }
   .rich ol { list-style: decimal; }
@@ -180,9 +189,9 @@ button, input, textarea, select, optgroup {
   }
   .rich img { border-radius: 1rem; height: auto; }
   .rich hr { border-top: 1px solid var(--color-line); margin-block: 2.5rem; }
-  .rich mark { padding: 0.1em 0.25em; border-radius: 0.25em; }
+  .rich mark { background: #d2042d14; color: var(--color-ink); padding: 0.1em 0.25em; border-radius: 0.25em; }
   .rich code { background: var(--color-limestone); border-radius: 0.3em; padding: 0.15em 0.4em; font-size: 0.9em; }
-  .rich pre { background: var(--color-night); color: #fff; border-radius: 1rem; padding: 1.25rem; overflow-x: auto; }
+  .rich pre { background: var(--color-ink); color: #fff; border-radius: 1rem; padding: 1.25rem; overflow-x: auto; }
   .rich pre code { background: none; padding: 0; }
   .rich table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; display: block; overflow-x: auto; }
   .rich th, .rich td { border: 1px solid var(--color-line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; min-width: 110px; }
@@ -196,31 +205,67 @@ button, input, textarea, select, optgroup {
    Put .stack-sections on <main>; its direct children are the sections. */
 .stack-sections {
   --stack-r: 28px;
+  /* the two light colours, used everywhere below */
+  --stack-odd: #ffffff;
+  --stack-even: #f1f5f9;
 }
 @media (min-width: 768px) {
   .stack-sections { --stack-r: 56px; }
 }
 
 /* Section backgrounds, forced in this order (they win over bg-* classes in the components):
-   Section 1  #FAF7F2  Warm Alabaster
-   Section 2  #EFEAE1  Limestone Cream
-   Section 3  #FAF7F2  Warm Alabaster
-   Section 4  #EFEAE1  Limestone Cream
-   Section 5  #FAF7F2  Warm Alabaster ... and so on.
+   Section 1  #FFFFFF  White
+   Section 2  #F1F5F9  Slate Mist
+   Section 3  #FFFFFF  White
+   Section 4  #F1F5F9  Slate Mist
+   Section 5  #FFFFFF  White ... and so on.
    To keep a section's own background (e.g. a dark hero), add data-keep-bg to its <section>. */
 .stack-sections > * {
   position: relative;
   /* colour that shows in the corners = the next section's colour */
-  --stack-next: #efeae1;
+  --stack-next: var(--stack-even);
 }
-.stack-sections > :nth-child(odd):not([data-keep-bg], [class~="bg-brand"], [class~="bg-slate-900"], [class~="bg-ink"], [class~="bg-night"]) {
-  background-color: #faf7f2 !important;
+.stack-sections > :nth-child(odd):not([data-keep-bg], [class~="bg-brand"], [class~="bg-slate-900"], [class~="bg-ink"], [class~="bg-night"], [class~="bg-deep"]) {
+  background-color: var(--stack-odd) !important;
 }
-.stack-sections > :nth-child(even):not([data-keep-bg], [class~="bg-brand"], [class~="bg-slate-900"], [class~="bg-ink"], [class~="bg-night"]) {
-  background-color: #efeae1 !important;
+.stack-sections > :nth-child(even):not([data-keep-bg], [class~="bg-brand"], [class~="bg-slate-900"], [class~="bg-ink"], [class~="bg-night"], [class~="bg-deep"]) {
+  background-color: var(--stack-even) !important;
 }
 .stack-sections > :nth-child(even) {
-  --stack-next: #faf7f2;
+  --stack-next: var(--stack-odd);
+}
+
+/* Cream removal: any old cream / limestone / stone colour still written straight into a
+   component (Tailwind arbitrary class like bg-[#efeae1], bg-stone-*, or an inline style)
+   is switched to the new slate palette, so no cream shows anywhere on the site. */
+[class*="bg-[#faf7f2]" i],
+[class*="bg-[#fffaf5]" i],
+[class*="bg-[#fdfbf7]" i],
+[class*="bg-stone-50"],
+[class*="bg-amber-50"],
+[class*="bg-orange-50"],
+[style*="#faf7f2" i],
+[style*="250, 247, 242"],
+[style*="250,247,242"] {
+  background-color: #ffffff !important;
+}
+[class*="bg-[#efeae1]" i],
+[class*="bg-[#ece9e2]" i],
+[class*="bg-[#e3ddd2]" i],
+[class*="bg-[#f5f1ea]" i],
+[class*="bg-[#f3efe8]" i],
+[class*="bg-stone-100"],
+[class*="bg-stone-200"],
+[class*="bg-neutral-100"],
+[class*="bg-neutral-200"],
+[style*="#efeae1" i],
+[style*="239, 234, 225"],
+[style*="239,234,225"] {
+  background-color: #f1f5f9 !important;
+}
+[class*="border-[#e3ddd2]" i],
+[class*="border-stone-"] {
+  border-color: #e2e8f0 !important;
 }
 
 /* No lines between sections, and no top/bottom fades, so each section is one flat colour
@@ -251,45 +296,50 @@ button, input, textarea, select, optgroup {
 }
 .stack-sections > *::before {
   left: 0;
-  background: radial-gradient(circle at 100% 0, transparent calc(var(--stack-r) - 0.5px), var(--stack-next) var(--stack-r));
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--stack-r) - 0.75px), var(--stack-next) var(--stack-r));
 }
 .stack-sections > *::after {
   right: 0;
-  background: radial-gradient(circle at 0 0, transparent calc(var(--stack-r) - 0.5px), var(--stack-next) var(--stack-r));
+  background: radial-gradient(circle at 0 0, transparent calc(var(--stack-r) - 0.75px), var(--stack-next) var(--stack-r));
 }
 
 /* Footer continues the pattern, so it is always the other colour from the last section.
    If your footer is not right after <main>, add the class stack-footer to it. */
 .stack-sections:has(> :last-child:nth-child(odd)) + footer,
 body:has(.stack-sections > :last-child:nth-child(odd)) .stack-footer {
-  background-color: #efeae1 !important;
+  background-color: #f1f5f9 !important;
 }
 .stack-sections:has(> :last-child:nth-child(even)) + footer,
 body:has(.stack-sections > :last-child:nth-child(even)) .stack-footer {
-  background-color: #faf7f2 !important;
+  background-color: #ffffff !important;
 }
 
 
 /* Red and dark sections keep their own colour. The section just before one paints
    that colour into its curved corners. Detected automatically from the section's
-   classes (bg-brand, bg-slate-900, bg-ink, bg-night), from a full-width first child
-   with those classes, or from data-keep-bg="ink" | "night" | "brand". */
+   classes (bg-brand, bg-slate-900, bg-ink, bg-night, bg-deep), from a full-width first child
+   with those classes, or from data-keep-bg="ink" | "night" | "deep" | "brand". */
 .stack-sections > :has(+ [data-keep-bg]),
 .stack-sections > :has(+ [class~="bg-slate-900"]),
 .stack-sections > :has(+ [class~="bg-ink"]),
 .stack-sections > :has(+ * > [class~="bg-slate-900"]:first-child),
 .stack-sections > :has(+ * > [class~="bg-ink"]:first-child) {
-  --stack-next: #120809;
+  --stack-next: #0f172a;
 }
 .stack-sections > :has(+ [data-keep-bg="night"]),
 .stack-sections > :has(+ [class~="bg-night"]),
 .stack-sections > :has(+ * > [class~="bg-night"]:first-child) {
-  --stack-next: #383838;
+  --stack-next: #1e293b;
+}
+.stack-sections > :has(+ [data-keep-bg="deep"]),
+.stack-sections > :has(+ [class~="bg-deep"]),
+.stack-sections > :has(+ * > [class~="bg-deep"]:first-child) {
+  --stack-next: #060913;
 }
 .stack-sections > :has(+ [data-keep-bg="brand"]),
 .stack-sections > :has(+ [class~="bg-brand"]),
 .stack-sections > :has(+ * > [class~="bg-brand"]:first-child) {
-  --stack-next: #90000a;
+  --stack-next: #d2042d;
 }
 
 /* Light sections with a gradient class (e.g. a "tint" gradient) show the flat pattern colour instead,
@@ -323,12 +373,11 @@ body:has(.stack-sections > :last-child:nth-child(even)) .stack-footer {
 .stack-sections button[type="submit"],
 .stack-sections :is(a, button)[class*="bg-brand"]:not([class*="rounded"]) {
   border-radius: 9999px;
-  box-shadow: 0 12px 26px -12px #90000a99;
+  box-shadow: 0 12px 26px -12px #d2042d80;
   transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
 }
 .stack-sections button[type="submit"]:hover,
 .stack-sections :is(a, button)[class*="bg-brand"]:not([class*="rounded"]):hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 34px -14px #90000aaa;
+  box-shadow: 0 18px 34px -14px #d2042d99;
 }
-
