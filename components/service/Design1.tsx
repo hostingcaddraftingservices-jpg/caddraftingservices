@@ -35,9 +35,9 @@ export default function Design1({ service, c, home, site, trail, posts }: Servic
         </section>
       )}
       {/* Full-width section so the banner gets its own curve */}
-      <section className="py-20 lg:py-28">
+      {/* <section className="py-20 lg:py-28">
         <div className="wrap"><Banner banner={c.banner} phone={site.phone} /></div>
-      </section>
+      </section> */}
       <Detail detail={c.detail} />
       <div data-keep-bg="ink"><DarkBenefits benefits={c.benefits} /></div>
       <StepsWithImage process={c.process} columns={5} />

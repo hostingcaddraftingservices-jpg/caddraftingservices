@@ -5,7 +5,7 @@ import Faq from "@/components/service/exact/Faq";
 import QuoteForm from "@/components/service/exact/QuoteForm";
 import ServiceTabs from "@/components/service/exact/ServiceTabs";
 import BlogSlider from "@/components/service/exact/BlogSlider";
-import {
+ import {
   Bar,
   body16,
   body17,
@@ -28,6 +28,7 @@ import {
 } from "@/components/service/exact/ui";
 import type { ServiceData } from "@/components/service/parts";
 import { telHref } from "@/lib/ui";
+import TestimonialSlider from "./TestimonialSlider";
 
 type C = ServiceData["c"];
 /** Same page column as the header (see the wrap utility in globals.css),
@@ -434,25 +435,41 @@ export function LogoWall({
 }
 
 /* ------------------------------- Text and pictures ------------------------------- */
-
 export const Intro = ({
   intro,
   wide = false,
+  phone,
 }: {
   intro: C["intro"];
   wide?: boolean;
+  phone?: string;
 }) =>
   intro.title && (
-    <section className="py-14 lg:py-[88px]">
-      <div className={box}>
-        <SectionHead title={intro.title} />
-        <div className="mt-10 grid items-center gap-9 lg:mt-14 lg:grid-cols-[502.3fr_593.7fr] lg:gap-14">
+    <section data-align="left" className="py-14 lg:py-[88px]">
+      <div
+        className={`${box} grid items-center gap-9 lg:grid-cols-[minmax(0,502fr)_minmax(0,594fr)] lg:gap-16`}
+      >
+        {/* Left: image */}
+        <div className="relative w-full min-w-0 overflow-hidden rounded-[20px]">
           <Picture
             src={intro.image}
-            className={`${wide ? "aspect-[502/289]" : "aspect-4/3"} rounded-[20px] ${shadow}`}
+            className={`${wide ? "aspect-[502/289]" : "aspect-4/3"} w-full rounded-[20px] ${shadow}`}
           />
-          <div className={body16}>
+        </div>
+
+        {/* Right: content */}
+        <div className="min-w-0 text-left">
+          <Label>Overview</Label>
+          <h2 className={`mt-3.5 ${h38} text-left!`}>{intro.title}</h2>
+          <Bar className="mt-4" />
+          <div className={`mt-6 ${body16} [&>p+p]:mt-4 [&_p]:mb-0!`}>
             <Paragraphs text={intro.text} />
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="#contact" tone="red" arrow>
+              Get a Quote
+            </Button>
+            {phone && <CallButton phone={phone} tone="light" icon="phoneSolid" />}
           </div>
         </div>
       </div>
@@ -718,25 +735,38 @@ export const IconCards = ({
       <div className={box}>
         <SectionHead textClass="text-[16px]/[28.8px] text-slate-600" label={o.label} title={o.title} text={o.text} />
         <ul
-          className={`mt-10 grid lg:mt-14 gap-[18px] md:grid-cols-2 ${o.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+          className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 xl:grid-cols-4"
         >
-          {o.items.map((item) => {
+          {o.items.map((item, n) => {
             const inside = (
               <>
-                <span className="flex size-12 items-center justify-center rounded-[10px] bg-blush text-brand-dark transition-colors group-hover:bg-brand group-hover:text-white">
-                  <Icon name={item.icon} size={20} />
-                </span>
-                <h3
-                  className={`${semi} mt-4 text-[17px]/[23.4px] font-bold text-slate-900`}
+                {/* Large faint number in the top-right corner, turns red on hover */}
+                <span
+                  aria-hidden
+                  className={`${semi} pointer-events-none absolute top-5 right-6 text-[60px]/[1] font-extrabold text-slate-900/[.05] transition-colors duration-500 group-hover:text-brand/15 lg:top-6 lg:right-7 lg:text-[64px]`}
                 >
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-[14px]/[23.1px] whitespace-pre-line text-slate-600">
-                  {item.text}
-                </p>
+                  {String(n + 1).padStart(2, "0")}
+                </span>
+                {/* Large icon at the top */}
+                <span className="relative flex size-[72px] shrink-0 items-center justify-center rounded-[18px] bg-blush text-brand-dark transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+                  <Icon name={item.icon} size={34} />
+                </span>
+                {/* Title and text sit at the bottom of the square */}
+                <div className="relative mt-auto pt-5">
+                  <h3
+                    className={`${semi} text-[20px]/[1.25] font-bold text-slate-900 lg:text-[19px]/[1.3]`}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-[15px]/[1.6] whitespace-pre-line text-slate-600 lg:text-[14.5px]/[1.6]">
+                    {item.text}
+                  </p>
+                </div>
               </>
             );
-            const style = `group block h-full ${card} px-6 py-[26px]`;
+            /* Square card: as tall as it is wide (it grows taller only if the text needs more room) */
+            /* Square card. No overflow-hidden here: with it, long text would be cut off instead of the card growing. */
+            const style = `group relative flex aspect-square h-full flex-col ${card} p-7`;
             return (
               <li key={item.title}>
                 {item.href ? (
@@ -1836,31 +1866,95 @@ export const IndustrySplit = ({
 /* ------------------------------- Proof ------------------------------- */
 
 type Reviews = { title: string; reviews: ServiceData["home"]["testimonials"] };
+type Review = ServiceData["home"]["testimonials"][number];
 
+const initials = (name: string) =>
+  name
+    .replace(/[^\p{L}\s]/gu, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+/** "Principal Architect, USA" becomes ["Principal Architect", "USA"]. */
+const splitRole = (role: string): [string, string] => {
+  const i = role.lastIndexOf(",");
+  return i < 0 ? [role, ""] : [role.slice(0, i).trim(), role.slice(i + 1).trim()];
+};
+
+/** Initials, name, job and a country chip. Same heading font as the rest of the page. */
+const Reviewer = ({ r, light = false }: { r: Review; light?: boolean }) => {
+  const [job, place] = splitRole(r.role);
+  return (
+    <div className="flex items-center gap-3.5">
+      <span
+        aria-hidden
+        className={`${semi} flex size-12 shrink-0 items-center justify-center rounded-full text-[15px] font-extrabold ${
+          light ? "bg-brand text-white" : "bg-blush text-brand-dark"
+        }`}
+      >
+        {initials(r.name)}
+      </span>
+      <div className="min-w-0">
+        <p className={`${semi} text-[16px]/[22px] font-bold ${light ? "text-white" : "text-slate-900"}`}>
+          {r.name}
+        </p>
+        <p className={`text-[13px]/[20px] font-semibold ${light ? "text-white/65" : "text-slate-600"}`}>{job}</p>
+      </div>
+      {place && (
+        <span
+          className={`ml-auto shrink-0 rounded-full border px-3 py-1.5 text-[11px]/[1] font-bold tracking-[1.5px] uppercase ${
+            light ? "border-white/20 text-white/85" : "border-brand/25 bg-brand/5 text-brand-dark"
+          }`}
+        >
+          {place}
+        </span>
+      )}
+    </div>
+  );
+};
+
+/** Client reviews in a slider: every review gets the same card. */
 export const ReviewCards = ({ title, reviews }: Reviews) =>
   title &&
   reviews.length > 0 && (
     <section className={`${tint} py-14 lg:pt-20 lg:pb-[88px]`}>
       <div className={box}>
-        <SectionHead title={title} />
-        <ul className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-3">
-          {reviews.slice(0, 3).map((r) => (
-            <li
-              key={r.name}
-              className={`${card} px-7 pt-[30px] pb-7`}
-            >
-              <blockquote className="text-[16px]/[26px] text-slate-900 lg:text-[17px]/[27.2px]">
-                {r.quote}
-              </blockquote>
-              <p className="mt-5 text-[15px]/[22.5px] font-bold text-slate-900">
-                {r.name}
-              </p>
-              <p className="text-[13px]/[13px] font-semibold text-brand-dark">
-                {r.role}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <SectionHead label="Testimonials" title={title} />
+        <div className="mt-10 lg:mt-14">
+          <TestimonialSlider>
+            {reviews.map((r, i) => (
+              <figure
+                key={`${r.name}-${i}`}
+                className={`${card} group relative flex w-full flex-col overflow-hidden px-7 pt-8 pb-7 lg:px-8`}
+              >
+                {/* Red line that slides down the left edge on hover */}
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-brand transition-transform duration-500 ease-out-expo group-hover:scale-y-100"
+                />
+                {/* Large faint quote mark in the corner */}
+                <span
+                  aria-hidden
+                  className={`${semi} pointer-events-none absolute -top-5 right-5 text-[150px]/[1] font-extrabold text-brand/[.06]`}
+                >
+                  &rdquo;
+                </span>
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-brand text-white shadow-[0_10px_22px_-10px_#c90428]">
+                  <Icon name="quote" size={20} className="rotate-180" />
+                </span>
+                <blockquote className="mt-6 mb-7 text-[16px]/[27.2px] text-slate-700 lg:text-[17px]/[28.9px]">
+                  &ldquo;{r.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-auto border-t border-line pt-6">
+                  <Reviewer r={r} />
+                </figcaption>
+              </figure>
+            ))}
+          </TestimonialSlider>
+        </div>
       </div>
     </section>
   );
@@ -2004,44 +2098,50 @@ export const TintedProjects = ({
 
 type Posts = { articles: C["articles"]; posts: ServiceData["posts"] };
 
-/** Dark blog card: picture on top with a "Blog" tab cut into its bottom-left corner,
- *  title and excerpt, then a footer row with a white "Read More" pill. */
+/** Light blog card to match the site theme: picture on top with a white "Blog" tab cut
+ *  into its bottom-left corner, title and excerpt, then a footer row with a red "Read More" pill. */
 const notch =
-  "pointer-events-none absolute size-[22px] bg-[radial-gradient(circle_at_100%_0,transparent_21.5px,#120809_22px)]";
+  "pointer-events-none absolute size-[22px] bg-[radial-gradient(circle_at_100%_0,transparent_21.5px,#ffffff_22px)]";
 const BlogCard = ({ post }: { post: ServiceData["posts"][number] }) => (
   <Link
     href={`/blogs/${post.slug}`}
-    className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-ink text-white shadow-[0_24px_50px_-26px_#12080999] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_34px_60px_-26px_#90000a99]"
+    className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white text-slate-900 shadow-[0_18px_40px_-28px_rgba(15,23,42,.35)] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-[0_30px_60px_-28px_#d2042d59]"
   >
     <div className="relative">
-      <div className="overflow-hidden">
+      {/* The cover images are wide (about 1200 x 630) with text near their edges, so the
+          frame uses the same shape and the whole picture is shown: nothing is cut off. */}
+      <div className="overflow-hidden bg-slate-100">
         <Picture
           src={post.cover}
           sizes="(max-width: 640px) 100vw, 420px"
-          className="aspect-[16/10] transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]"
+          className="aspect-[1200/630] [&_img]:object-contain!"
         />
       </div>
 
       {/* Arrow button in the top-right corner */}
-      <span className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-white text-[18px] font-bold text-ink shadow-lg transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
+      <span className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-[15px] font-bold text-slate-900 shadow-lg transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
         ↗
       </span>
 
       {/* "Blog" tab cut into the picture, with curved inner corners */}
-      <span className="absolute bottom-0 left-0 rounded-tr-[22px] bg-ink px-6 pt-3.5 pb-3 text-[11px]/[1] font-bold tracking-[2.5px] text-white uppercase">
+      <span className="absolute bottom-0 left-0 rounded-tr-[22px] bg-white px-6 pt-3.5 pb-3 text-[11px]/[1] font-bold tracking-[2.5px] text-brand uppercase">
         Blog
         <span aria-hidden className={`${notch} bottom-0 left-full`} />
         <span aria-hidden className={`${notch} bottom-full left-0`} />
       </span>
     </div>
 
-    <div className="flex grow flex-col px-7 pt-6 pb-7">
-      <h3 className={`${semi} line-clamp-2 text-[20px]/[1.3] font-bold tracking-[-.3px]`}>{post.title}</h3>
-      <p className="mt-3 line-clamp-3 text-[15px]/[1.65] text-white/65">{post.excerpt}</p>
-      <div className="mt-auto pt-6">
-        <div className="flex items-center justify-between gap-3 border-t border-white/12 pt-5">
-          <span className="text-[14px]/[1.2] font-semibold text-white/90">Read the article</span>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px]/[1] font-semibold text-ink transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+    <div className="flex grow flex-col px-7 pt-5 pb-7">
+      <h3
+        className={`${semi} line-clamp-2 text-[20px]/[1.3] font-bold tracking-[-.3px] text-slate-900 transition-colors duration-300 group-hover:text-brand`}
+      >
+        {post.title}
+      </h3>
+      <p className="mt-3 line-clamp-3 text-[15px]/[1.65] text-slate-600">{post.excerpt}</p>
+      <div className="relative mt-auto pt-5">
+        <div className="flex items-center justify-between gap-3 border-t border-line pt-5">
+          <span className="text-[14px]/[1.2] font-semibold text-slate-700">Read the article</span>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[14px]/[1] font-semibold text-white shadow-[0_10px_22px_-12px_#d2042d] transition-colors duration-300 group-hover:bg-brand-dark">
             Read More <span aria-hidden>↗</span>
           </span>
         </div>
@@ -2148,38 +2248,34 @@ export const OverlapPosts = ({
 
 /* ------------------------------- Regions, questions, contact ------------------------------- */
 
+/** Country photos from Unsplash (free to use, credit not required).
+ *  The page link of each photo is in the comment beside it.
+ *  To use your own photo instead, put it in /public/images/countries/ and
+ *  replace the link with its path, such as "/images/countries/usa.jpg".
+ *  A card with an empty `image` shows a dark panel with the country code. */
+const unsplash = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=1125&q=80`;
+
 const countries = [
-  { code: "US", name: "USA", note: "United States", region: "North America" },
-  { code: "UK", name: "UK", note: "United Kingdom", region: "Europe" },
-  {
-    code: "AU",
-    name: "Australia",
-    note: "Sydney, Melbourne & more",
-    region: "Asia Pacific",
-  },
-  {
-    code: "CA",
-    name: "Canada",
-    note: "Toronto, Vancouver & more",
-    region: "North America",
-  },
-  { code: "SA", name: "KSA", note: "Saudi Arabia", region: "Middle East" },
-  { code: "AE", name: "UAE", note: "Including Dubai", region: "Middle East" },
-  {
-    code: "MY",
-    name: "Malaysia",
-    note: "Kuala Lumpur & more",
-    region: "Asia Pacific",
-  },
-  {
-    code: "NL",
-    name: "Netherlands",
-    note: "Amsterdam, Rotterdam & more",
-    region: "Europe",
-  },
+  // unsplash.com/photos/empire-state-building-new-york-at-night-fT6-YkB0nfg
+  { code: "US", name: "USA", note: "United States", region: "North America", image: unsplash("1541336032412-2048a678540d"), alt: "New York skyline with the Empire State Building at sunset" },
+  // unsplash.com/photos/big-ben-london-iXqTqC-f6jI
+  { code: "UK", name: "UK", note: "United Kingdom", region: "Europe", image: unsplash("1486299267070-83823f5448dd"), alt: "Big Ben and the Houses of Parliament in London" },
+  // unsplash.com/photos/sydney-opera-house-near-body-of-water-during-daytime-JmuyB_LibRo
+  { code: "AU", name: "Australia", note: "Sydney, Melbourne & more", region: "Asia Pacific", image: unsplash("1624138784614-87fd1b6528f8"), alt: "Sydney Opera House and Harbour Bridge" },
+  // unsplash.com/photos/cn-tower-skyline-in-toronto-qlKaN7eqay8
+  { code: "CA", name: "Canada", note: "Toronto, Vancouver & more", region: "North America", image: unsplash("1517935706615-2717063c2225"), alt: "Toronto skyline and the CN Tower at golden hour" },
+  // unsplash.com/photos/kingdom-centre-skyscraper-in-riyadh-_UxsPARhtOg
+  { code: "SA", name: "KSA", note: "Saudi Arabia", region: "Middle East", image: unsplash("1694018359679-49465b4c0d61"), alt: "Kingdom Centre tower in Riyadh at sunset" },
+  // unsplash.com/photos/burj-khalifa-and-highway-in-dubai-Fr6zexbmjmc
+  { code: "AE", name: "UAE", note: "Including Dubai", region: "Middle East", image: unsplash("1512453979798-5ea266f8880c"), alt: "Dubai skyline with the Burj Khalifa" },
+  // unsplash.com/photos/petronas-towers-skyline-in-kuala-lumpur--9B08uduMyY
+  { code: "MY", name: "Malaysia", note: "Kuala Lumpur & more", region: "Asia Pacific", image: unsplash("1596422846543-75c6fc197f07"), alt: "Petronas Towers in Kuala Lumpur at dusk" },
+  // unsplash.com/photos/boats-on-canal-in-amsterdam-QRtym77B6xk
+  { code: "NL", name: "Netherlands", note: "Amsterdam, Rotterdam & more", region: "Europe", image: unsplash("1534351590666-13e3e96b5017"), alt: "Canal lined with trees and boats in Amsterdam" },
 ];
 
-/** Countries we serve: centered title and text, country cards in rows below. */
+/** Countries we serve: centered title and text, photo cards below. */
 export const Regions = ({
   coverage: c,
 }: {
@@ -2190,53 +2286,59 @@ export const Regions = ({
   c.title && (
     <section className="py-14 lg:py-[104px]">
       <div className={box}>
-        <SectionHead titleClass={h40} title={c.title}>
+        <SectionHead label="Global Markets" titleClass={h40} title={c.title}>
           <Rich html={c.html} className={`mt-5 ${body17} [&_ol]:hidden [&_ul]:hidden`} />
         </SectionHead>
-        {/* Country cards in rows across the full width */}
-          <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-            {countries.map((k) => (
-              <li
-                key={k.code}
-                className="group relative flex flex-col overflow-hidden rounded-[20px] border border-line bg-white transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_20px_40px_-20px_#90000a55]"
-              >
-                {/* Top: code badge and name */}
-                <div className="relative grow p-5">
-                  <span
-                    aria-hidden
-                    className={`${semi} pointer-events-none absolute -right-2 -bottom-4 text-[78px]/[1] font-extrabold tracking-[-3px] text-slate-900/[.04] transition-colors duration-500 group-hover:text-brand/[.08]`}
-                  >
-                    {k.code}
-                  </span>
-                  <div className="relative flex items-center gap-4">
-                    <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-limestone text-[17px] font-extrabold tracking-[.5px] text-brand transition-all duration-500 group-hover:bg-brand group-hover:text-white">
-                      {k.code}
-                    </span>
-                    <div className="min-w-0">
-                      <h3
-                        className={`${semi} text-[18px]/[1.2] font-extrabold text-slate-900`}
-                      >
-                        {k.name}
-                      </h3>
-                      <p className="mt-1 truncate text-[14px]/[1.4] text-slate-600">
-                        {k.note}
-                      </p>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Bottom: separate horizontal band with the region */}
-                <div className="flex items-center justify-between gap-3 border-t border-line bg-limestone/70 px-5 py-3 transition-colors duration-500 group-hover:bg-brand">
-                  <span className="text-[11px]/[1] font-bold tracking-[1.5px] text-slate-600 uppercase transition-colors duration-500 group-hover:text-white">
-                    {k.region}
-                  </span>
-                  <span className="text-[15px]/[1] font-bold text-brand transition-all duration-500 group-hover:translate-x-1 group-hover:text-white">
-                    →
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          {countries.map((k) => (
+            <li
+              key={k.code}
+              className="group relative isolate aspect-[4/3] overflow-hidden rounded-[22px] bg-linear-to-br from-[#2a2526] to-ink shadow-[0_24px_50px_-28px_rgba(18,8,9,.6)] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_34px_60px_-26px_#90000a99] sm:aspect-[4/5]"
+            >
+              {/* Shown when the photo is missing */}
+              <span
+                aria-hidden
+                className={`${semi} absolute inset-0 -z-30 flex items-center justify-center text-[120px]/[1] font-extrabold tracking-[-4px] text-white/[.06]`}
+              >
+                {k.code}
+              </span>
+              {k.image && (
+              <Image
+                src={k.image}
+                alt={k.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                className="-z-20 object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-110"
+              />
+              )}
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/40 to-ink/5 transition-colors duration-500 group-hover:via-[#90000a]/35"
+              />
+
+              {/* Top: code and region */}
+              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-5">
+                <span className="rounded-full bg-white px-3 py-1.5 text-[12px]/[1] font-extrabold tracking-[1px] text-brand">
+                  {k.code}
+                </span>
+                <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px]/[1] font-bold tracking-[1.5px] text-white uppercase backdrop-blur-sm">
+                  {k.region}
+                </span>
+              </div>
+
+              {/* Bottom: name, cities, and a red line that grows on hover */}
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <span
+                  aria-hidden
+                  className="mb-4 block h-[3px] w-10 bg-brand transition-all duration-500 ease-out-expo group-hover:w-20"
+                />
+                <h3 className={`${semi} text-[26px]/[1.1] font-extrabold`}>{k.name}</h3>
+                <p className="mt-2 text-[14px]/[1.5] text-white/75">{k.note}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
 
         {c.endHtml && (
           <Rich

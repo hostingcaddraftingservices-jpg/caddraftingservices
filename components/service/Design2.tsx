@@ -104,7 +104,7 @@ export default function Design2({ service, c, home, site, trail, posts }: Servic
           </div>
         </section>
       )}
-      <div className="wrap pb-20 lg:pb-28"><Banner banner={c.banner} phone={site.phone} gradient /></div>
+      {/* <div className="wrap pb-20 lg:pb-28"><Banner banner={c.banner} phone={site.phone} gradient /></div> */}
 
       {c.benefits.items.length > 0 && (
         <section className={`${sectionPad} bg-blush`}>

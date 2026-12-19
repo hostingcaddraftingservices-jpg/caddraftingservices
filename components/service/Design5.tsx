@@ -10,14 +10,14 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
       <LogoWall clients={c.clients} tools={home.tools} />
       <Intro intro={c.intro} />
       <IconCards offerings={c.offerings} phone={site.phone} />
-      <Banner banner={c.banner} phone={site.phone} />
-      <LongText detail={c.detail} />
-      <PictureText second={c.second} />
+      {/* <Banner banner={c.banner} phone={site.phone} /> */}
+      {/* <LongText detail={c.detail} /> */}
+      {/* <PictureText second={c.second} /> */}
       <Steps process={c.process} />
       <Detailing detailing={c.detailing} />
-      <Banner banner={c.banner} phone={site.phone} />
-      <Pair pair={c.pair} />
-      <IndustryCards industries={c.industries} />
+      {/* <Banner banner={c.banner} phone={site.phone} /> */}
+      {/* <Pair pair={c.pair} /> */}
+      {/* <IndustryCards industries={c.industries} /> */}
       <Projects projects={c.projects} />
       <ReviewCards title={c.reviews.title} reviews={home.testimonials} />
       <Regions coverage={c.coverage} regions={home.regions} small />

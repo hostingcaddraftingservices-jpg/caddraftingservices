@@ -14,7 +14,7 @@ export default function Design7({ service, c, home, site, trail, posts }: Servic
       <PictureText second={c.second} />
       <Steps process={c.process} />
       <Detailing detailing={c.detailing} />
-      <Banner banner={c.banner} phone={site.phone} narrow />
+      {/* <Banner banner={c.banner} phone={site.phone} narrow /> */}
       <Pair pair={c.pair} />
       <IndustryCards industries={c.industries} />
       <Projects projects={c.projects} />

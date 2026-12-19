@@ -28,7 +28,7 @@ export default function Design3({ service, c, home, site, trail, posts }: Servic
             <h2 className={sectionTitle}>{c.offerings.title}</h2>
             <p className={`mt-5 max-w-[62ch] text-slate-600 ${lead}`}>{c.offerings.text}</p>
             <IconCards items={c.offerings.items} />
-            <div className="mt-5"><Banner banner={c.banner} phone={site.phone} /></div>
+            {/* <div className="mt-5"><Banner banner={c.banner} phone={site.phone} /></div> */}
           </div>
         </section>
       )}
