@@ -751,8 +751,8 @@ export const IconCards = ({
                 <span className="relative flex size-[72px] shrink-0 items-center justify-center rounded-[18px] bg-blush text-brand-dark transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
                   <Icon name={item.icon} size={34} />
                 </span>
-                {/* Title and text sit at the bottom of the square */}
-                <div className="relative mt-auto pt-5">
+                {/* Title and text below the icon */}
+                <div className="relative mt-6">
                   <h3
                     className={`${semi} text-[20px]/[1.25] font-bold text-slate-900 lg:text-[19px]/[1.3]`}
                   >
@@ -764,20 +764,19 @@ export const IconCards = ({
                 </div>
               </>
             );
-            /* Square card: as tall as it is wide (it grows taller only if the text needs more room) */
-            /* Square card. No overflow-hidden here: with it, long text would be cut off instead of the card growing. */
-            const style = `group relative flex aspect-square h-full flex-col ${card} p-7`;
+            /* Card grows with its text, so nothing spills out. Cards in one row share the same height. */
+            const style = `group relative flex min-h-[300px] flex-col overflow-hidden ${card} p-7`;
             return (
-              <li key={item.title}>
+              <li key={item.title} className="flex">
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className={`${style} transition-colors hover:border-brand/50`}
+                    className={`${style} w-full transition-colors hover:border-brand/50`}
                   >
                     {inside}
                   </Link>
                 ) : (
-                  <div className={style}>{inside}</div>
+                  <div className={`${style} w-full`}>{inside}</div>
                 )}
               </li>
             );
