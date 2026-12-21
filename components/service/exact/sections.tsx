@@ -5,7 +5,7 @@ import Faq from "@/components/service/exact/Faq";
 import QuoteForm from "@/components/service/exact/QuoteForm";
 import ServiceTabs from "@/components/service/exact/ServiceTabs";
 import BlogSlider from "@/components/service/exact/BlogSlider";
- import {
+import {
   Bar,
   body16,
   body17,
@@ -69,10 +69,16 @@ const SectionHead = ({
         {label}
       </Label>
     )}
-    <h2 className={`${label ? "mt-3.5" : ""} ${titleClass} ${light ? "text-white!" : ""}`}>{title}</h2>
+    <h2
+      className={`${label ? "mt-3.5" : ""} ${titleClass} ${light ? "text-white!" : ""}`}
+    >
+      {title}
+    </h2>
     {bar && <Bar className="mx-auto mt-4" />}
     {text && (
-      <div className={`mt-5 whitespace-pre-line ${textClass} ${light ? "text-white/80!" : ""} [&>p+p]:mt-3 [&_p]:mb-0!`}>
+      <div
+        className={`mt-5 whitespace-pre-line ${textClass} ${light ? "text-white/80!" : ""} [&>p+p]:mt-3 [&_p]:mb-0!`}
+      >
         <Paragraphs text={text} />
       </div>
     )}
@@ -166,7 +172,7 @@ export const HeroWide = ({
     className={`text-[#0f1423] pt-10 pb-14 lg:pt-16 ${hero.inputs.length ? "lg:pb-20" : "lg:pb-[86px]"}`}
   >
     <div
-      className={`${box} grid items-center gap-10 lg:grid-cols-[621.5fr_474.5fr] lg:gap-14`}
+      className={`${box} grid items-center gap-10 lg:grid-cols-[621.5fr_474.5fr] lg:gap-x-14 lg:gap-y-12`}
     >
       <div>
         <div className="[&_*]:text-[#4a5568]!">
@@ -196,21 +202,38 @@ export const HeroWide = ({
             )}
           </div>
         </div>
-        {hero.inputs.length > 0 && (
-          <div className="mt-[30px] [&_*]:text-[#0f1423]! [&_svg]:text-[#e0142b]! [&_svg_*]:text-[#e0142b]!">
-            <Inputs hero={hero} />
-          </div>
-        )}
       </div>
+
       <Picture
         src={hero.image}
         priority
         className={`${wide ? "aspect-[474/274]" : "aspect-4/3"} rounded-[18px] border border-[#0f1423]/10 shadow-[0_24px_60px_rgba(15,20,35,.18)]`}
       />
+
+      {/* Project files: full width, one line on desktop, tick on the left */}
+      {hero.inputs.length > 0 && (
+        <div className="lg:col-span-2">
+          <p className="text-[13px]/[13px] font-bold tracking-[1.5px] text-[#0f1423] uppercase">
+            {hero.inputsLabel}
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2.5 lg:flex-nowrap">
+            {hero.inputs.map((i) => (
+              <li
+                key={i}
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#0f1423]/15 bg-white py-[6px] pr-4 pl-[6px] text-[14px]/[20px] font-medium whitespace-nowrap text-[#0f1423] shadow-[0_2px_10px_#1208090a] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_12px_24px_-14px_#90000a59]"
+              >
+                <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#e0142b]/10 text-[#e0142b] transition-colors duration-300 group-hover:bg-[#e0142b] group-hover:text-white">
+                  <Icon name="tick" size={10} strokeWidth={4} />
+                </span>
+                {i}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 );
-
 /** Hero of designs 6 and 9: check points and a framed image. */
 export const HeroPoints = ({
   hero,
@@ -372,27 +395,101 @@ export const Numbers = ({
 /** Software, file formats, or client logos. Without items, the software logos of the home page are shown. */
 /** Client logos, same as the live site (bimprous.com). */
 const staticLogos = [
-  { name: "Siemens", image: "https://www.bimprous.com/wp-content/uploads/2025/03/SIEMENS-01.jpg" },
-  { name: "Hilti", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Hilti-01.jpg" },
-  { name: "ARCAT", image: "https://www.bimprous.com/wp-content/uploads/2025/03/ARCAT_01.jpg" },
-  { name: "Hays Electrical Services", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Hays-Electrical-01.jpg" },
-  { name: "Gibson Plumbing", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Gibson-01.jpg" },
-  { name: "RISE", image: "https://www.bimprous.com/wp-content/uploads/2025/03/RISE-01.jpg" },
-  { name: "BEST Contracting Services", image: "https://www.bimprous.com/wp-content/uploads/2025/03/BEST_01.jpg" },
-  { name: "Birch Construction", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Birch_01.jpg" },
-  { name: "Construct, Inc", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Construct-inc-01.jpg" },
-  { name: "Stewart Plumbing", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Stewart-Plumbing-01.jpg" },
-  { name: "Orcus Global", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Orcus-Global-01.jpg" },
-  { name: "Continental Plumbing Services LLC", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Continental-Plumbing-01.jpg" },
-  { name: "Austin Air Services, LLC", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Austin-Air-01.jpg" },
-  { name: "Braun Air", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Braun-Air_01.jpg" },
-  { name: "Texas One Source", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Texas-One-Source-01.jpg" },
-  { name: "Tesla", image: "https://www.bimprous.com/wp-content/uploads/2026/08/Tesla-1.jpg" },
-  { name: "McShane Construction", image: "https://www.bimprous.com/wp-content/uploads/2026/10/McShane-Construction.jpeg" },
-  { name: "JMEG", image: "https://www.bimprous.com/wp-content/uploads/2026/10/JMEG-768x273.jpeg" },
-  { name: "Azteca-Omega Group", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Azteca.jpg" },
-  { name: "Onepointe Solutions", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Onepointe-Solutions.jpg" },
-  { name: "Scorpion's Contracting", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Scorpions.jpg" },
+  {
+    name: "Siemens",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/SIEMENS-01.jpg",
+  },
+  {
+    name: "Hilti",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/Hilti-01.jpg",
+  },
+  {
+    name: "ARCAT",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/ARCAT_01.jpg",
+  },
+  {
+    name: "Hays Electrical Services",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Hays-Electrical-01.jpg",
+  },
+  {
+    name: "Gibson Plumbing",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/Gibson-01.jpg",
+  },
+  {
+    name: "RISE",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/RISE-01.jpg",
+  },
+  {
+    name: "BEST Contracting Services",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/BEST_01.jpg",
+  },
+  {
+    name: "Birch Construction",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/Birch_01.jpg",
+  },
+  {
+    name: "Construct, Inc",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Construct-inc-01.jpg",
+  },
+  {
+    name: "Stewart Plumbing",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Stewart-Plumbing-01.jpg",
+  },
+  {
+    name: "Orcus Global",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Orcus-Global-01.jpg",
+  },
+  {
+    name: "Continental Plumbing Services LLC",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Continental-Plumbing-01.jpg",
+  },
+  {
+    name: "Austin Air Services, LLC",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Austin-Air-01.jpg",
+  },
+  {
+    name: "Braun Air",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Braun-Air_01.jpg",
+  },
+  {
+    name: "Texas One Source",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Texas-One-Source-01.jpg",
+  },
+  {
+    name: "Tesla",
+    image: "https://www.bimprous.com/wp-content/uploads/2026/08/Tesla-1.jpg",
+  },
+  {
+    name: "McShane Construction",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2026/10/McShane-Construction.jpeg",
+  },
+  {
+    name: "JMEG",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2026/10/JMEG-768x273.jpeg",
+  },
+  {
+    name: "Azteca-Omega Group",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/Azteca.jpg",
+  },
+  {
+    name: "Onepointe Solutions",
+    image:
+      "https://www.bimprous.com/wp-content/uploads/2025/03/Onepointe-Solutions.jpg",
+  },
+  {
+    name: "Scorpion's Contracting",
+    image: "https://www.bimprous.com/wp-content/uploads/2025/03/Scorpions.jpg",
+  },
 ];
 
 export function LogoWall({
@@ -483,7 +580,9 @@ export const Intro = ({
             <Button href="#contact" tone="red" arrow>
               Get a Quote
             </Button>
-            {phone && <CallButton phone={phone} tone="light" icon="phoneSolid" />}
+            {phone && (
+              <CallButton phone={phone} tone="light" icon="phoneSolid" />
+            )}
           </div>
         </div>
       </div>
@@ -568,7 +667,10 @@ export const LongText = ({ detail }: { detail: C["detail"] }) =>
     <section className="py-14 lg:py-[88px]">
       <div className={box}>
         <SectionHead label={detail.label} title={detail.title} />
-        <Rich html={detail.html} className={`mx-auto mt-10 max-w-[900px] ${body16}`} />
+        <Rich
+          html={detail.html}
+          className={`mx-auto mt-10 max-w-[900px] ${body16}`}
+        />
       </div>
     </section>
   );
@@ -579,7 +681,10 @@ export const PictureText = ({ second }: { second: C["second"] }) =>
       <div className={box}>
         <SectionHead titleClass={h36} title={second.title} />
         <div className="mt-10 grid items-center gap-9 lg:mt-14 lg:grid-cols-[525.2fr_570.8fr] lg:gap-14">
-          <Picture src={second.image} className={`aspect-4/3 rounded-[20px] ${shadow}`} />
+          <Picture
+            src={second.image}
+            className={`aspect-4/3 rounded-[20px] ${shadow}`}
+          />
           <Rich html={second.html} className={body16} />
         </div>
       </div>
@@ -670,17 +775,26 @@ export const Detailing = ({ detailing: d }: { detailing: C["detailing"] }) =>
         <SectionHead label={d.label} title={d.title} light />
         <div className="mt-10 grid items-center gap-9 lg:mt-14 lg:grid-cols-[570.8fr_525.2fr] lg:gap-14">
           <div>
-            <Rich html={d.html} className={`${body16} text-white/80! [&_a]:text-[#ff9aa2]!`} />
+            <Rich
+              html={d.html}
+              className={`${body16} text-white/80! [&_a]:text-[#ff9aa2]!`}
+            />
             <ul className="mt-2 text-[15px]/[24px] text-white/85">
               {d.points.map((p) => (
-                <li key={p} className="flex items-center gap-4 border-b border-white/12 py-[6.5px]">
+                <li
+                  key={p}
+                  className="flex items-center gap-4 border-b border-white/12 py-[6.5px]"
+                >
                   <Check size={16} />
                   {p}
                 </li>
               ))}
             </ul>
           </div>
-          <Picture src={d.image} className="aspect-4/3 rounded-[20px] border border-white/15" />
+          <Picture
+            src={d.image}
+            className="aspect-4/3 rounded-[20px] border border-white/15"
+          />
         </div>
       </div>
     </section>
@@ -747,10 +861,13 @@ export const IconCards = ({
   o.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <SectionHead textClass="text-[16px]/[28.8px] text-slate-600" label={o.label} title={o.title} text={o.text} />
-        <ul
-          className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 xl:grid-cols-4"
-        >
+        <SectionHead
+          textClass="text-[16px]/[28.8px] text-slate-600"
+          label={o.label}
+          title={o.title}
+          text={o.text}
+        />
+        <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 xl:grid-cols-4">
           {o.items.map((item, n) => {
             const inside = (
               <>
@@ -836,7 +953,13 @@ export const Audience = ({ audience: a }: { audience: C["audience"] }) =>
   a.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <SectionHead titleClass={h36} textClass="text-[16px]/[28.8px] text-slate-600" label={a.label} title={a.title} text={a.text} />
+        <SectionHead
+          titleClass={h36}
+          textClass="text-[16px]/[28.8px] text-slate-600"
+          label={a.label}
+          title={a.title}
+          text={a.text}
+        />
         <ul className="mt-10 lg:mt-14 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
           {a.items.map((i) => (
             <li key={i.title} className={`${card} px-6 py-[26px]`}>
@@ -910,10 +1033,7 @@ export const Compare = ({ compare: c }: { compare: C["compare"] }) => {
         {c.items.length > 0 && (
           <ul className="mt-7 grid gap-[18px] sm:grid-cols-2 lg:mt-11 lg:grid-cols-4">
             {c.items.map((i) => (
-              <li
-                key={i.title}
-                className={`${card} px-[22px] py-6`}
-              >
+              <li key={i.title} className={`${card} px-[22px] py-6`}>
                 <Icon
                   name={i.icon}
                   size={26}
@@ -946,15 +1066,27 @@ export const DarkCards = ({
   m.items.length > 0 && (
     <section data-keep-bg="ink" className={`${dark} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <SectionHead textClass={body16} label={m.label} title={m.title} text={m.text} light />
+        <SectionHead
+          textClass={body16}
+          label={m.label}
+          title={m.title}
+          text={m.text}
+          light
+        />
         <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {m.items.map((i) => (
             <li
               key={i.title}
               className="rounded-[20px] border border-white/15 bg-white/5 px-6 pt-7 pb-[26px] transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-[#ff9aa2]/40 hover:bg-white/8"
             >
-              <Ring icon={i.icon} size={61} className="border-[#ff9aa2]! text-[#ff9aa2]!" />
-              <h3 className={`${semi} mt-4 text-[17px]/[24.7px] font-bold`}>{i.title}</h3>
+              <Ring
+                icon={i.icon}
+                size={61}
+                className="border-[#ff9aa2]! text-[#ff9aa2]!"
+              />
+              <h3 className={`${semi} mt-4 text-[17px]/[24.7px] font-bold`}>
+                {i.title}
+              </h3>
               <div className="mt-2 text-[15px]/[24.75px] text-white/70 [&>p+p]:mt-3">
                 <Paragraphs text={i.text} />
               </div>
@@ -995,8 +1127,7 @@ export const PictureCards = ({
                 </div>
               </>
             );
-            const style =
-              `group block h-full ${card} px-3 pt-3 pb-[22px]`;
+            const style = `group block h-full ${card} px-3 pt-3 pb-[22px]`;
             return (
               <li key={item.title}>
                 {item.href ? (
@@ -1035,7 +1166,13 @@ export const DarkTabs = ({ offerings: o }: { offerings: C["offerings"] }) =>
       className="bg-slate-900 py-14 text-white lg:py-[104px]"
     >
       <div className={box}>
-        <SectionHead titleClass={h44} textClass="text-[16px]/[27.2px] text-white/75 lg:text-[17px]/[29.75px]" title={o.title} text={o.text} light />
+        <SectionHead
+          titleClass={h44}
+          textClass="text-[16px]/[27.2px] text-white/75 lg:text-[17px]/[29.75px]"
+          title={o.title}
+          text={o.text}
+          light
+        />
         <div className={o.text ? "mt-10 lg:mt-[63px]" : "mt-10 lg:mt-[73px]"}>
           <ServiceTabs items={o.items} />
         </div>
@@ -1216,7 +1353,7 @@ export const DarkCta = ({
             </Label>
             {layout === "side" && <Bar className="mb-4" />}
             <h2
-            style={{textAlign:"center"}}
+              style={{ textAlign: "center" }}
               className={`${semi} font-extrabold ${layout === "side" ? "text-[25px]/[1.2] lg:text-[32px]/[40px]" : "text-[23px]/[1.25] lg:text-[28px]/[36px]"}`}
             >
               {cta.title}
@@ -1312,37 +1449,70 @@ const StepColumns = ({
 );
 const stepItem = "border-t-[3px] border-slate-900 pt-[18px] last:border-brand";
 
+/** Shown when a process section has no picture of its own. */
+const stepsDummy =
+  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&h=750&q=80";
+
 export const Steps = ({ process: p }: { process: C["process"] }) => {
   if (p.steps.length === 0) return null;
-  const matchHeight = p.steps.length <= 4;
+  const total = p.steps.length;
   return (
     <section className="py-12 lg:py-16">
       <div className={box}>
-        <SectionHead textClass={body16} label={p.label} title={p.title} text={p.text} />
-        <div
-          className={`mt-10 grid gap-8 lg:mt-14 lg:gap-12 ${matchHeight ? "items-stretch" : "items-center"} ${
-            p.image ? "lg:grid-cols-[593.7fr_502.3fr]" : "mx-auto lg:max-w-[760px]"
-          }`}
-        >
-          <ol className="grid content-start gap-x-6 gap-y-5 sm:grid-cols-2">
+        <SectionHead
+          textClass={body16}
+          label={p.label}
+          title={p.title}
+          text={p.text}
+        />
+
+        <div className="mt-10 grid items-stretch gap-8 lg:mt-14 lg:grid-cols-[502.3fr_593.7fr] lg:gap-12">
+          {/* Left: picture (dummy when none is set) */}
+          <div
+            className={`relative min-w-0 overflow-hidden rounded-[20px] ${shadow}`}
+          >
+            <Picture
+              src={p.image || stepsDummy}
+              className="aspect-4/3 h-full w-full rounded-[20px] lg:aspect-auto lg:min-h-[420px]"
+            />
+          </div>
+
+          {/* Right: outlined step cards with a ring icon */}
+          <ol className="grid content-start gap-5">
             {p.steps.map((s, i) => (
               <li
                 key={s.title}
-                className={`rounded-[20px] border border-line border-t-[3px] border-t-slate-900 bg-white p-5 last:border-t-brand ${cardFx}`}
+                className={`group flex items-start gap-[22px] ${card} p-6 lg:px-8 lg:py-7 ${
+                  i === 0
+                    ? "border-brand/40! shadow-[0_24px_48px_-22px_#90000a59]!"
+                    : ""
+                }`}
               >
-                <p className="text-[13px]/[13px] font-bold text-brand-dark">Step {i + 1}</p>
-                <p className="mt-2 text-[15px]/[23px] text-slate-600">
-                  <strong className="font-bold text-slate-900">{s.title}:</strong> {s.text}
-                </p>
+                <Ring icon={s.icon || "check"} size={61} />
+                <div className="min-w-0 grow">
+                  <p className="text-[13px]/[13px] font-bold tracking-[1px] text-brand-dark uppercase">
+                    Step {i + 1}{" "}
+                    <span className="text-slate-400">/ {total}</span>
+                  </p>
+                  <h3
+                    className={`${semi} mt-2.5 text-[18px]/[25.2px] font-bold text-slate-900 transition-colors group-hover:text-brand lg:text-[20px]/[28px]`}
+                  >
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 text-[16px]/[26.4px] text-slate-600">
+                    {s.text}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>
-          <Picture
-            src={p.image}
-            className={`aspect-4/3 rounded-[20px] ${shadow} ${matchHeight ? "lg:aspect-auto lg:h-full" : ""}`}
-          />
         </div>
-        {p.note && <p className="mt-6 text-center text-[16px]/[28.8px] text-slate-600 italic">{p.note}</p>}
+
+        {p.note && (
+          <p className="mt-6 text-center text-[16px]/[28.8px] text-slate-600 italic">
+            {p.note}
+          </p>
+        )}
       </div>
     </section>
   );
@@ -1352,7 +1522,12 @@ export const Levels = ({ levels: l }: { levels: C["levels"] }) =>
   l.title && (
     <section className="py-14 lg:py-[88px]">
       <div className={box}>
-        <SectionHead textClass={body16} label={l.label} title={l.title} text={l.text} />
+        <SectionHead
+          textClass={body16}
+          label={l.label}
+          title={l.title}
+          text={l.text}
+        />
         {l.image && (
           <Picture
             src={l.image}
@@ -1361,10 +1536,19 @@ export const Levels = ({ levels: l }: { levels: C["levels"] }) =>
         )}
         <StepColumns>
           {l.items.map((s) => (
-            <li key={s.name} className={`${stepItem} rounded-b-[20px] bg-white px-5 pb-1 ${cardFx}`}>
-              <p className="text-[27px]/[30px] font-extrabold text-brand">{s.name}</p>
-              <p className="mt-2 mb-[15px] text-[15px]/[25.5px] font-bold text-slate-900">{s.title}</p>
-              <p className="mb-[15px] text-[15px]/[25.5px] text-slate-600">{s.text}</p>
+            <li
+              key={s.name}
+              className={`${stepItem} rounded-b-[20px] bg-white px-5 pb-1 ${cardFx}`}
+            >
+              <p className="text-[27px]/[30px] font-extrabold text-brand">
+                {s.name}
+              </p>
+              <p className="mt-2 mb-[15px] text-[15px]/[25.5px] font-bold text-slate-900">
+                {s.title}
+              </p>
+              <p className="mb-[15px] text-[15px]/[25.5px] text-slate-600">
+                {s.text}
+              </p>
             </li>
           ))}
         </StepColumns>
@@ -1526,7 +1710,12 @@ export const BenefitCards = ({
   b.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <SectionHead textClass={body16} label="Benefits" title={b.title} text={b.text}>
+        <SectionHead
+          textClass={body16}
+          label="Benefits"
+          title={b.title}
+          text={b.text}
+        >
           {blog && (
             <p className="mt-5 inline-block rounded-[14px] border border-line bg-white px-[18px] py-3 text-[15px]/[24px] font-bold">
               <Link href="/blogs" className="text-brand-dark hover:underline">
@@ -1545,8 +1734,14 @@ export const BenefitCards = ({
           {b.items.map((i) => (
             <li key={i.title} className={`${card} px-[26px] py-7`}>
               <DarkIcon icon={i.icon || "check"} />
-              <h3 className={`${semi} mt-4 text-[17px]/[23.4px] font-bold text-slate-900`}>{i.title}</h3>
-              <p className="mt-2 text-[14px]/[23.1px] text-slate-600">{i.text}</p>
+              <h3
+                className={`${semi} mt-4 text-[17px]/[23.4px] font-bold text-slate-900`}
+              >
+                {i.title}
+              </h3>
+              <p className="mt-2 text-[14px]/[23.1px] text-slate-600">
+                {i.text}
+              </p>
             </li>
           ))}
         </ul>
@@ -1574,19 +1769,29 @@ export const AudienceSplit = ({
         </SectionHead>
         <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {a.items.map((i) => (
-            <li key={i.title} className={`flex items-center gap-3.5 ${card} p-[18px]`}>
+            <li
+              key={i.title}
+              className={`flex items-center gap-3.5 ${card} p-[18px]`}
+            >
               <span className="flex size-[41px] shrink-0 items-center justify-center rounded-[12px] bg-slate-900 text-[#ff8a93]">
                 <Icon name={i.icon} size={17} />
               </span>
-              <p className="text-[15px]/[21.75px] font-semibold text-slate-900">{i.title}</p>
+              <p className="text-[15px]/[21.75px] font-semibold text-slate-900">
+                {i.title}
+              </p>
             </li>
           ))}
           {v.points.map((p) => (
-            <li key={p} className={`flex items-center gap-3.5 ${card} p-[18px]`}>
+            <li
+              key={p}
+              className={`flex items-center gap-3.5 ${card} p-[18px]`}
+            >
               <span className="flex size-[41px] shrink-0 items-center justify-center rounded-[12px] bg-brand text-white">
                 <Icon name="tick" size={17} strokeWidth={3} />
               </span>
-              <p className="text-[15px]/[21.75px] font-semibold text-slate-900">{p}</p>
+              <p className="text-[15px]/[21.75px] font-semibold text-slate-900">
+                {p}
+              </p>
             </li>
           ))}
         </ul>
@@ -1602,17 +1807,37 @@ export const ServiceList = ({ offerings: o }: { offerings: C["offerings"] }) =>
         <SectionHead title={o.title} text={o.text} />
         <div className="mx-auto mt-10 flex max-w-[900px] flex-col gap-3 lg:mt-14">
           {o.items.map((i, n) => (
-            <details key={i.title} name="service-list" open={n === 0} className="group">
+            <details
+              key={i.title}
+              name="service-list"
+              open={n === 0}
+              className="group"
+            >
               <summary className="flex min-h-[58.4px] cursor-pointer list-none items-center gap-2.5 rounded-[16px] border border-line bg-white px-[22px] py-[18px] text-slate-900 transition-colors group-open:border-slate-900 group-open:bg-slate-900 group-open:text-white hover:border-brand/40 [&::-webkit-details-marker]:hidden">
-                <Icon name="plus" size={14} strokeWidth={4} className="shrink-0 group-open:hidden" />
-                <Icon name="minus" size={14} strokeWidth={4} className="hidden shrink-0 group-open:block" />
-                <h3 className={`${semi} text-[16px]/[21px] font-bold`}>{i.title}</h3>
+                <Icon
+                  name="plus"
+                  size={14}
+                  strokeWidth={4}
+                  className="shrink-0 group-open:hidden"
+                />
+                <Icon
+                  name="minus"
+                  size={14}
+                  strokeWidth={4}
+                  className="hidden shrink-0 group-open:block"
+                />
+                <h3 className={`${semi} text-[16px]/[21px] font-bold`}>
+                  {i.title}
+                </h3>
               </summary>
               <div className="mt-2 rounded-[16px] border border-line bg-white px-6 pt-[22px] pb-2.5 text-[15px]/[26.25px] text-slate-600 [&_p]:mb-[15px]">
                 <Paragraphs text={i.text} />
                 {i.href && (
                   <p>
-                    <Link href={i.href} className="font-semibold text-brand hover:underline">
+                    <Link
+                      href={i.href}
+                      className="font-semibold text-brand hover:underline"
+                    >
                       Read more about {i.title}
                     </Link>
                   </p>
@@ -1630,9 +1855,14 @@ export const IntroText = ({ intro }: { intro: C["intro"] }) =>
   intro.text && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        {intro.title && <SectionHead title={intro.title} className="mb-10 lg:mb-14" />}
+        {intro.title && (
+          <SectionHead title={intro.title} className="mb-10 lg:mb-14" />
+        )}
         <div className="grid items-center gap-9 lg:grid-cols-[502.3fr_593.7fr] lg:gap-14">
-          <Picture src={intro.image} className={`aspect-4/3 rounded-[20px] ${shadow}`} />
+          <Picture
+            src={intro.image}
+            className={`aspect-4/3 rounded-[20px] ${shadow}`}
+          />
           <div className="text-[16px]/[28px] text-slate-600 lg:text-[17px]/[30.6px] [&>p+p]:mt-[15px]">
             <Paragraphs text={intro.text} />
           </div>
@@ -1723,7 +1953,13 @@ export const Reasons = ({
   (a.title || b.items.length > 0) && (
     <section className={`${tint} py-14 lg:py-[104px]`}>
       <div className={box}>
-        {b.items.length > 0 && b.title && <SectionHead titleClass={h40} title={b.title} className="mb-10 lg:mb-14" />}
+        {b.items.length > 0 && b.title && (
+          <SectionHead
+            titleClass={h40}
+            title={b.title}
+            className="mb-10 lg:mb-14"
+          />
+        )}
         <div className="grid gap-10 lg:grid-cols-[463fr_633fr] lg:gap-14">
           {a.title && (
             <div className={darkBox}>
@@ -1747,8 +1983,14 @@ export const Reasons = ({
                 <li key={i.title} className={`flex gap-[22px] ${card} p-6`}>
                   <Ring icon={i.icon || "check"} size={61} />
                   <div>
-                    <h3 className={`${semi} text-[18px]/[25.2px] font-bold text-slate-900`}>{i.title}</h3>
-                    <p className="mt-2 text-[16px]/[26.4px] text-slate-600">{i.text}</p>
+                    <h3
+                      className={`${semi} text-[18px]/[25.2px] font-bold text-slate-900`}
+                    >
+                      {i.title}
+                    </h3>
+                    <p className="mt-2 text-[16px]/[26.4px] text-slate-600">
+                      {i.text}
+                    </p>
                   </div>
                 </li>
               ))}
@@ -1827,7 +2069,12 @@ export const IndustryCards = ({
   s.title && (
     <section className={`${tint} py-14 lg:py-20`}>
       <div className={box}>
-        <SectionHead textClass={body16} label={s.label} title={s.title} text={s.text} />
+        <SectionHead
+          textClass={body16}
+          label={s.label}
+          title={s.title}
+          text={s.text}
+        />
         <ul
           className={`mt-10 lg:mt-14 grid grid-cols-2 gap-3.5 md:grid-cols-3 ${s.items.length > 6 && s.items.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}
         >
@@ -1861,14 +2108,24 @@ export const IndustrySplit = ({
   s.title && (
     <section className="py-14 lg:py-[88px]">
       <div className={box}>
-        <SectionHead titleClass={h40} textClass="text-[16px]/[27.2px] text-slate-600 lg:text-[17px]/[29.75px]" title={s.title} text={s.text} />
+        <SectionHead
+          titleClass={h40}
+          textClass="text-[16px]/[27.2px] text-slate-600 lg:text-[17px]/[29.75px]"
+          title={s.title}
+          text={s.text}
+        />
         <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {s.items.map((i) => (
-            <li key={i.title} className={`flex min-h-[99px] items-center gap-3.5 ${card} px-5 py-[18px]`}>
+            <li
+              key={i.title}
+              className={`flex min-h-[99px] items-center gap-3.5 ${card} px-5 py-[18px]`}
+            >
               <span className="flex size-[48.6px] shrink-0 items-center justify-center rounded-full bg-slate-900 text-[#ff8a93]">
                 <Icon name={i.icon} size={18} />
               </span>
-              <p className="text-[16px]/[26px] font-semibold text-slate-900 lg:text-[17px]/[30.6px]">{i.title}</p>
+              <p className="text-[16px]/[26px] font-semibold text-slate-900 lg:text-[17px]/[30.6px]">
+                {i.title}
+              </p>
             </li>
           ))}
         </ul>
@@ -1894,7 +2151,9 @@ const initials = (name: string) =>
 /** "Principal Architect, USA" becomes ["Principal Architect", "USA"]. */
 const splitRole = (role: string): [string, string] => {
   const i = role.lastIndexOf(",");
-  return i < 0 ? [role, ""] : [role.slice(0, i).trim(), role.slice(i + 1).trim()];
+  return i < 0
+    ? [role, ""]
+    : [role.slice(0, i).trim(), role.slice(i + 1).trim()];
 };
 
 /** Initials, name, job and a country chip. Same heading font as the rest of the page. */
@@ -1911,15 +2170,23 @@ const Reviewer = ({ r, light = false }: { r: Review; light?: boolean }) => {
         {initials(r.name)}
       </span>
       <div className="min-w-0">
-        <p className={`${semi} text-[16px]/[22px] font-bold ${light ? "text-white" : "text-slate-900"}`}>
+        <p
+          className={`${semi} text-[16px]/[22px] font-bold ${light ? "text-white" : "text-slate-900"}`}
+        >
           {r.name}
         </p>
-        <p className={`text-[13px]/[20px] font-semibold ${light ? "text-white/65" : "text-slate-600"}`}>{job}</p>
+        <p
+          className={`text-[13px]/[20px] font-semibold ${light ? "text-white/65" : "text-slate-600"}`}
+        >
+          {job}
+        </p>
       </div>
       {place && (
         <span
           className={`ml-auto shrink-0 rounded-full border px-3 py-1.5 text-[11px]/[1] font-bold tracking-[1.5px] uppercase ${
-            light ? "border-white/20 text-white/85" : "border-brand/25 bg-brand/5 text-brand-dark"
+            light
+              ? "border-white/20 text-white/85"
+              : "border-brand/25 bg-brand/5 text-brand-dark"
           }`}
         >
           {place}
@@ -1980,20 +2247,34 @@ export const ReviewWall = ({ title, reviews }: Reviews) => {
       <section className={`${tint} py-14 lg:py-[104px]`}>
         <div className={box}>
           <div className="text-center">
-            <Icon name="quote" size={52} className="mx-auto rotate-180 text-brand" />
+            <Icon
+              name="quote"
+              size={52}
+              className="mx-auto rotate-180 text-brand"
+            />
           </div>
           <SectionHead titleClass={h40} title={title} className="mt-4" />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
             <li className="rounded-[20px] bg-slate-900 px-6 pt-8 pb-8 text-white sm:col-span-2 lg:col-span-3 lg:px-10 lg:pt-10">
-              <blockquote className="text-[18px]/[1.6] lg:text-[19px]/[32px]">&ldquo;{first.quote}&rdquo;</blockquote>
+              <blockquote className="text-[18px]/[1.6] lg:text-[19px]/[32px]">
+                &ldquo;{first.quote}&rdquo;
+              </blockquote>
               <p className="mt-5 text-[16px]/[24px] font-bold">{first.name}</p>
-              <p className="text-[14px]/[14px] font-semibold text-[#ff9aa2]">{first.role}</p>
+              <p className="text-[14px]/[14px] font-semibold text-[#ff9aa2]">
+                {first.role}
+              </p>
             </li>
             {rest.slice(0, 3).map((r) => (
               <li key={r.name} className={`${card} px-7 pt-[30px] pb-7`}>
-                <blockquote className="text-[16px]/[27.2px] text-slate-700">&ldquo;{r.quote}&rdquo;</blockquote>
-                <p className="mt-5 text-[16px]/[24px] font-bold text-slate-900">{r.name}</p>
-                <p className="text-[14px]/[14px] font-semibold text-brand-dark">{r.role}</p>
+                <blockquote className="text-[16px]/[27.2px] text-slate-700">
+                  &ldquo;{r.quote}&rdquo;
+                </blockquote>
+                <p className="mt-5 text-[16px]/[24px] font-bold text-slate-900">
+                  {r.name}
+                </p>
+                <p className="text-[14px]/[14px] font-semibold text-brand-dark">
+                  {r.role}
+                </p>
               </li>
             ))}
           </ul>
@@ -2006,10 +2287,7 @@ export const ReviewWall = ({ title, reviews }: Reviews) => {
 export const ProjectCards = ({ items }: { items: C["projects"]["items"] }) => (
   <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
     {items.map((p) => (
-      <li
-        key={p.title}
-        className={`flex flex-col overflow-hidden ${card}`}
-      >
+      <li key={p.title} className={`flex flex-col overflow-hidden ${card}`}>
         <Picture
           src={p.image}
           sizes="(max-width: 640px) 100vw, 280px"
@@ -2054,7 +2332,12 @@ export const Projects = ({ projects: p }: { projects: C["projects"] }) =>
   p.items.length > 0 && (
     <section id="projects" className="py-14 lg:pt-[88px] lg:pb-20">
       <div className={box}>
-        <SectionHead textClass="text-[16px]/[28.8px] text-slate-600" label={p.label} title={p.title} text={p.text}>
+        <SectionHead
+          textClass="text-[16px]/[28.8px] text-slate-600"
+          label={p.label}
+          title={p.title}
+          text={p.text}
+        >
           <div className="mt-7 flex justify-center">
             <Button href="#contact" tone="red" size={16} arrow>
               Discuss a Project
@@ -2150,10 +2433,14 @@ const BlogCard = ({ post }: { post: ServiceData["posts"][number] }) => (
       >
         {post.title}
       </h3>
-      <p className="mt-3 line-clamp-3 text-[15px]/[1.65] text-slate-600">{post.excerpt}</p>
+      <p className="mt-3 line-clamp-3 text-[15px]/[1.65] text-slate-600">
+        {post.excerpt}
+      </p>
       <div className="relative mt-auto pt-5">
         <div className="flex items-center justify-between gap-3 border-t border-line pt-5">
-          <span className="text-[14px]/[1.2] font-semibold text-slate-700">Read the article</span>
+          <span className="text-[14px]/[1.2] font-semibold text-slate-700">
+            Read the article
+          </span>
           <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[14px]/[1] font-semibold text-white shadow-[0_10px_22px_-12px_#d2042d] transition-colors duration-300 group-hover:bg-brand-dark">
             Read More <span aria-hidden>↗</span>
           </span>
@@ -2162,7 +2449,6 @@ const BlogCard = ({ post }: { post: ServiceData["posts"][number] }) => (
     </div>
   </Link>
 );
-
 
 const AllPosts = ({ className = "" }: { className?: string }) => (
   <Button href="/blogs" tone="red" size={16} arrow className={className}>
@@ -2190,7 +2476,11 @@ export const ProjectsAndPosts = ({
                 : ""
             }
           >
-            <SectionHead titleClass={h40} title={articles.title} text={articles.text} />
+            <SectionHead
+              titleClass={h40}
+              title={articles.title}
+              text={articles.text}
+            />
             <div className="mt-10 lg:mt-14">
               <BlogSlider>
                 {posts.map((p) => (
@@ -2218,7 +2508,11 @@ export const PostCards = ({
   posts.length > 0 && (
     <section className="py-14 lg:pt-20 lg:pb-[60px]">
       <div className={box}>
-        <SectionHead titleClass={`${semi} text-[27px]/[1.1] font-extrabold text-slate-900 lg:text-[29px]/[36px]`} title={a.title} text={large ? a.text : undefined} />
+        <SectionHead
+          titleClass={`${semi} text-[27px]/[1.1] font-extrabold text-slate-900 lg:text-[29px]/[36px]`}
+          title={a.title}
+          text={large ? a.text : undefined}
+        />
         <div className="mt-10 lg:mt-14">
           <BlogSlider>
             {posts.map((p) => (
@@ -2271,21 +2565,77 @@ const unsplash = (id: string) =>
 
 const countries = [
   // unsplash.com/photos/empire-state-building-new-york-at-night-fT6-YkB0nfg
-  { code: "US", name: "USA", note: "United States", region: "North America", image: unsplash("1541336032412-2048a678540d"), alt: "New York skyline with the Empire State Building at sunset" },
+  {
+    code: "US",
+    name: "USA",
+    note: "United States",
+    region: "North America",
+    image: unsplash("1541336032412-2048a678540d"),
+    alt: "New York skyline with the Empire State Building at sunset",
+  },
   // unsplash.com/photos/big-ben-london-iXqTqC-f6jI
-  { code: "UK", name: "UK", note: "United Kingdom", region: "Europe", image: unsplash("1486299267070-83823f5448dd"), alt: "Big Ben and the Houses of Parliament in London" },
+  {
+    code: "UK",
+    name: "UK",
+    note: "United Kingdom",
+    region: "Europe",
+    image: unsplash("1486299267070-83823f5448dd"),
+    alt: "Big Ben and the Houses of Parliament in London",
+  },
   // unsplash.com/photos/sydney-opera-house-near-body-of-water-during-daytime-JmuyB_LibRo
-  { code: "AU", name: "Australia", note: "Sydney, Melbourne & more", region: "Asia Pacific", image: unsplash("1624138784614-87fd1b6528f8"), alt: "Sydney Opera House and Harbour Bridge" },
+  {
+    code: "AU",
+    name: "Australia",
+    note: "Sydney, Melbourne & more",
+    region: "Asia Pacific",
+    image: unsplash("1624138784614-87fd1b6528f8"),
+    alt: "Sydney Opera House and Harbour Bridge",
+  },
   // unsplash.com/photos/cn-tower-skyline-in-toronto-qlKaN7eqay8
-  { code: "CA", name: "Canada", note: "Toronto, Vancouver & more", region: "North America", image: unsplash("1517935706615-2717063c2225"), alt: "Toronto skyline and the CN Tower at golden hour" },
+  {
+    code: "CA",
+    name: "Canada",
+    note: "Toronto, Vancouver & more",
+    region: "North America",
+    image: unsplash("1517935706615-2717063c2225"),
+    alt: "Toronto skyline and the CN Tower at golden hour",
+  },
   // unsplash.com/photos/kingdom-centre-skyscraper-in-riyadh-_UxsPARhtOg
-  { code: "SA", name: "KSA", note: "Saudi Arabia", region: "Middle East", image: unsplash("1694018359679-49465b4c0d61"), alt: "Kingdom Centre tower in Riyadh at sunset" },
+  {
+    code: "SA",
+    name: "KSA",
+    note: "Saudi Arabia",
+    region: "Middle East",
+    image: unsplash("1694018359679-49465b4c0d61"),
+    alt: "Kingdom Centre tower in Riyadh at sunset",
+  },
   // unsplash.com/photos/burj-khalifa-and-highway-in-dubai-Fr6zexbmjmc
-  { code: "AE", name: "UAE", note: "Including Dubai", region: "Middle East", image: unsplash("1512453979798-5ea266f8880c"), alt: "Dubai skyline with the Burj Khalifa" },
+  {
+    code: "AE",
+    name: "UAE",
+    note: "Including Dubai",
+    region: "Middle East",
+    image: unsplash("1512453979798-5ea266f8880c"),
+    alt: "Dubai skyline with the Burj Khalifa",
+  },
   // unsplash.com/photos/petronas-towers-skyline-in-kuala-lumpur--9B08uduMyY
-  { code: "MY", name: "Malaysia", note: "Kuala Lumpur & more", region: "Asia Pacific", image: unsplash("1596422846543-75c6fc197f07"), alt: "Petronas Towers in Kuala Lumpur at dusk" },
+  {
+    code: "MY",
+    name: "Malaysia",
+    note: "Kuala Lumpur & more",
+    region: "Asia Pacific",
+    image: unsplash("1596422846543-75c6fc197f07"),
+    alt: "Petronas Towers in Kuala Lumpur at dusk",
+  },
   // unsplash.com/photos/boats-on-canal-in-amsterdam-QRtym77B6xk
-  { code: "NL", name: "Netherlands", note: "Amsterdam, Rotterdam & more", region: "Europe", image: unsplash("1534351590666-13e3e96b5017"), alt: "Canal lined with trees and boats in Amsterdam" },
+  {
+    code: "NL",
+    name: "Netherlands",
+    note: "Amsterdam, Rotterdam & more",
+    region: "Europe",
+    image: unsplash("1534351590666-13e3e96b5017"),
+    alt: "Canal lined with trees and boats in Amsterdam",
+  },
 ];
 
 /** Countries we serve: centered title and text, photo cards below. */
@@ -2317,13 +2667,13 @@ export const Regions = ({
                 {k.code}
               </span>
               {k.image && (
-              <Image
-                src={k.image}
-                alt={k.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
-                className="-z-20 object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-110"
-              />
+                <Image
+                  src={k.image}
+                  alt={k.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                  className="-z-20 object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-110"
+                />
               )}
               <span
                 aria-hidden
@@ -2346,19 +2696,21 @@ export const Regions = ({
                   aria-hidden
                   className="mb-4 block h-[3px] w-10 bg-brand transition-all duration-500 ease-out-expo group-hover:w-20"
                 />
-                <h3 className={`${semi} text-[26px]/[1.1] font-extrabold`}>{k.name}</h3>
+                <h3 className={`${semi} text-[26px]/[1.1] font-extrabold`}>
+                  {k.name}
+                </h3>
                 <p className="mt-2 text-[14px]/[1.5] text-white/75">{k.note}</p>
               </div>
             </li>
           ))}
         </ul>
 
-        {c.endHtml && (
+        {/* {c.endHtml && (
           <Rich
             html={c.endHtml}
             className={`mt-10 rounded-[18px] border border-line bg-white px-6 py-5 ${body17}`}
           />
-        )}
+        )} */}
       </div>
     </section>
   );
@@ -2374,7 +2726,11 @@ export const JoinedQuestions = ({
   f.items.length > 0 && (
     <section className={`${tinted ? tint : ""} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <SectionHead titleClass={tinted ? h38 : h40} label={tinted ? undefined : f.label} title={f.title} />
+        <SectionHead
+          titleClass={tinted ? h38 : h40}
+          label={tinted ? undefined : f.label}
+          title={f.title}
+        />
         <div className="mx-auto mt-10 max-w-[900px] lg:mt-14">
           <Faq items={f.items} variant="joined" />
         </div>
@@ -2390,9 +2746,15 @@ export const Questions = ({
   lines?: boolean;
 }) =>
   f.items.length > 0 && (
-    <section className={lines ? "py-14 lg:py-[104px]" : `${tint} py-14 lg:py-[88px]`}>
+    <section
+      className={lines ? "py-14 lg:py-[104px]" : `${tint} py-14 lg:py-[88px]`}
+    >
       <div className={box}>
-        <SectionHead titleClass={lines ? h40 : h38} label={lines ? undefined : f.label} title={f.title} />
+        <SectionHead
+          titleClass={lines ? h40 : h38}
+          label={lines ? undefined : f.label}
+          title={f.title}
+        />
         <div className="mx-auto mt-10 max-w-[900px] lg:mt-14">
           <Faq items={f.items} variant={lines ? "lines" : "boxes"} />
         </div>
