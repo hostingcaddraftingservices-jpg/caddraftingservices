@@ -370,15 +370,38 @@ export const Numbers = ({
 );
 
 /** Software, file formats, or client logos. Without items, the software logos of the home page are shown. */
+/** Client logos, same as the live site (bimprous.com). */
+const staticLogos = [
+  { name: "Siemens", image: "https://www.bimprous.com/wp-content/uploads/2025/03/SIEMENS-01.jpg" },
+  { name: "Hilti", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Hilti-01.jpg" },
+  { name: "ARCAT", image: "https://www.bimprous.com/wp-content/uploads/2025/03/ARCAT_01.jpg" },
+  { name: "Hays Electrical Services", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Hays-Electrical-01.jpg" },
+  { name: "Gibson Plumbing", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Gibson-01.jpg" },
+  { name: "RISE", image: "https://www.bimprous.com/wp-content/uploads/2025/03/RISE-01.jpg" },
+  { name: "BEST Contracting Services", image: "https://www.bimprous.com/wp-content/uploads/2025/03/BEST_01.jpg" },
+  { name: "Birch Construction", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Birch_01.jpg" },
+  { name: "Construct, Inc", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Construct-inc-01.jpg" },
+  { name: "Stewart Plumbing", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Stewart-Plumbing-01.jpg" },
+  { name: "Orcus Global", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Orcus-Global-01.jpg" },
+  { name: "Continental Plumbing Services LLC", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Continental-Plumbing-01.jpg" },
+  { name: "Austin Air Services, LLC", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Austin-Air-01.jpg" },
+  { name: "Braun Air", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Braun-Air_01.jpg" },
+  { name: "Texas One Source", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Texas-One-Source-01.jpg" },
+  { name: "Tesla", image: "https://www.bimprous.com/wp-content/uploads/2026/08/Tesla-1.jpg" },
+  { name: "McShane Construction", image: "https://www.bimprous.com/wp-content/uploads/2026/10/McShane-Construction.jpeg" },
+  { name: "JMEG", image: "https://www.bimprous.com/wp-content/uploads/2026/10/JMEG-768x273.jpeg" },
+  { name: "Azteca-Omega Group", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Azteca.jpg" },
+  { name: "Onepointe Solutions", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Onepointe-Solutions.jpg" },
+  { name: "Scorpion's Contracting", image: "https://www.bimprous.com/wp-content/uploads/2025/03/Scorpions.jpg" },
+];
+
 export function LogoWall({
   clients,
-  tools,
 }: {
   clients: C["clients"];
-  tools: ServiceData["home"]["tools"];
+  tools?: ServiceData["home"]["tools"];
 }) {
   if (!clients.title) return null;
-  const items = clients.items.length ? clients.items : tools;
   return (
     <section className="py-14 lg:py-[72px]">
       <div className={`${box} text-center`}>
@@ -400,27 +423,19 @@ export function LogoWall({
           {clients.text}
         </p>
         <ul className="mt-[35px] grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7 lg:gap-y-3.5">
-          {items.map((l) => (
+          {staticLogos.map((l) => (
             <li
               key={l.name}
-              className="flex h-[98px] items-center justify-center rounded-[14px] border border-line bg-white px-4 py-3"
+              className="flex h-[98px] items-center justify-center rounded-[14px] border border-line bg-white px-4 py-3 transition-transform duration-300 hover:-translate-y-1"
             >
-              {l.image ? (
-                <Image
-                  src={l.image}
-                  alt={l.name}
-                  width={240}
-                  height={144}
-                  sizes="130px"
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <span
-                  className={`${semi} text-[17px]/[1.2] font-bold text-slate-500`}
-                >
-                  {l.name}
-                </span>
-              )}
+              <Image
+                src={l.image}
+                alt={l.name}
+                width={240}
+                height={144}
+                sizes="130px"
+                className="h-full w-full object-contain"
+              />
             </li>
           ))}
         </ul>
@@ -433,7 +448,6 @@ export function LogoWall({
     </section>
   );
 }
-
 /* ------------------------------- Text and pictures ------------------------------- */
 export const Intro = ({
   intro,
@@ -2286,7 +2300,7 @@ export const Regions = ({
     <section className="py-14 lg:py-[104px]">
       <div className={box}>
         <SectionHead label="Global Markets" titleClass={h40} title={c.title}>
-          <Rich html={c.html} className={`mt-5 ${body17} [&_ol]:hidden [&_ul]:hidden`} />
+          {/* <Rich html={c.html} className={`mt-5 ${body17} [&_ol]:hidden [&_ul]:hidden`} /> */}
         </SectionHead>
 
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
