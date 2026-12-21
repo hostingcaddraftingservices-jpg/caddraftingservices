@@ -44,7 +44,7 @@ export default async function ServiceView({ service }: { service: Service }) {
   for (let slug = service.parent, i = 0; slug && i < 4; i++) {
     const parent = services.find((s) => s.slug === slug);
     if (!parent) break;
-    trail.splice(1, 0, { label: parent.title, href: `/services/${parent.slug}` });
+    trail.splice(1, 0, { label: parent.title, href: `/${parent.slug}` });
     slug = parent.parent;
   }
   const topic = /^(mep|mechanical|electrical|plumbing)/.test(service.slug) ? "MEP" : topicFor[service.category];

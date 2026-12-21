@@ -8,37 +8,37 @@ const services = [
     title: "Architectural BIM Services",
     description: "Detailed Revit models that bring design intent, documentation and coordination together in one data-rich model.",
     image: "/images/cad-to-bim-conversion-reduces-risk-5658e4b9.webp",
-    href: "/services/architectural-bim-services",
+    href: "/architectural-bim-services",
   },
   {
     title: "MEP BIM Services",
     description: "Clash-free mechanical, electrical and plumbing models, coordinated with the structure for smooth installation on site.",
     image: "/images/mep-systems.webp",
-    href: "/services/mep-bim-services",
+    href: "/mep-bim-services",
   },
   {
     title: "Scan to BIM Services",
     description: "Point cloud laser scans converted into intelligent 3D BIM models for renovation, retrofit and as-built records.",
     image: "/images/scan-split.webp",
-    href: "/services/scan-to-bim-services",
+    href: "/scan-to-bim-services",
   },
   {
     title: "Architectural Drafting Services",
     description: "Precise 2D plans, elevations, sections and construction documents drafted to your standards and local codes.",
     image: "/images/draw-floor-plan.webp",
-    href: "/services/architectural-drafting-services",
+    href: "/architectural-drafting-services",
   },
   {
     title: "Shop Drawing Services",
     description: "Accurate, fabrication-ready shop drawings taken from BIM models, so contractors can build right the first time.",
     image: "/images/draw-rebar.webp",
-    href: "/services/shop-drawing-services",
+    href: "/shop-drawing-services",
   },
   {
     title: "3D Rendering Services",
     description: "Photorealistic interior and exterior renders that help clients see, approve and sell a design before it is built.",
     image: "/images/render-dusk.webp",
-    href: "/services/3d-rendering-services",
+    href: "/3d-rendering-services",
   },
 ];
 

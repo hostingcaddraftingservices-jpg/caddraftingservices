@@ -10,6 +10,13 @@ import type { Status } from "@/lib/cms/types";
 
 type Base = { id: string; slug: string; title: string; excerpt: string; status: Status; updated_at: string };
 
+/** Slugs a service can't use, because a page already lives at that URL. */
+const RESERVED_SLUGS = ["blogs", "services", "pricing", "privacy-policy", "news-updates", "search", "admin", "api", "fonts"];
+
+/** Public URL of a published item. Services live at the root: /my-service */
+export const publicPath = (table: "posts" | "services", slug: string) =>
+  table === "posts" ? `/blogs/${slug}` : `/${slug}`;
+
 /** Saving, deleting, and the top bar shared by the post and service editors. */
 export function useItem<T extends Base>(table: "posts" | "services", initial: T) {
   const router = useRouter();
@@ -27,6 +34,10 @@ export function useItem<T extends Base>(table: "posts" | "services", initial: T)
   };
 
   const save = async (status: Status = item.status) => {
+    if (table === "services" && RESERVED_SLUGS.includes(item.slug)) {
+      setNotice({ type: "error", text: `"${item.slug}" is already used by another page. Pick a different URL slug.` });
+      return;
+    }
     setBusy(true);
     setNotice(null);
     try {
@@ -75,7 +86,7 @@ export function EditorHeader({ table, editor, name }: { table: "posts" | "servic
       >
         <Link href={`/admin/${table}`} className={quietBtn}>Back</Link>
         {item.id && (
-          <a href={live ? `/${table === "posts" ? "blogs" : "services"}/${item.slug}` : `/admin/preview/${table}/${item.id}`} target="_blank" className={quietBtn}>
+          <a href={live ? publicPath(table, item.slug) : `/admin/preview/${table}/${item.id}`} target="_blank" className={quietBtn}>
             <Icon name="external" size={15} /> {live ? "View" : "Preview"}
           </a>
         )}

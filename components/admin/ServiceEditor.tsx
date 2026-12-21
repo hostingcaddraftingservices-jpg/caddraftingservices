@@ -45,7 +45,7 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
   const [copied, setCopied] = useState(false);
   // A new number draws the form again after an import.
   const [imported, setImported] = useState(0);
-  const menuLink = `/services/${item.slug}`;
+  const menuLink = `/${item.slug}`;
 
   return (
     <>

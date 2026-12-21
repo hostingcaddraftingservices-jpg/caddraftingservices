@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, services] = await Promise.all([getPosts(), getServices()]);
   const pages: { path: string; lastModified?: string }[] = [
     ...fixedPages.map(({ path }) => ({ path })),
-    ...services.map((s) => ({ path: `/services/${s.slug}`, lastModified: s.updated_at })),
+    ...services.map((s) => ({ path: `/${s.slug}`, lastModified: s.updated_at })),
     ...posts.map((p) => ({ path: `/blogs/${p.slug}`, lastModified: p.updated_at })),
   ];
   const entries = await Promise.all(

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return seoMetadata({
     title: service.seo_title || `${service.title} | ${site.name}`,
     description: service.seo_description || service.excerpt,
-    path: `/services/${slug}`,
+    path: `/${slug}`,
     image: service.image,
   });
 }
@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = await getService(slug);
-  if (!service) return redirectOrNotFound(`/services/${slug}`);
-  const [site, { alts }] = await Promise.all([getContent("site"), getPageExtra(`/services/${slug}`)]);
+  if (!service) return redirectOrNotFound(`/${slug}`);
+  const [site, { alts }] = await Promise.all([getContent("site"), getPageExtra(`/${slug}`)]);
   const faqs = service.content.faqs?.items ?? [];
   const data = [
     {
@@ -32,17 +32,17 @@ export default async function ServicePage({ params }: Props) {
       "@type": "Service",
       name: service.title,
       description: service.seo_description || service.excerpt,
-      url: absolute(`/services/${slug}`),
+      url: absolute(`/${slug}`),
       image: service.image ? absolute(service.image) : undefined,
       provider: { "@type": "Organization", name: site.name, url: absolute("/") },
     },
-    breadcrumbLd([{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title, href: `/services/${slug}` }]),
+    breadcrumbLd([{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title, href: `/${slug}` }]),
     ...(faqs.length
       ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }]
       : []),
   ];
   return (
-    <PageSeo path={`/services/${slug}`} schema={data}>
+    <PageSeo path={`/${slug}`} schema={data}>
       <ServiceView service={withAlts(service, alts)} />
     </PageSeo>
   );

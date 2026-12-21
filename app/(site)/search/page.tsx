@@ -14,7 +14,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const matches = (text: string) => words.length > 0 && words.every((w) => text.toLowerCase().includes(w));
   const [services, posts] = await Promise.all([getServices(), getPosts()]);
   const groups = [
-    { title: "Services", items: services.filter((s) => matches(`${s.title} ${s.excerpt} ${s.category}`)).map((s) => ({ ...s, href: `/services/${s.slug}` })) },
+    { title: "Services", items: services.filter((s) => matches(`${s.title} ${s.excerpt} ${s.category}`)).map((s) => ({ ...s, href: `/${s.slug}` })) },
     { title: "Articles", items: posts.filter((p) => matches(`${p.title} ${p.excerpt} ${p.category}`)).map((p) => ({ ...p, href: `/blogs/${p.slug}` })) },
   ].filter((g) => g.items.length);
 
