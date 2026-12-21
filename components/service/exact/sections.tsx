@@ -848,6 +848,13 @@ const SmallButtons = ({
 );
 
 /** Icon cards. The optional call to action closes the list. */
+/* Card count ke hisaab se columns: 4, 8, 12 → 4 columns | 3, 6, 9 → 3 columns | baaki → purana layout */
+const gridCols = (count: number) => {
+  if (count % 4 === 0) return "sm:grid-cols-2 lg:grid-cols-4";
+  if (count % 3 === 0) return "sm:grid-cols-2 lg:grid-cols-3";
+  return "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+};
+
 export const IconCards = ({
   offerings: o,
   helper,
@@ -867,7 +874,9 @@ export const IconCards = ({
           title={o.title}
           text={o.text}
         />
-        <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 xl:grid-cols-4">
+        <ul
+          className={`mt-10 grid gap-[18px] lg:mt-14 ${gridCols(o.items.length)}`}
+        >
           {o.items.map((item, n) => {
             const inside = (
               <>
@@ -2690,16 +2699,40 @@ export const Regions = ({
                 </span>
               </div>
 
-              {/* Bottom: name, cities, and a red line that grows on hover */}
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <span
-                  aria-hidden
-                  className="mb-4 block h-[3px] w-10 bg-brand transition-all duration-500 ease-out-expo group-hover:w-20"
-                />
-                <h3 className={`${semi} text-[26px]/[1.1] font-extrabold`}>
-                  {k.name}
-                </h3>
-                <p className="mt-2 text-[14px]/[1.5] text-white/75">{k.note}</p>
+              {/* Bottom: name and cities on the left, Explore arrow button on the right */}
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
+                <div className="min-w-0">
+                  <span
+                    aria-hidden
+                    className="mb-4 block h-[3px] w-10 bg-brand transition-all duration-500 ease-out-expo group-hover:w-20"
+                  />
+                  <h3 className={`${semi} text-[26px]/[1.1] font-extrabold`}>
+                    {k.name}
+                  </h3>
+                  <p className="mt-2 text-[14px]/[1.5] text-white/75">
+                    {k.note}
+                  </p>
+                </div>
+
+                {/* Round arrow button. The after: layer stretches the link over the whole card, so the full card is clickable. */}
+                <Link
+                  href={k.href ?? "#contact"}
+                  aria-label={`Explore ${k.name}`}
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 after:absolute after:inset-0 after:content-[''] group-hover:border-brand group-hover:bg-brand lg:size-12"
+                >
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-[18px] transition-transform duration-300 group-hover:translate-x-0.5"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
               </div>
             </li>
           ))}
