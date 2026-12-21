@@ -2663,7 +2663,7 @@ export const Regions = ({
         </SectionHead>
 
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-          {countries.map((k) => (
+          {countries.map((k:any) => (
             <li
               key={k.code}
               className="group relative isolate aspect-[4/3] overflow-hidden rounded-[22px] bg-linear-to-br from-[#2a2526] to-ink shadow-[0_24px_50px_-28px_rgba(18,8,9,.6)] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_34px_60px_-26px_#90000a99] sm:aspect-[4/5]"
