@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "@/components/SiteImage";
 import Icon from "@/components/Icon";
 import Faq from "@/components/service/exact/Faq";
-import QuoteForm from "@/components/service/exact/QuoteForm";
+ import QuoteForm from "@/components/service/exact/QuoteForm";
 import ServiceTabs from "@/components/service/exact/ServiceTabs";
 import BlogSlider from "@/components/service/exact/BlogSlider";
 import {
@@ -29,6 +29,7 @@ import {
 import type { ServiceData } from "@/components/service/parts";
 import { telHref } from "@/lib/ui";
 import TestimonialSlider from "./TestimonialSlider";
+import MatchHeight from "./MatchHeight";
 
 type C = ServiceData["c"];
 /** Same page column as the header (see the wrap utility in globals.css),
@@ -95,8 +96,19 @@ const DarkIcon = ({ icon }: { icon: string }) => (
 /** Every direct child section gets a rounded bottom curve and the
  *  Alabaster / Limestone colour pattern (see .stack-sections in globals.css).
  *  Dark or red sections keep their colour with data-keep-bg. */
-export const ExactPage = ({ children }: { children: React.ReactNode }) => (
-  <div className="stack-sections stack-center">{children}</div>
+export const ExactPage = ({
+  children,
+  flat = false,
+}: {
+  children: React.ReactNode;
+  /** Removes every box shadow on the page. */
+  flat?: boolean;
+}) => (
+  <div
+    className={`stack-sections stack-center ${flat ? "[&_*]:shadow-none!" : ""}`}
+  >
+    {children}
+  </div>
 );
 
 /* ------------------------------- Top of the page ------------------------------- */
@@ -698,27 +710,61 @@ export const scopeItems = (html = ""): string[] => {
     .filter(Boolean);
 };
 
-/** Round "done" badge in the brand red with a thick white tick. */
-const DoneIcon = () => (
-  <span
-    aria-hidden
-    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-dark shadow-[0_6px_14px_-6px_#90000a99]"
-  >
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#ffffff"
-      strokeWidth={4.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-5"
-    >
-      <path d="M5 12.8l4.6 4.6L19 7.6" />
-    </svg>
-  </span>
-);
+/** Photos of the scope cards, by card title. Free to use under the Unsplash License.
+ *  To use your own photo, put it in /public/images/scope/ and replace `image`
+ *  with its path, such as "/images/scope/floor-plans.jpg". */
+const scopePhoto = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=500&q=80`;
 
-/** Production scope: centered title and one card with a done tick per entry. */
+const scopePhotos: Record<string, { image: string; alt: string }> = {
+  // unsplash.com/photos/C-zio8nFBDg
+  "Revit Architectural Modeling": {
+    image: scopePhoto("1653164488636-7407bec89281"),
+    alt: "Scale model of a modern house",
+  },
+  // unsplash.com/photos/1hEhb26Bn20
+  "Design Development Support": {
+    image: scopePhoto("1782879549420-7cd9dc53d334"),
+    alt: "Building model in front of design drawings",
+  },
+  // unsplash.com/photos/Yn8D5B8C-eY
+  "BIM-Based Documentation": {
+    image: scopePhoto("1603901622056-0a5bee231395"),
+    alt: "Architectural drawing set with drafting tools",
+  },
+  // unsplash.com/photos/SAFF_1rWBqE
+  "Floor Plans and Elevations": {
+    image: scopePhoto("1610650394144-a778795cf585"),
+    alt: "Floor plan on a desk with pencils",
+  },
+  // unsplash.com/photos/2I97rhkrquY
+  "Building Sections and Details": {
+    image: scopePhoto("1787742837882-1d32e269aafe"),
+    alt: "Section model showing the inside of a domed building",
+  },
+  // unsplash.com/photos/bD7aP_shHcs
+  "Door and Window Schedules": {
+    image: scopePhoto("1747555094127-9a922d56a64c"),
+    alt: "Building facade with rows of windows",
+  },
+  // unsplash.com/photos/Mb32AJpqd-g
+  "Architectural Model Updates": {
+    image: scopePhoto("1624066969616-69b0b0301d4d"),
+    alt: "Site model of buildings with trees",
+  },
+  // unsplash.com/photos/S3cF3QeZ7Zs
+  "Revit Family Integration": {
+    image: scopePhoto("1770200574989-a4cca2c70c00"),
+    alt: "Office layout drawing with furniture",
+  },
+  // unsplash.com/photos/fteR0e2BzKo
+  "Model Quality Checks": {
+    image: scopePhoto("1542621334-a254cf47733d"),
+    alt: "Pencil checking dimensions on a drawing",
+  },
+};
+
+/** Production scope: photo cards with a number pill, a red bar and the title. */
 export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
   const items = scopeItems(detail.html);
   if (!detail.title || items.length === 0) return null;
@@ -726,31 +772,65 @@ export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
     <section className="py-14 lg:py-[88px]">
       <div className={box}>
         <SectionHead label={detail.label} title={detail.title} />
-        <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {items.map((item) => (
-            <li
-              key={item}
-              className="flex items-center gap-4 rounded-[16px] border border-line bg-white px-6 py-5 shadow-[0_2px_12px_#1208090a]"
-            >
-              <DoneIcon />
-              <h3
-                className={`${semi} text-[17px]/[24px] font-bold text-slate-900`}
-              >
-                {item}
-              </h3>
-            </li>
-          ))}
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {items.map((item, n) => {
+            const photo = scopePhotos[item];
+            return (
+              <li key={item} className={`${card} group rounded-[26px]! p-4`}>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-linear-to-br from-brand to-brand-dark">
+                  {photo && (
+                    <Image
+                      src={photo.image}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                    />
+                  )}
+                  <span
+                    aria-hidden
+                    className="absolute top-3 left-3 rounded-full bg-white/95 px-3.5 py-2 text-[13px]/[1] font-extrabold tracking-[1px] text-brand shadow-[0_6px_16px_-8px_#12080966]"
+                  >
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="px-2 pt-6 pb-3">
+                  <span
+                    aria-hidden
+                    className="block h-[3px] w-8 rounded-full bg-brand transition-all duration-500 ease-out-expo group-hover:w-14"
+                  />
+                  <h3
+                    className={`${semi} mt-3.5 text-[20px]/[26px] font-extrabold text-slate-900 transition-colors duration-300 group-hover:text-brand`}
+                  >
+                    {item}
+                  </h3>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
   );
 };
 
-/** Used in place of a logo when the software has no image. */
-const softwareIcon = (name: string) =>
-  /cad/i.test(name) ? "ruler" : /cloud|collaborate/i.test(name) ? "layers" : "cube";
+/** Logos for software without an image in the content, by name (Wikimedia Commons).
+ *  To use your own file, put it in /public/images/tools/ and replace the link with
+ *  its path, such as "/images/tools/autocad.svg".
+ *  showName: the logo does not contain the product name, so it is written below. */
+const softwareLogos: Record<string, { image: string; showName?: boolean }> = {
+  AutoCAD: {
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/d/db/Autodesk_AutoCAD_Logo.svg",
+  },
+  "Autodesk Construction Cloud": {
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/4/41/Autodesk_Logo_2021.svg",
+    showName: true,
+  },
+};
 
-/** Software cards from the "clients" content: a logo panel on top, the name below. */
+/** Software logos from the "clients" content. The name is written only when the logo lacks it. */
 export const SoftwareTools = ({ clients }: { clients: C["clients"] }) =>
   clients.title &&
   clients.items.length > 0 && (
@@ -763,33 +843,47 @@ export const SoftwareTools = ({ clients }: { clients: C["clients"] }) =>
           text={clients.text}
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-          {clients.items.map((t) => (
-            <li
-              key={t.name}
-              className={`${card} group relative flex flex-col overflow-hidden p-3`}
-            >
-              <TopLine />
-              <div className="flex h-[132px] items-center justify-center rounded-[14px] bg-linear-to-br from-slate-50 to-slate-100 px-6">
-                {t.image ? (
-                  <Image
-                    src={t.image}
-                    alt=""
-                    width={360}
-                    height={144}
-                    sizes="200px"
-                    className="h-[72px] w-full max-w-[190px] object-contain transition-transform duration-500 ease-out-expo group-hover:scale-105"
-                  />
-                ) : (
-                  <RedIcon icon={softwareIcon(t.name)} size={60} />
-                )}
-              </div>
-              <h3
-                className={`${semi} flex grow items-center justify-center px-2 pt-5 pb-4 text-center text-[17px]/[24px] font-bold text-slate-900`}
+          {clients.items.map((t) => {
+            const known = softwareLogos[t.name];
+            const src = t.image || known?.image;
+            const showName = !src || (!t.image && known?.showName);
+            const logo = "h-auto max-h-[64px] w-full max-w-[190px] object-contain";
+            return (
+              <li
+                key={t.name}
+                className={`${card} group relative flex min-h-[150px] flex-col items-center justify-center gap-3 overflow-hidden px-6 py-8 text-center`}
               >
-                {t.name}
-              </h3>
-            </li>
-          ))}
+                <TopLine />
+                {src &&
+                  (src.startsWith("http") ? (
+                    // A plain img, so the host needs no entry in next.config.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={src}
+                      alt={t.name}
+                      loading="lazy"
+                      className={logo}
+                    />
+                  ) : (
+                    <Image
+                      src={src}
+                      alt={t.name}
+                      width={380}
+                      height={128}
+                      sizes="200px"
+                      className={logo}
+                    />
+                  ))}
+                {showName && (
+                  <p
+                    className={`${semi} text-[17px]/[22px] font-bold text-slate-900`}
+                  >
+                    {src ? t.name.replace(/^Autodesk\s+/, "") : t.name}
+                  </p>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
@@ -922,16 +1016,6 @@ export const Detailing = ({ detailing: d }: { detailing: C["detailing"] }) =>
 
 /* ------------------------------- Parent service page (document layout) ------------------------------- */
 
-/** White icon on a red tile. It stays still on hover. */
-const RedIcon = ({ icon, size = 56 }: { icon: string; size?: number }) => (
-  <span
-    style={{ width: size, height: size }}
-    className="flex shrink-0 items-center justify-center rounded-[16px] bg-linear-to-br from-brand to-brand-dark text-white shadow-[0_12px_24px_-10px_#90000a99]"
-  >
-    <Icon name={icon} size={Math.round(size * 0.46)} strokeWidth={2} />
-  </span>
-);
-
 /** Red line that grows along the top edge of a card on hover. */
 const TopLine = () => (
   <span
@@ -943,45 +1027,40 @@ const TopLine = () => (
 /** Photos of the advantage cards, by card title. Free to use under the Unsplash License.
  *  To use your own photo, put it in /public/images/advantages/ and replace `image`
  *  with its path, such as "/images/advantages/team.jpg".
- *  A card whose title is not in this list shows only its icon. */
+ *  A card whose title is not in this list stays white on hover. */
 const advantagePhoto = (id: string) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=560&q=80`;
 
-const advantagePhotos: Record<string, { image: string; alt: string }> = {
+const advantagePhotos: Record<string, { image: string }> = {
   // unsplash.com/photos/HtBlQdxfG9k
   "Experienced Professionals": {
     // Zoomed in on the drawing, so the logo on the shirt is not shown.
     image: `${advantagePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`,
-    alt: "Architect drawing a floor plan with a pencil and ruler",
   },
   // unsplash.com/photos/3QzMBrvCeyQ
   "AIA-Trained Professionals": {
     image: advantagePhoto("1608303588026-884930af2559"),
-    alt: "Hands reviewing architectural drawings on a desk",
   },
   // unsplash.com/photos/QckxruozjRg
   "Dedicated Client Teams": {
     image: advantagePhoto("1522071820081-009f0129c71c"),
-    alt: "Team working together on laptops around a table",
   },
   // unsplash.com/photos/QrPDA15pRkM
   "Time-Zone Alignment": {
     image: advantagePhoto("1525562929550-63ef340cfe1d"),
-    alt: "Wall clocks showing the time in different cities",
   },
   // unsplash.com/photos/BeVGrXEktIk
   "24/7 Support": {
     image: advantagePhoto("1553775282-20af80779df7"),
-    alt: "Support headset beside a laptop",
   },
   // unsplash.com/photos/lVWozBOVY2M
   "Your Standards, Our Workflow": {
     image: advantagePhoto("1618385455730-2571c38966b7"),
-    alt: "Building model open on a computer screen",
   },
 };
 
-/** Reasons to choose the team: a photo on top with the icon over its lower edge. */
+/** Reasons to choose the team. Plain white cards with a number; on hover a photo fades in
+ *  as the background with a dark red shade, and the text turns white. */
 export const AdvantageCards = ({
   benefits: b,
   label,
@@ -998,35 +1077,54 @@ export const AdvantageCards = ({
           title={b.title}
           text={b.text}
         />
-        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {b.items.map((i) => {
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {b.items.map((i, n) => {
             const photo = advantagePhotos[i.title];
+            const onPhoto = (style: string) => (photo ? style : "");
             return (
               <li
                 key={i.title}
-                className={`${card} group relative flex flex-col overflow-hidden`}
+                className="group relative isolate flex min-h-[290px] flex-col overflow-hidden rounded-[22px] border border-brand/12 bg-white px-7 pt-7 pb-8 shadow-[0_18px_40px_-28px_#90000a66] transition-shadow duration-500 ease-out-expo hover:shadow-[0_30px_60px_-26px_#90000a99]"
               >
+                {/* Soft red glow in the top-right corner */}
+                <span
+                  aria-hidden
+                  className="absolute -top-20 -right-20 -z-10 size-56 rounded-full bg-brand/10 blur-2xl"
+                />
                 {photo && (
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  >
                     <Image
                       src={photo.image}
-                      alt={photo.alt}
+                      alt=""
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
-                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 640px"
+                      className="scale-110 object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-100 motion-reduce:transition-none"
                     />
+                    <span className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/75 to-brand-dark/40" />
                   </div>
                 )}
-                <div className={`relative px-7 pb-8 ${photo ? "" : "pt-8"}`}>
-                  <div className={photo ? "-mt-7" : ""}>
-                    <RedIcon icon={i.icon || "check"} />
-                  </div>
+                <span
+                  aria-hidden
+                  className={`${semi} self-start bg-linear-to-br from-brand to-brand-dark bg-clip-text text-[52px]/[1] font-extrabold text-transparent transition-colors duration-500 ${onPhoto("group-hover:text-white")}`}
+                >
+                  {String(n + 1).padStart(2, "0")}
+                </span>
+                <div className="mt-9">
                   <h3
-                    className={`${semi} mt-5 text-[19px]/[26px] font-bold text-slate-900`}
+                    className={`${semi} text-[21px]/[28px] font-bold text-slate-900 transition-colors duration-500 ${onPhoto("group-hover:text-white!")}`}
                   >
                     {i.title}
                   </h3>
-                  <p className="mt-2.5 text-[15px]/[25px] text-slate-600">
+                  <span
+                    aria-hidden
+                    className="mt-3 block h-[3px] w-9 rounded-full bg-brand transition-all duration-500 ease-out-expo group-hover:w-20"
+                  />
+                  <p
+                    className={`mt-3.5 text-[15px]/[25px] text-slate-600 transition-colors duration-500 ${onPhoto("group-hover:text-white/85!")}`}
+                  >
                     {i.text}
                   </p>
                 </div>
@@ -1061,50 +1159,58 @@ const listGroups = (html = "") => {
 
 const groupIcons = ["cube", "ruler", "clipboard"];
 
-/** Deliverables: picture on the left, one card per group on the right. */
+/** Deliverables: light section, one card per group with a red header and a tick list. */
 export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) => {
   const { groups, note } = listGroups(d.html);
   if (groups.length === 0) return <Detailing detailing={d} />;
   return (
-    <section data-keep-bg="ink" className={`${dark} py-14 lg:py-[88px]`}>
+    <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
-        <SectionHead label={d.label} title={d.title} light />
-        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[474fr_622fr] lg:gap-10">
-          <Picture
-            src={d.image}
-            className="aspect-4/3 rounded-[20px] border border-white/15 lg:aspect-auto lg:h-full lg:min-h-[420px]"
-          />
-          <ul className="grid gap-5">
-            {groups.map((g, n) => (
+        <SectionHead label={d.label} title={d.title} />
+        <ul className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-3">
+          {groups.map((g, n) => {
+            const icon = groupIcons[n % groupIcons.length];
+            return (
               <li
                 key={g.title}
-                className="group rounded-[20px] border border-white/12 bg-white/5 p-6 transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-white/30 hover:bg-white/10 lg:p-7"
+                className="group flex flex-col overflow-hidden rounded-[24px] border border-brand/15 bg-white transition-colors duration-500 hover:border-brand/50"
               >
-                <div className="flex items-center gap-4">
-                  <RedIcon icon={groupIcons[n % groupIcons.length]} size={48} />
-                  <h3 className={`${semi} text-[20px]/[28px] font-bold text-white!`}>
+                <div className="relative flex items-center gap-4 overflow-hidden bg-linear-to-br from-brand to-brand-dark px-7 py-7 text-white">
+                  {/* Large faint icon in the corner of the header */}
+                  <Icon
+                    name={icon}
+                    size={128}
+                    strokeWidth={1}
+                    className="pointer-events-none absolute -right-5 -bottom-9 text-white/15"
+                  />
+                  <span className="relative flex size-13 shrink-0 items-center justify-center rounded-[15px] bg-white text-brand">
+                    <Icon name={icon} size={24} strokeWidth={2} />
+                  </span>
+                  <h3
+                    className={`${semi} relative text-[22px]/[28px] font-bold text-white!`}
+                  >
                     {g.title}
                   </h3>
                 </div>
-                <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                <ul className="grow px-7 py-4">
                   {g.items.map((t) => (
                     <li
                       key={t}
-                      className="flex items-start gap-3 text-[15px]/[22px] text-white/85"
+                      className="flex items-start gap-3.5 border-b border-line py-4 text-[16px]/[24px] font-medium text-slate-700 last:border-0"
                     >
-                      <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
-                        <Icon name="tick" size={10} strokeWidth={4} />
+                      <span className="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                        <Icon name="tick" size={11} strokeWidth={4} />
                       </span>
                       {t}
                     </li>
                   ))}
                 </ul>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
         {note && (
-          <p className="mt-8 text-center text-[15px]/[25px] text-white/70">
+          <p className="mx-auto mt-8 w-fit max-w-full rounded-[16px] border border-brand/15 bg-white px-6 py-3.5 text-center text-[15px]/[24px] font-medium text-slate-700">
             {note}
           </p>
         )}
@@ -1113,7 +1219,55 @@ export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) =>
   );
 };
 
-/** Building types: icon and name in one row, without empty space below. */
+/** Photos of the building types, by title. Free to use under the Unsplash License.
+ *  To use your own photo, put it in /public/images/applications/ and replace `image`. */
+const applicationPhoto = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=700&q=80`;
+
+const applicationPhotos: Record<string, { image: string; alt: string }> = {
+  // unsplash.com/photos/4453DIQWtsQ
+  "Residential Buildings": {
+    image: applicationPhoto("1624204386084-dd8c05e32226"),
+    alt: "Apartment building with glass balconies at sunset",
+  },
+  // unsplash.com/photos/Wm8opOd-MDE
+  "Commercial Buildings": {
+    image: applicationPhoto("1621831337128-35676ca30868"),
+    alt: "Curved glass commercial building",
+  },
+  // unsplash.com/photos/eHD8Y1Znfpk
+  "Office and Corporate Spaces": {
+    image: applicationPhoto("1497366811353-6870744d04b2"),
+    alt: "Meeting table in a bright modern office",
+  },
+  // unsplash.com/photos/Accg0bUgp7k
+  "Hospitality Projects": {
+    image: applicationPhoto("1758193783649-13371d7fb8dd"),
+    alt: "Hotel lobby with a marble reception desk",
+  },
+  // unsplash.com/photos/PDRFeeDniCk
+  "Educational Facilities": {
+    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
+    alt: "Classroom with rows of desks",
+  },
+  // unsplash.com/photos/IKf-H_mPoh0
+  "Institutional Buildings": {
+    image: applicationPhoto("1656849093674-937910978e7a"),
+    alt: "Public library with open floors and white stairs",
+  },
+  // unsplash.com/photos/hMMbIptXPjI
+  "Retail and Mixed-Use Developments": {
+    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
+    alt: "Shopping mall interior with escalators",
+  },
+  // unsplash.com/photos/Dqvb5xO0_Vg
+  "Renovation and Retrofit Projects": {
+    image: applicationPhoto("1718816281270-ed6ef8357859"),
+    alt: "Large room under renovation",
+  },
+};
+
+/** Building types: photo cards with the name on the photo. */
 export const ApplicationCards = ({
   industries: s,
 }: {
@@ -1128,21 +1282,39 @@ export const ApplicationCards = ({
           title={s.title}
           text={s.text}
         />
-        <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-          {s.items.map((i) => (
-            <li
-              key={i.title}
-              className={`${card} group relative flex items-center gap-4 overflow-hidden p-5`}
-            >
-              <TopLine />
-              <RedIcon icon={i.icon} size={52} />
-              <h3
-                className={`${semi} text-[16px]/[22px] font-bold text-slate-900`}
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          {s.items.map((i) => {
+            const photo = applicationPhotos[i.title];
+            return (
+              <li
+                key={i.title}
+                className="group relative isolate flex aspect-[8/7] flex-col justify-end overflow-hidden rounded-[22px] bg-linear-to-br from-slate-800 to-slate-900 p-6"
               >
-                {i.title}
-              </h3>
-            </li>
-          ))}
+                {photo && (
+                  <Image
+                    src={photo.image}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    className="-z-20 object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                  />
+                )}
+                <span
+                  aria-hidden
+                  className="absolute inset-0 -z-10 bg-linear-to-t from-slate-900/95 via-slate-900/35 to-transparent"
+                />
+                <span
+                  aria-hidden
+                  className="block h-[3px] w-8 rounded-full bg-brand transition-all duration-500 ease-out-expo group-hover:w-16"
+                />
+                <h3
+                  className={`${semi} mt-3 text-[19px]/[25px] font-bold text-white!`}
+                >
+                  {i.title}
+                </h3>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
@@ -3148,6 +3320,116 @@ export const Questions = ({
         />
         <div className="mx-auto mt-10 max-w-[900px] lg:mt-14">
           <Faq items={f.items} variant={lines ? "lines" : "boxes"} />
+        </div>
+      </div>
+    </section>
+  );
+
+/** Hides the "Project files" block of the form and the confidentiality note right after it.
+ *  The block is found by its email link; anything that holds a form field is never hidden. */
+const fileLink = 'a[href^="mailto:"][href*="Project%20files"]';
+const noFields = ":not(:has(input, select, textarea, button))";
+const compactFormCss = `
+.compact-form :has(${fileLink})${noFields},
+.compact-form :has(${fileLink})${noFields} + :not(input, select, textarea, button, [role])${noFields},
+.compact-form ${fileLink} { display: none !important; }
+.compact-form :has(textarea) { min-height: 0 !important; height: auto !important; }
+.compact-form textarea { resize: none; }`;
+
+/** Questions on the left, the enquiry form on the right, both with the same top and bottom. */
+export const QuestionsWithForm = ({ faqs: f }: { faqs: C["faqs"] }) => (
+  <section
+    id="contact"
+    className={`${tint} scroll-mt-24 py-14 lg:py-[88px] [&_*]:shadow-none!`}
+  >
+    <style dangerouslySetInnerHTML={{ __html: compactFormCss }} />
+    <div className={box}>
+      <SectionHead label={f.label} title={f.title} />
+      <div className="mt-10 lg:mt-14">
+        <MatchHeight
+          left={<Faq items={f.items} variant="boxes" />}
+          right={<QuoteForm />}
+        />
+      </div>
+    </div>
+  </section>
+);
+
+/** Line drawing of a building with a tree, in perspective. Own artwork. */
+const BlueprintBuilding = ({ className = "" }: { className?: string }) => (
+  <svg
+    aria-hidden
+    viewBox="0 0 720 580"
+    fill="none"
+    stroke="currentColor"
+    strokeLinecap="round"
+    className={className}
+  >
+    <path
+      strokeWidth={1}
+      opacity={0.45}
+      d="M0 84L290 186M0 118L290 210M0 212L290 277M0 84L0 212M44 99L44 222M84 114L84 231M120 127L120 239M154 138L154 246M186 149L186 253M214 160L214 260M241 169L241 266M267 178L267 271M290 186L290 277M0 236L290 293M0 262L290 312M0 372L290 389M0 236L0 372M44 245L44 375M84 253L84 377M120 260L120 379M154 267L154 381M186 273L186 383M214 278L214 385M241 284L241 386M267 289L267 388M290 293L290 389M0 392L290 403M0 500L290 479M0 392L0 500M56 394L56 496M105 396L105 492M150 398L150 489M190 399L190 486M226 401L226 484M260 402L260 481M290 403L290 479M290 365L372 373M290 374L372 380M384 362L506 376M384 375L506 386M384 473L506 464M384 362L384 473M409 365L409 471M431 367L431 469M452 370L452 468M471 372L471 466M489 374L489 465M506 376L506 464M0 540L560 477M0 560L520 491"
+    />
+    <path
+      strokeWidth={1}
+      opacity={0.6}
+      d="M585 458L585 412M585 412L597 382M597 382L615 368M615 368L630 365M630 365L643 366M643 366L651 369M643 366L651 364M630 365L641 357M641 357L650 354M641 357L645 348M615 368L621 353M621 353L631 348M631 348L639 348M631 348L636 342M621 353L622 340M622 340L625 331M622 340L617 332M597 382L596 360M596 360L599 345M599 345L607 336M607 336L615 332M607 336L609 328M599 345L595 333M595 333L595 324M595 333L588 326M596 360L586 347M586 347L587 336M587 336L590 328M587 336L584 328M586 347L577 339M577 339L574 331M577 339L568 338M597 382L605 361M605 361L617 349M617 349L630 345M630 345L640 348M630 345L636 338M617 349L621 337M621 337L629 330M621 337L620 327M605 361L602 346M602 346L605 335M605 335L609 329M605 335L603 328M602 346L596 336M596 336L596 328M596 336L589 331M585 412L565 382M565 382L565 355M565 355L573 338M573 338L586 329M586 329L596 327M586 329L592 320M573 338L572 323M572 323L575 314M572 323L567 314M565 355L555 336M555 336L555 320M555 320L562 310M555 320L552 308M555 336L540 327M540 327L535 316M540 327L528 326M565 382L543 370M543 370L530 357M530 357L525 345M525 345L524 336M525 345L519 339M530 357L519 352M519 352L514 345M519 352L510 352M543 370L524 368M524 368L511 362M511 362L505 353M511 362L501 362M524 368L511 371M511 371L501 369M511 371L504 376M565 382L548 362M548 362L544 345M544 345L546 333M546 333L552 325M546 333L543 324M544 345L536 334M536 334L533 324M536 334L527 330M548 362L532 354M532 354L524 342M524 342L524 330M524 342L514 336M532 354L518 353M518 353L510 348M518 353L509 355M585 412L587 380M587 380L602 358M602 358L620 347M620 347L637 348M637 348L648 354M637 348L649 345M620 347L630 334M630 334L642 330M630 334L633 322M602 358L603 340M603 340L610 328M610 328L620 322M610 328L611 317M603 340L596 329M596 329L596 318M596 329L588 323M587 380L575 358M575 358L571 341M571 341L573 327M573 327L580 319M573 327L568 317M571 341L563 331M563 331L561 323M563 331L554 326M575 358L558 349M558 349L552 336M552 336L554 325M552 336L545 329M558 349L545 346M545 346L537 341M545 346L536 349M587 380L586 358M586 358L592 342M592 342L602 333M602 333L612 329M602 333L606 323M592 342L591 330M591 330L593 323M591 330L587 322M586 358L580 342M580 342L582 329M582 329L586 321M582 329L578 320M580 342L572 332M572 332L568 324M572 332L562 329M461 470L465 461M465 461L474 460M474 460L479 470M473 469L477 459M477 459L488 458M488 458L493 469M485 468L490 457M490 457L501 456M501 456L507 468M501 467L504 458M504 458L513 457M513 457L517 467M513 466L517 456M517 456L527 456M527 456L531 466M526 465L530 456M530 456L539 455M539 455L544 465M539 464L543 455M543 455L552 454M552 454L557 464M552 462L555 453M555 453L566 452M566 452L570 462M566 461L569 453M569 453L578 452M578 452L582 461M578 460L582 452M582 452L591 451M591 451L596 460M592 459L595 451M595 451L604 450M604 450L608 459M602 458L607 448M607 448L618 447M618 447L624 458M617 457L620 448M620 448L631 447M631 447L635 457M629 456L633 446M633 446L644 445M644 445L649 456M641 456L646 446M646 446L657 445M657 445L663 456M658 456L661 449M661 449L669 448M669 448L672 456"
+    />
+    <path
+      strokeWidth={2}
+      d="M0 60L330 185M0 84L330 201M330 185L330 201M0 212L372 295M0 236L372 310M372 295L372 310M0 372L372 394M0 392L372 406M372 394L372 406M290 186L290 277M290 293L290 389M290 403L290 479M352 306L352 393M340 405L340 476M352 406L352 475M372 349L520 369M372 361L520 377M520 369L520 463M0 500L620 456M0 522L600 466"
+    />
+  </svg>
+);
+
+/** Closing call to action: centered text between two building drawings. */
+export const BlueprintCta = ({
+  closing: c,
+  buttons,
+}: {
+  closing: C["closing"];
+  /** The first button is red. */
+  buttons: { label: string; href: string }[];
+}) =>
+  c.title && (
+    <section
+      data-keep-bg="ink"
+      className={`${dark} relative isolate overflow-hidden py-24 lg:py-[150px]`}
+    >
+      {/* Drawing grid, red glow, floor lines */}
+      <span
+        aria-hidden
+        className="absolute inset-0 -z-20 bg-[linear-gradient(#ffffff0a_1px,transparent_1px),linear-gradient(90deg,#ffffff0a_1px,transparent_1px)] bg-[size:64px_64px]"
+      />
+      <span
+        aria-hidden
+        className="absolute top-1/2 left-1/2 -z-20 h-[420px] w-[760px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/20 blur-[110px]"
+      />
+      <BlueprintBuilding className="absolute bottom-0 left-0 -z-10 w-[78%] max-w-[600px] text-white/20 sm:w-[42%] lg:w-[34%] lg:text-white/55 2xl:w-[38%]" />
+      <BlueprintBuilding className="absolute right-0 bottom-0 -z-10 hidden w-[42%] max-w-[600px] -scale-x-100 text-white/20 sm:block lg:w-[34%] lg:text-white/55 2xl:w-[38%]" />
+
+      <div className={`${box} text-center`}>
+        <h2
+          className={`${semi} mx-auto max-w-[680px] text-[30px]/[1.18] font-extrabold text-white! lg:text-[46px]/[1.15]`}
+        >
+          {c.title}
+        </h2>
+        <Bar className="mx-auto mt-6" />
+        <div className="mx-auto mt-6 max-w-[560px] text-[16px]/[27px] text-white/85 lg:text-[17px]/[29px] [&_p]:mb-0!">
+          <Paragraphs text={c.text} />
+        </div>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          {buttons.map((b, n) => (
+            <Button
+              key={b.label}
+              href={b.href}
+              tone={n === 0 ? "red" : "ghost"}
+              size={17}
+              arrow={n === 0}
+            >
+              {b.label}
+            </Button>
+          ))}
         </div>
       </div>
     </section>
