@@ -698,14 +698,12 @@ export const scopeItems = (html = ""): string[] => {
     .filter(Boolean);
 };
 
-/** Round green "done" badge with a thick white tick. */
+/** Round "done" badge in the brand red with a thick white tick. */
 const DoneIcon = () => (
   <span
     aria-hidden
-    className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#4d9a06] bg-linear-to-b from-[#a4e02a] to-[#5fb60a] shadow-[0_4px_10px_-4px_#4d9a0699]"
+    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-dark shadow-[0_6px_14px_-6px_#90000a99]"
   >
-    {/* Soft shine on the upper half */}
-    <span className="absolute inset-x-1 top-px h-[42%] rounded-full bg-linear-to-b from-white/50 to-white/0" />
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -713,7 +711,7 @@ const DoneIcon = () => (
       strokeWidth={4.5}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="relative size-5 drop-shadow-[0_1px_1px_#3b7a0499]"
+      className="size-5"
     >
       <path d="M5 12.8l4.6 4.6L19 7.6" />
     </svg>
