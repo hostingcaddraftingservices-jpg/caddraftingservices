@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "@/components/SiteImage";
 import Icon from "@/components/Icon";
 import Faq from "@/components/service/exact/Faq";
- import QuoteForm from "@/components/service/exact/QuoteForm";
+import MatchHeight from "@/components/service/exact/MatchHeight";
+import QuoteForm from "@/components/service/exact/QuoteForm";
 import ServiceTabs from "@/components/service/exact/ServiceTabs";
 import BlogSlider from "@/components/service/exact/BlogSlider";
 import {
@@ -29,7 +30,6 @@ import {
 import type { ServiceData } from "@/components/service/parts";
 import { telHref } from "@/lib/ui";
 import TestimonialSlider from "./TestimonialSlider";
-import MatchHeight from "./MatchHeight";
 
 type C = ServiceData["c"];
 /** Same page column as the header (see the wrap utility in globals.css),
@@ -710,61 +710,27 @@ export const scopeItems = (html = ""): string[] => {
     .filter(Boolean);
 };
 
-/** Photos of the scope cards, by card title. Free to use under the Unsplash License.
- *  To use your own photo, put it in /public/images/scope/ and replace `image`
- *  with its path, such as "/images/scope/floor-plans.jpg". */
-const scopePhoto = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=500&q=80`;
+/** Round "done" badge in the brand red with a thick white tick. */
+const DoneIcon = () => (
+  <span
+    aria-hidden
+    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-dark shadow-[0_6px_14px_-6px_#90000a99]"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#ffffff"
+      strokeWidth={4.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+    >
+      <path d="M5 12.8l4.6 4.6L19 7.6" />
+    </svg>
+  </span>
+);
 
-const scopePhotos: Record<string, { image: string; alt: string }> = {
-  // unsplash.com/photos/C-zio8nFBDg
-  "Revit Architectural Modeling": {
-    image: scopePhoto("1653164488636-7407bec89281"),
-    alt: "Scale model of a modern house",
-  },
-  // unsplash.com/photos/1hEhb26Bn20
-  "Design Development Support": {
-    image: scopePhoto("1782879549420-7cd9dc53d334"),
-    alt: "Building model in front of design drawings",
-  },
-  // unsplash.com/photos/Yn8D5B8C-eY
-  "BIM-Based Documentation": {
-    image: scopePhoto("1603901622056-0a5bee231395"),
-    alt: "Architectural drawing set with drafting tools",
-  },
-  // unsplash.com/photos/SAFF_1rWBqE
-  "Floor Plans and Elevations": {
-    image: scopePhoto("1610650394144-a778795cf585"),
-    alt: "Floor plan on a desk with pencils",
-  },
-  // unsplash.com/photos/2I97rhkrquY
-  "Building Sections and Details": {
-    image: scopePhoto("1787742837882-1d32e269aafe"),
-    alt: "Section model showing the inside of a domed building",
-  },
-  // unsplash.com/photos/bD7aP_shHcs
-  "Door and Window Schedules": {
-    image: scopePhoto("1747555094127-9a922d56a64c"),
-    alt: "Building facade with rows of windows",
-  },
-  // unsplash.com/photos/Mb32AJpqd-g
-  "Architectural Model Updates": {
-    image: scopePhoto("1624066969616-69b0b0301d4d"),
-    alt: "Site model of buildings with trees",
-  },
-  // unsplash.com/photos/S3cF3QeZ7Zs
-  "Revit Family Integration": {
-    image: scopePhoto("1770200574989-a4cca2c70c00"),
-    alt: "Office layout drawing with furniture",
-  },
-  // unsplash.com/photos/fteR0e2BzKo
-  "Model Quality Checks": {
-    image: scopePhoto("1542621334-a254cf47733d"),
-    alt: "Pencil checking dimensions on a drawing",
-  },
-};
-
-/** Production scope: photo cards with a number pill, a red bar and the title. */
+/** Production scope: centered title and one card with a done tick per entry. */
 export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
   const items = scopeItems(detail.html);
   if (!detail.title || items.length === 0) return null;
@@ -772,42 +738,20 @@ export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
     <section className="py-14 lg:py-[88px]">
       <div className={box}>
         <SectionHead label={detail.label} title={detail.title} />
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {items.map((item, n) => {
-            const photo = scopePhotos[item];
-            return (
-              <li key={item} className={`${card} group rounded-[26px]! p-4`}>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-linear-to-br from-brand to-brand-dark">
-                  {photo && (
-                    <Image
-                      src={photo.image}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                      className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                    />
-                  )}
-                  <span
-                    aria-hidden
-                    className="absolute top-3 left-3 rounded-full bg-white/95 px-3.5 py-2 text-[13px]/[1] font-extrabold tracking-[1px] text-brand shadow-[0_6px_16px_-8px_#12080966]"
-                  >
-                    {String(n + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div className="px-2 pt-6 pb-3">
-                  <span
-                    aria-hidden
-                    className="block h-[3px] w-8 rounded-full bg-brand transition-all duration-500 ease-out-expo group-hover:w-14"
-                  />
-                  <h3
-                    className={`${semi} mt-3.5 text-[20px]/[26px] font-extrabold text-slate-900 transition-colors duration-300 group-hover:text-brand`}
-                  >
-                    {item}
-                  </h3>
-                </div>
-              </li>
-            );
-          })}
+        <ul className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+          {items.map((item) => (
+            <li
+              key={item}
+              className="flex items-center gap-3 rounded-[12px] border border-line bg-white px-5 py-3.5 shadow-[0_2px_12px_#1208090a]"
+            >
+              <DoneIcon />
+              <h3
+                className={`${semi} text-[15px]/[21px] font-bold text-slate-900`}
+              >
+                {item}
+              </h3>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
@@ -1084,7 +1028,7 @@ export const AdvantageCards = ({
             return (
               <li
                 key={i.title}
-                className="group relative isolate flex min-h-[290px] flex-col overflow-hidden rounded-[22px] border border-brand/12 bg-white px-7 pt-7 pb-8 shadow-[0_18px_40px_-28px_#90000a66] transition-shadow duration-500 ease-out-expo hover:shadow-[0_30px_60px_-26px_#90000a99]"
+                className="group relative isolate flex min-h-[230px] flex-col overflow-hidden rounded-[22px] border border-brand/12 bg-white px-7 pt-7 pb-8 shadow-[0_18px_40px_-28px_#90000a66] transition-shadow duration-500 ease-out-expo hover:shadow-[0_30px_60px_-26px_#90000a99]"
               >
                 {/* Soft red glow in the top-right corner */}
                 <span
@@ -1108,13 +1052,13 @@ export const AdvantageCards = ({
                 )}
                 <span
                   aria-hidden
-                  className={`${semi} self-start bg-linear-to-br from-brand to-brand-dark bg-clip-text text-[52px]/[1] font-extrabold text-transparent transition-colors duration-500 ${onPhoto("group-hover:text-white")}`}
+                  className={`${semi} self-start bg-linear-to-br from-brand to-brand-dark bg-clip-text text-[23px]/[30px] lg:text-[26px]/[33px] font-extrabold text-transparent transition-colors duration-500 ${onPhoto("group-hover:text-white")}`}
                 >
                   {String(n + 1).padStart(2, "0")}
                 </span>
-                <div className="mt-9">
+                <div className="mt-3">
                   <h3
-                    className={`${semi} text-[21px]/[28px] font-bold text-slate-900 transition-colors duration-500 ${onPhoto("group-hover:text-white!")}`}
+                    className={`${semi} text-[23px]/[30px] lg:text-[26px]/[33px] font-bold text-slate-900 transition-colors duration-500 ${onPhoto("group-hover:text-white!")}`}
                   >
                     {i.title}
                   </h3>
@@ -1222,7 +1166,7 @@ export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) =>
 /** Photos of the building types, by title. Free to use under the Unsplash License.
  *  To use your own photo, put it in /public/images/applications/ and replace `image`. */
 const applicationPhoto = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=700&q=80`;
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=500&q=80`;
 
 const applicationPhotos: Record<string, { image: string; alt: string }> = {
   // unsplash.com/photos/4453DIQWtsQ
@@ -1267,7 +1211,7 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
   },
 };
 
-/** Building types: photo cards with the name on the photo. */
+/** Building types: white cards with a photo, a number pill and the name, four in a row. */
 export const ApplicationCards = ({
   industries: s,
 }: {
@@ -1283,32 +1227,32 @@ export const ApplicationCards = ({
           text={s.text}
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-          {s.items.map((i) => {
+          {s.items.map((i, n) => {
             const photo = applicationPhotos[i.title];
             return (
               <li
                 key={i.title}
-                className="group relative isolate flex aspect-[8/7] flex-col justify-end overflow-hidden rounded-[22px] bg-linear-to-br from-slate-800 to-slate-900 p-6"
+                className="group rounded-[28px] border border-line bg-white p-5 transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/40"
               >
-                {photo && (
-                  <Image
-                    src={photo.image}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
-                    className="-z-20 object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                  />
-                )}
-                <span
-                  aria-hidden
-                  className="absolute inset-0 -z-10 bg-linear-to-t from-slate-900/95 via-slate-900/35 to-transparent"
-                />
-                <span
-                  aria-hidden
-                  className="block h-[3px] w-8 rounded-full bg-brand transition-all duration-500 ease-out-expo group-hover:w-16"
-                />
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-slate-100">
+                  {photo && (
+                    <Image
+                      src={photo.image}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                      className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                    />
+                  )}
+                  <span
+                    aria-hidden
+                    className="absolute top-3 left-3 rounded-full bg-white/95 px-3.5 py-2 text-[13px]/[1] font-extrabold tracking-[.5px] text-brand"
+                  >
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
+                </div>
                 <h3
-                  className={`${semi} mt-3 text-[19px]/[25px] font-bold text-white!`}
+                  className={`${semi} px-1 pt-6 pb-3 text-[20px]/[25px] font-extrabold text-balance text-slate-900 transition-colors duration-300 group-hover:text-brand`}
                 >
                   {i.title}
                 </h3>
