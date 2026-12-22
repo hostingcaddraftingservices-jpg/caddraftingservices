@@ -413,6 +413,32 @@ export const Numbers = ({
   </section>
 );
 
+/** Trust points in the look of the numbers strip: the first word is large, the rest is below it. */
+export const TrustBar = ({ points }: { points: string[] }) =>
+  points.length > 0 && (
+    <section aria-label="Why teams trust us" className="py-9">
+      <ul
+        className={`${box} grid grid-cols-2 gap-x-6 gap-y-7 text-center lg:grid-cols-4`}
+      >
+        {points.map((point) => {
+          const [first, ...rest] = point.split(" ");
+          return (
+            <li key={point}>
+              <span
+                className={`${semi} block text-[27px]/[34px] font-extrabold text-slate-900 lg:text-[40px]/[44px]`}
+              >
+                {first}
+              </span>{" "}
+              <span className="mt-1.5 block text-[14px]/[22px] font-semibold text-slate-600 lg:text-[15px]/[24px]">
+                {rest.join(" ")}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
 /** Software, file formats, or client logos. Without items, the software logos of the home page are shown. */
 /** Client logos, same as the live site (bimprous.com). */
 const staticLogos = [
@@ -710,16 +736,16 @@ export const scopeItems = (html = ""): string[] => {
     .filter(Boolean);
 };
 
-/** Round "done" badge in the brand red with a thick white tick. */
+/** Round white "done" badge with a thick red tick, for red cards. */
 const DoneIcon = () => (
   <span
     aria-hidden
-    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-dark shadow-[0_6px_14px_-6px_#90000a99]"
+    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-brand"
   >
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#ffffff"
+      stroke="currentColor"
       strokeWidth={4.5}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -742,11 +768,11 @@ export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
           {items.map((item) => (
             <li
               key={item}
-              className="flex items-center gap-3 rounded-[12px] border border-line bg-white px-5 py-3.5 shadow-[0_2px_12px_#1208090a]"
+              className="flex items-center gap-3 rounded-[12px] bg-linear-to-br from-brand to-brand-dark px-5 py-3.5"
             >
               <DoneIcon />
               <h3
-                className={`${semi} text-[15px]/[21px] font-bold text-slate-900`}
+                className={`${semi} text-[15px]/[21px] font-bold text-white!`}
               >
                 {item}
               </h3>
@@ -998,7 +1024,7 @@ const advantagePhotos: Record<string, { image: string }> = {
     image: advantagePhoto("1553775282-20af80779df7"),
   },
   // unsplash.com/photos/lVWozBOVY2M
-  "Your Standards, Our Workflow": {
+  "Zero-Friction Production": {
     image: advantagePhoto("1618385455730-2571c38966b7"),
   },
 };
@@ -1338,6 +1364,20 @@ const gridCols = (count: number) => {
   return "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 };
 
+/** Photos behind the service cards on hover, by card title. Free to use under the Unsplash License.
+ *  To use your own photo, put it in /public/images/services/ and replace the link. */
+const servicePhoto = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=800&q=80`;
+
+const servicePhotos: Record<string, string> = {
+  // unsplash.com/photos/C-zio8nFBDg
+  "Architectural BIM Modeling Services": servicePhoto("1653164488636-7407bec89281"),
+  // unsplash.com/photos/S3cF3QeZ7Zs
+  "Revit Family Creation Services": servicePhoto("1770200574989-a4cca2c70c00"),
+  // unsplash.com/photos/Yn8D5B8C-eY
+  "Architectural CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
+};
+
 export const IconCards = ({
   offerings: o,
   helper,
@@ -1364,12 +1404,30 @@ export const IconCards = ({
           className={`mt-10 grid gap-[18px] lg:mt-14 ${gridCols(o.items.length)}`}
         >
           {o.items.map((item, n) => {
+            const photo = cta ? servicePhotos[item.title] : undefined;
+            const onPhoto = (style: string) => (photo ? style : "");
             const inside = (
               <>
+                {/* Photo that fades in behind the text on hover */}
+                {photo && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  >
+                    <Image
+                      src={photo}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
+                      className="scale-110 object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-100 motion-reduce:transition-none"
+                    />
+                    <span className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/80 to-brand-dark/45" />
+                  </span>
+                )}
                 {/* Large faint number in the top-right corner, turns red on hover */}
                 <span
                   aria-hidden
-                  className={`${semi} pointer-events-none absolute top-5 right-6 text-[60px]/[1] font-extrabold text-slate-900/[.05] transition-colors duration-500 group-hover:text-brand/15 lg:top-6 lg:right-7 lg:text-[64px]`}
+                  className={`${semi} pointer-events-none absolute top-5 right-6 text-[60px]/[1] font-extrabold text-slate-900/[.05] transition-colors duration-500 ${photo ? "group-hover:text-white/40" : "group-hover:text-brand/15"} lg:top-6 lg:right-7 lg:text-[64px]`}
                 >
                   {String(n + 1).padStart(2, "0")}
                 </span>
@@ -1380,23 +1438,23 @@ export const IconCards = ({
                 {/* Title and text below the icon */}
                 <div className="relative mt-6">
                   <h3
-                    className={`${semi} text-[20px]/[1.25] font-bold text-slate-900 lg:text-[19px]/[1.3]`}
+                    className={`${semi} text-[20px]/[1.25] font-bold text-slate-900 lg:text-[19px]/[1.3] ${onPhoto("transition-colors duration-500 group-hover:text-white!")}`}
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-[15px]/[1.6] whitespace-pre-line text-slate-600 lg:text-[14.5px]/[1.6]">
+                  <p className={`mt-2.5 text-[15px]/[1.6] whitespace-pre-line text-slate-600 lg:text-[14.5px]/[1.6] ${onPhoto("transition-colors duration-500 group-hover:text-white/85!")}`}>
                     {item.text}
                   </p>
                 </div>
                 {cta && item.href && (
-                  <span className="relative mt-auto pt-5 text-[15px]/[20px] font-bold text-brand">
+                  <span className={`relative mt-auto pt-5 text-[15px]/[20px] font-bold text-brand ${onPhoto("transition-colors duration-500 group-hover:text-white!")}`}>
                     {cta} <span aria-hidden>→</span>
                   </span>
                 )}
               </>
             );
             /* Card grows with its text, so nothing spills out. Cards in one row share the same height. */
-            const style = `group relative flex min-h-[300px] flex-col overflow-hidden ${card} p-7`;
+            const style = `group relative isolate flex min-h-[300px] flex-col overflow-hidden ${card} p-7`;
             return (
               <li key={item.title} className="flex">
                 {item.href ? (
@@ -1953,7 +2011,14 @@ const stepItem = "border-t-[3px] border-slate-900 pt-[18px] last:border-brand";
 const stepsDummy =
   "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&h=750&q=80";
 
-export const Steps = ({ process: p }: { process: C["process"] }) => {
+export const Steps = ({
+  process: p,
+  red = false,
+}: {
+  process: C["process"];
+  /** Red cards with white text. */
+  red?: boolean;
+}) => {
   if (p.steps.length === 0) return null;
   const total = p.steps.length;
   return (
@@ -1982,24 +2047,34 @@ export const Steps = ({ process: p }: { process: C["process"] }) => {
             {p.steps.map((s, i) => (
               <li
                 key={s.title}
-                className={`group flex items-start gap-[22px] ${card} p-6 lg:px-8 lg:py-7 ${
-                  i === 0
-                    ? "border-brand/40! shadow-[0_24px_48px_-22px_#90000a59]!"
-                    : ""
+                className={`group flex items-start gap-[22px] p-6 lg:px-8 lg:py-7 ${
+                  red
+                    ? "rounded-[20px] bg-linear-to-br from-brand to-brand-dark transition-transform duration-500 ease-out-expo hover:-translate-y-1"
+                    : `${card} ${
+                        i === 0
+                          ? "border-brand/40! shadow-[0_24px_48px_-22px_#90000a59]!"
+                          : ""
+                      }`
                 }`}
               >
-                <Ring icon={s.icon || "check"} size={61} />
+                <Ring
+                  icon={s.icon || "check"}
+                  size={61}
+                  className={red ? "border-white! text-white!" : ""}
+                />
                 <div className="min-w-0 grow">
-                  <p className="text-[13px]/[13px] font-bold tracking-[1px] text-brand-dark uppercase">
+                  <p className={`text-[13px]/[13px] font-bold tracking-[1px] uppercase ${red ? "text-white!" : "text-brand-dark"}`}>
                     Step {i + 1}{" "}
-                    <span className="text-slate-400">/ {total}</span>
+                    <span className={red ? "text-white/75!" : "text-slate-400"}>
+                      / {total}
+                    </span>
                   </p>
                   <h3
-                    className={`${semi} mt-2.5 text-[18px]/[25.2px] font-bold text-slate-900 transition-colors group-hover:text-brand lg:text-[20px]/[28px]`}
+                    className={`${semi} mt-2.5 text-[18px]/[25.2px] font-bold lg:text-[20px]/[28px] ${red ? "text-white!" : "text-slate-900 transition-colors group-hover:text-brand"}`}
                   >
                     {s.title}
                   </h3>
-                  <p className="mt-2 text-[16px]/[26.4px] text-slate-600">
+                  <p className={`mt-2 text-[16px]/[26.4px] ${red ? "text-white/90!" : "text-slate-600"}`}>
                     {s.text}
                   </p>
                 </div>
@@ -3297,7 +3372,8 @@ const compactFormCss = `
 .compact-form :has(${fileLink})${noFields} + :not(input, select, textarea, button, [role])${noFields},
 .compact-form ${fileLink} { display: none !important; }
 .compact-form :has(textarea) { min-height: 0 !important; height: auto !important; }
-.compact-form textarea { resize: none; }`;
+.compact-form textarea { resize: none; }
+.compact-form { overflow: hidden; border: 1px solid #e2e6ee; border-radius: 24px; }`;
 
 /** Questions on the left, the enquiry form on the right, both with the same top and bottom. */
 export const QuestionsWithForm = ({ faqs: f }: { faqs: C["faqs"] }) => (
