@@ -940,7 +940,48 @@ const TopLine = () => (
   />
 );
 
-/** Reasons to choose the team: white icons on red tiles. */
+/** Photos of the advantage cards, by card title. Free to use under the Unsplash License.
+ *  To use your own photo, put it in /public/images/advantages/ and replace `image`
+ *  with its path, such as "/images/advantages/team.jpg".
+ *  A card whose title is not in this list shows only its icon. */
+const advantagePhoto = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=560&q=80`;
+
+const advantagePhotos: Record<string, { image: string; alt: string }> = {
+  // unsplash.com/photos/HtBlQdxfG9k
+  "Experienced Professionals": {
+    // Zoomed in on the drawing, so the logo on the shirt is not shown.
+    image: `${advantagePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`,
+    alt: "Architect drawing a floor plan with a pencil and ruler",
+  },
+  // unsplash.com/photos/3QzMBrvCeyQ
+  "AIA-Trained Professionals": {
+    image: advantagePhoto("1608303588026-884930af2559"),
+    alt: "Hands reviewing architectural drawings on a desk",
+  },
+  // unsplash.com/photos/QckxruozjRg
+  "Dedicated Client Teams": {
+    image: advantagePhoto("1522071820081-009f0129c71c"),
+    alt: "Team working together on laptops around a table",
+  },
+  // unsplash.com/photos/QrPDA15pRkM
+  "Time-Zone Alignment": {
+    image: advantagePhoto("1525562929550-63ef340cfe1d"),
+    alt: "Wall clocks showing the time in different cities",
+  },
+  // unsplash.com/photos/BeVGrXEktIk
+  "24/7 Support": {
+    image: advantagePhoto("1553775282-20af80779df7"),
+    alt: "Support headset beside a laptop",
+  },
+  // unsplash.com/photos/lVWozBOVY2M
+  "Your Standards, Our Workflow": {
+    image: advantagePhoto("1618385455730-2571c38966b7"),
+    alt: "Building model open on a computer screen",
+  },
+};
+
+/** Reasons to choose the team: a photo on top with the icon over its lower edge. */
 export const AdvantageCards = ({
   benefits: b,
   label,
@@ -958,23 +999,40 @@ export const AdvantageCards = ({
           text={b.text}
         />
         <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {b.items.map((i) => (
-            <li
-              key={i.title}
-              className={`${card} group relative overflow-hidden px-7 py-8`}
-            >
-              <TopLine />
-              <RedIcon icon={i.icon || "check"} />
-              <h3
-                className={`${semi} mt-6 text-[19px]/[26px] font-bold text-slate-900`}
+          {b.items.map((i) => {
+            const photo = advantagePhotos[i.title];
+            return (
+              <li
+                key={i.title}
+                className={`${card} group relative flex flex-col overflow-hidden`}
               >
-                {i.title}
-              </h3>
-              <p className="mt-2.5 text-[15px]/[25px] text-slate-600">
-                {i.text}
-              </p>
-            </li>
-          ))}
+                {photo && (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <Image
+                      src={photo.image}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className={`relative px-7 pb-8 ${photo ? "" : "pt-8"}`}>
+                  <div className={photo ? "-mt-7" : ""}>
+                    <RedIcon icon={i.icon || "check"} />
+                  </div>
+                  <h3
+                    className={`${semi} mt-5 text-[19px]/[26px] font-bold text-slate-900`}
+                  >
+                    {i.title}
+                  </h3>
+                  <p className="mt-2.5 text-[15px]/[25px] text-slate-600">
+                    {i.text}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
