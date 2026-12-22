@@ -1211,6 +1211,20 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
   },
 };
 
+/** Splits a title into two lines of similar length, always between words. */
+const twoLines = (title: string): string[] => {
+  const words = title.split(" ");
+  if (words.length < 2) return [title];
+  const options = words
+    .slice(1)
+    .map((_, i) => [
+      words.slice(0, i + 1).join(" "),
+      words.slice(i + 1).join(" "),
+    ]);
+  const longest = (lines: string[]) => Math.max(...lines.map((l) => l.length));
+  return options.reduce((best, o) => (longest(o) < longest(best) ? o : best));
+};
+
 /** Building types: white cards with a photo, a number pill and the name, four in a row. */
 export const ApplicationCards = ({
   industries: s,
@@ -1252,9 +1266,14 @@ export const ApplicationCards = ({
                   </span>
                 </div>
                 <h3
-                  className={`${semi} px-1 pt-6 pb-3 text-[20px]/[25px] font-extrabold text-balance text-slate-900 transition-colors duration-300 group-hover:text-brand`}
+                  className={`${semi} px-1 pt-6 pb-3 text-[20px]/[25px] font-extrabold text-slate-900 transition-colors duration-300 group-hover:text-brand`}
                 >
-                  {i.title}
+                  {twoLines(i.title).map((line, l) => (
+                    <span key={line} className="block whitespace-nowrap">
+                      {l > 0 && <span className="sr-only"> </span>}
+                      {line}
+                    </span>
+                  ))}
                 </h3>
               </li>
             );
