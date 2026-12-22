@@ -16,7 +16,7 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
           second={{ label: "Build Your Team", href: "#contact" }}
         />
         <Intro intro={c.intro} />
-        <IconCards offerings={c.offerings} phone={site.phone} />
+        <IconCards offerings={c.offerings} phone={site.phone} cta="Explore Service" />
         <ProductionScope detail={c.detail} />
         <Steps process={c.process} />
         <Deliverables detailing={c.detailing} />
@@ -24,7 +24,14 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
         <SoftwareTools clients={c.clients} />
         <ApplicationCards industries={c.industries} />
         <Questions faqs={c.faqs} />
-        <Quote closing={c.closing} site={site} />
+        <Quote
+          closing={c.closing}
+          site={site}
+          buttons={[
+            { label: "Get a Quote", href: "#q-first" },
+            { label: "Build Your Team", href: "#q-first" },
+          ]}
+        />
       </ExactPage>
     );
   }

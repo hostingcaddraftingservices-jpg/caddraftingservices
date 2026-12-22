@@ -1150,10 +1150,13 @@ export const IconCards = ({
   helper,
   phone,
   darkHelper = false,
+  cta,
 }: {
   offerings: C["offerings"];
   helper?: C["helper"];
   darkHelper?: boolean;
+  /** Link text at the bottom of every card that has a page to open. */
+  cta?: string;
 } & Phone) =>
   o.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
@@ -1192,6 +1195,11 @@ export const IconCards = ({
                     {item.text}
                   </p>
                 </div>
+                {cta && item.href && (
+                  <span className="relative mt-auto pt-5 text-[15px]/[20px] font-bold text-brand">
+                    {cta} <span aria-hidden>→</span>
+                  </span>
+                )}
               </>
             );
             /* Card grows with its text, so nothing spills out. Cards in one row share the same height. */
@@ -3090,9 +3098,12 @@ export const Questions = ({
 export const Quote = ({
   closing: c,
   site,
+  buttons,
 }: {
   closing: C["closing"];
   site: ServiceData["site"];
+  /** Replaces the three default buttons when set. The first one is red. */
+  buttons?: { label: string; href: string }[];
 }) => (
   <section
     id="contact"
@@ -3113,15 +3124,31 @@ export const Quote = ({
           <Paragraphs text={c.text} />
         </div>
         <div className="mt-[33px] flex flex-wrap gap-3">
-          <Button href="#q-first" tone="red" size={17} arrow>
-            Start Your Request
-          </Button>
-          <Button href={telHref(site.phone)} tone="ghost" size={17}>
-            Call {site.phone}
-          </Button>
-          <Button href={`mailto:${site.email}`} tone="ghost" size={17}>
-            Email Us
-          </Button>
+          {buttons ? (
+            buttons.map((b, n) => (
+              <Button
+                key={b.label}
+                href={b.href}
+                tone={n === 0 ? "red" : "ghost"}
+                size={17}
+                arrow={n === 0}
+              >
+                {b.label}
+              </Button>
+            ))
+          ) : (
+            <>
+              <Button href="#q-first" tone="red" size={17} arrow>
+                Start Your Request
+              </Button>
+              <Button href={telHref(site.phone)} tone="ghost" size={17}>
+                Call {site.phone}
+              </Button>
+              <Button href={`mailto:${site.email}`} tone="ghost" size={17}>
+                Email Us
+              </Button>
+            </>
+          )}
         </div>
       </div>
       <QuoteForm />
