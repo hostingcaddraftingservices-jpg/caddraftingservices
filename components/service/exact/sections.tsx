@@ -160,6 +160,7 @@ export const HeroWide = ({
   portfolio = false,
   wide = false,
   bar = false,
+  second,
 }: {
   hero: C["hero"];
   service: string;
@@ -167,6 +168,8 @@ export const HeroWide = ({
   portfolio?: boolean;
   wide?: boolean;
   bar?: boolean;
+  /** Replaces the call button when set. */
+  second?: { label: string; href: string };
 } & Phone) => (
   <section
     className={`text-[#0f1423] pt-10 pb-14 lg:pt-16 ${hero.inputs.length ? "lg:pb-20" : "lg:pb-[86px]"}`}
@@ -197,6 +200,10 @@ export const HeroWide = ({
               <Button href="#projects" tone="ghost" icon="external">
                 View Our Projects
               </Button>
+            ) : second ? (
+              <Button href={second.href} tone="ghost">
+                {second.label}
+              </Button>
             ) : (
               <CallButton phone={phone} tone="ghost" icon="phoneSolid" />
             )}
@@ -210,17 +217,19 @@ export const HeroWide = ({
         className={`${wide ? "aspect-[474/274]" : "aspect-4/3"} rounded-[18px] border border-[#0f1423]/10 shadow-[0_24px_60px_rgba(15,20,35,.18)]`}
       />
 
-      {/* Project files: full width, one line on desktop, tick on the left */}
+      {/* Project files: full width, wraps when needed, tick on the left */}
       {hero.inputs.length > 0 && (
-        <div className="lg:col-span-2">
-          <p className="text-[13px]/[13px] font-bold tracking-[1.5px] text-[#0f1423] uppercase">
-            {hero.inputsLabel}
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-2.5 lg:flex-nowrap">
+        <div className="min-w-0 lg:col-span-2">
+          {hero.inputsLabel && (
+            <p className="mb-4 text-[13px]/[13px] font-bold tracking-[1.5px] text-[#0f1423] uppercase">
+              {hero.inputsLabel}
+            </p>
+          )}
+          <ul className="flex flex-wrap gap-2.5">
             {hero.inputs.map((i) => (
               <li
                 key={i}
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#0f1423]/15 bg-white py-[6px] pr-4 pl-[6px] text-[14px]/[20px] font-medium whitespace-nowrap text-[#0f1423] shadow-[0_2px_10px_#1208090a] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_12px_24px_-14px_#90000a59]"
+                className="group inline-flex max-w-full items-center gap-2 rounded-full border border-[#0f1423]/15 bg-white py-[6px] pr-4 pl-[6px] text-[14px]/[20px] font-medium text-[#0f1423] shadow-[0_2px_10px_#1208090a] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_12px_24px_-14px_#90000a59]"
               >
                 <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#e0142b]/10 text-[#e0142b] transition-colors duration-300 group-hover:bg-[#e0142b] group-hover:text-white">
                   <Icon name="tick" size={10} strokeWidth={4} />
@@ -675,6 +684,119 @@ export const LongText = ({ detail }: { detail: C["detail"] }) =>
     </section>
   );
 
+/** The entries of a detail text that is only one bullet list, otherwise an empty array. */
+export const scopeItems = (html = ""): string[] => {
+  const list = html.trim().match(/^<ul[^>]*>([\s\S]*)<\/ul>$/);
+  if (!list || /<\/?ul/.test(list[1])) return [];
+  return [...list[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)]
+    .map((m) =>
+      m[1]
+        .replace(/<[^>]+>/g, "")
+        .replace(/&amp;/g, "&")
+        .trim(),
+    )
+    .filter(Boolean);
+};
+
+/** Round green "done" badge with a thick white tick. */
+const DoneIcon = () => (
+  <span
+    aria-hidden
+    className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#4d9a06] bg-linear-to-b from-[#a4e02a] to-[#5fb60a] shadow-[0_4px_10px_-4px_#4d9a0699]"
+  >
+    {/* Soft shine on the upper half */}
+    <span className="absolute inset-x-1 top-px h-[42%] rounded-full bg-linear-to-b from-white/50 to-white/0" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#ffffff"
+      strokeWidth={4.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="relative size-5 drop-shadow-[0_1px_1px_#3b7a0499]"
+    >
+      <path d="M5 12.8l4.6 4.6L19 7.6" />
+    </svg>
+  </span>
+);
+
+/** Production scope: centered title and one card with a done tick per entry. */
+export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
+  const items = scopeItems(detail.html);
+  if (!detail.title || items.length === 0) return null;
+  return (
+    <section className="py-14 lg:py-[88px]">
+      <div className={box}>
+        <SectionHead label={detail.label} title={detail.title} />
+        <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {items.map((item) => (
+            <li
+              key={item}
+              className="flex items-center gap-4 rounded-[16px] border border-line bg-white px-6 py-5 shadow-[0_2px_12px_#1208090a]"
+            >
+              <DoneIcon />
+              <h3
+                className={`${semi} text-[17px]/[24px] font-bold text-slate-900`}
+              >
+                {item}
+              </h3>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
+
+/** Used in place of a logo when the software has no image. */
+const softwareIcon = (name: string) =>
+  /cad/i.test(name) ? "ruler" : /cloud|collaborate/i.test(name) ? "layers" : "cube";
+
+/** Software cards from the "clients" content: a logo panel on top, the name below. */
+export const SoftwareTools = ({ clients }: { clients: C["clients"] }) =>
+  clients.title &&
+  clients.items.length > 0 && (
+    <section className="py-14 lg:py-[88px]">
+      <div className={box}>
+        <SectionHead
+          textClass={body16}
+          label={clients.label}
+          title={clients.title}
+          text={clients.text}
+        />
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          {clients.items.map((t) => (
+            <li
+              key={t.name}
+              className={`${card} group relative flex flex-col overflow-hidden p-3`}
+            >
+              <TopLine />
+              <div className="flex h-[132px] items-center justify-center rounded-[14px] bg-linear-to-br from-slate-50 to-slate-100 px-6">
+                {t.image ? (
+                  <Image
+                    src={t.image}
+                    alt=""
+                    width={360}
+                    height={144}
+                    sizes="200px"
+                    className="h-[72px] w-full max-w-[190px] object-contain transition-transform duration-500 ease-out-expo group-hover:scale-105"
+                  />
+                ) : (
+                  <RedIcon icon={softwareIcon(t.name)} size={60} />
+                )}
+              </div>
+              <h3
+                className={`${semi} flex grow items-center justify-center px-2 pt-5 pb-4 text-center text-[17px]/[24px] font-bold text-slate-900`}
+              >
+                {t.name}
+              </h3>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+
 export const PictureText = ({ second }: { second: C["second"] }) =>
   second.title && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
@@ -777,7 +899,7 @@ export const Detailing = ({ detailing: d }: { detailing: C["detailing"] }) =>
           <div>
             <Rich
               html={d.html}
-              className={`${body16} text-white/80! [&_a]:text-[#ff9aa2]!`}
+              className={`${body16} text-white/80! [&_a]:text-[#ff9aa2]! [&_li]:text-white/80! [&_strong]:text-white!`}
             />
             <ul className="mt-2 text-[15px]/[24px] text-white/85">
               {d.points.map((p) => (
@@ -796,6 +918,176 @@ export const Detailing = ({ detailing: d }: { detailing: C["detailing"] }) =>
             className="aspect-4/3 rounded-[20px] border border-white/15"
           />
         </div>
+      </div>
+    </section>
+  );
+
+/* ------------------------------- Parent service page (document layout) ------------------------------- */
+
+/** White icon on a red tile. It stays still on hover. */
+const RedIcon = ({ icon, size = 56 }: { icon: string; size?: number }) => (
+  <span
+    style={{ width: size, height: size }}
+    className="flex shrink-0 items-center justify-center rounded-[16px] bg-linear-to-br from-brand to-brand-dark text-white shadow-[0_12px_24px_-10px_#90000a99]"
+  >
+    <Icon name={icon} size={Math.round(size * 0.46)} strokeWidth={2} />
+  </span>
+);
+
+/** Red line that grows along the top edge of a card on hover. */
+const TopLine = () => (
+  <span
+    aria-hidden
+    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out-expo group-hover:scale-x-100"
+  />
+);
+
+/** Reasons to choose the team: white icons on red tiles. */
+export const AdvantageCards = ({
+  benefits: b,
+  label,
+}: {
+  benefits: C["benefits"];
+  label?: string;
+}) =>
+  b.items.length > 0 && (
+    <section className={`${tint} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <SectionHead
+          textClass={body16}
+          label={label}
+          title={b.title}
+          text={b.text}
+        />
+        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {b.items.map((i) => (
+            <li
+              key={i.title}
+              className={`${card} group relative overflow-hidden px-7 py-8`}
+            >
+              <TopLine />
+              <RedIcon icon={i.icon || "check"} />
+              <h3
+                className={`${semi} mt-6 text-[19px]/[26px] font-bold text-slate-900`}
+              >
+                {i.title}
+              </h3>
+              <p className="mt-2.5 text-[15px]/[25px] text-slate-600">
+                {i.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+
+const plainText = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .trim();
+
+/** Reads "bold heading + bullet list" groups from a text. What is left over is the note. */
+const listGroups = (html = "") => {
+  const pattern =
+    /<p[^>]*>\s*<strong[^>]*>([\s\S]*?)<\/strong>\s*<\/p>\s*<ul[^>]*>([\s\S]*?)<\/ul>/g;
+  return {
+    groups: [...html.matchAll(pattern)].map((m) => ({
+      title: plainText(m[1]),
+      items: [...m[2].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((l) =>
+        plainText(l[1]),
+      ),
+    })),
+    note: plainText(html.replace(pattern, "")),
+  };
+};
+
+const groupIcons = ["cube", "ruler", "clipboard"];
+
+/** Deliverables: picture on the left, one card per group on the right. */
+export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) => {
+  const { groups, note } = listGroups(d.html);
+  if (groups.length === 0) return <Detailing detailing={d} />;
+  return (
+    <section data-keep-bg="ink" className={`${dark} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <SectionHead label={d.label} title={d.title} light />
+        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[474fr_622fr] lg:gap-10">
+          <Picture
+            src={d.image}
+            className="aspect-4/3 rounded-[20px] border border-white/15 lg:aspect-auto lg:h-full lg:min-h-[420px]"
+          />
+          <ul className="grid gap-5">
+            {groups.map((g, n) => (
+              <li
+                key={g.title}
+                className="group rounded-[20px] border border-white/12 bg-white/5 p-6 transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-white/30 hover:bg-white/10 lg:p-7"
+              >
+                <div className="flex items-center gap-4">
+                  <RedIcon icon={groupIcons[n % groupIcons.length]} size={48} />
+                  <h3 className={`${semi} text-[20px]/[28px] font-bold text-white!`}>
+                    {g.title}
+                  </h3>
+                </div>
+                <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {g.items.map((t) => (
+                    <li
+                      key={t}
+                      className="flex items-start gap-3 text-[15px]/[22px] text-white/85"
+                    >
+                      <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
+                        <Icon name="tick" size={10} strokeWidth={4} />
+                      </span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {note && (
+          <p className="mt-8 text-center text-[15px]/[25px] text-white/70">
+            {note}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+};
+
+/** Building types: icon and name in one row, without empty space below. */
+export const ApplicationCards = ({
+  industries: s,
+}: {
+  industries: C["industries"];
+}) =>
+  s.title && (
+    <section className={`${tint} py-14 lg:py-[88px]`}>
+      <div className={box}>
+        <SectionHead
+          textClass={body16}
+          label={s.label}
+          title={s.title}
+          text={s.text}
+        />
+        <ul className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          {s.items.map((i) => (
+            <li
+              key={i.title}
+              className={`${card} group relative flex items-center gap-4 overflow-hidden p-5`}
+            >
+              <TopLine />
+              <RedIcon icon={i.icon} size={52} />
+              <h3
+                className={`${semi} text-[16px]/[22px] font-bold text-slate-900`}
+              >
+                {i.title}
+              </h3>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -1712,16 +2004,18 @@ export const CenteredCards = ({
 export const BenefitCards = ({
   benefits: b,
   blog,
+  label = "Benefits",
 }: {
   benefits: C["benefits"];
   blog?: string;
+  label?: string;
 }) =>
   b.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
       <div className={box}>
         <SectionHead
           textClass={body16}
-          label="Benefits"
+          label={label}
           title={b.title}
           text={b.text}
         >
