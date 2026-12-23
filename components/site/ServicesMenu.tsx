@@ -39,7 +39,7 @@ const starterPromo = { button: "All BIM Services", href: "/services" };
 const ease = "cubic-bezier(.22, 1, .36, 1)";
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
-/** One column per main service on desktop, an accordion inside the drawer on mobile. Headings are not links. */
+/** One column per main service on desktop, an accordion inside the drawer on mobile. On desktop a heading links to its main service page. */
 export default function ServicesMenu({ menu, onNavigate }: { menu: SiteContent["menu"]; onNavigate: () => void }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -125,12 +125,19 @@ export default function ServicesMenu({ menu, onNavigate }: { menu: SiteContent["
               className="grid justify-between gap-x-4 gap-y-6 text-[13px] whitespace-nowrap grid-cols-[repeat(3,max-content)] min-[1240px]:grid-cols-[repeat(var(--menu-columns),max-content)] min-[1240px]:text-[clamp(11.5px,calc((100vw-260px)/83),14.25px)]"
               style={{ "--menu-columns": columns.length } as React.CSSProperties}
             >
-              {columns.map((c) => (
+              {columns.map((c) => {
+                // The link with the same name as the column is its main page: the heading opens it, so the list does not repeat it.
+                const main = c.links.find((l) => l.label === c.title);
+                const links = main && c.links.length > 1 ? c.links.filter((l) => l !== main) : c.links;
+                return (
                 <div key={c.title}>
-                  {/* A heading, not a link */}
-                  <p className="border-b border-brand/15 pb-2 text-[.88em] leading-[1.3] font-extrabold tracking-[0.06em] text-brand-dark uppercase">{c.title}</p>
+                  <p className="border-b border-brand/15 pb-2 text-[.88em] leading-[1.3] font-extrabold tracking-[0.06em] text-brand-dark uppercase">
+                    {main ? (
+                      <Link href={main.href} prefetch={prefetch} onClick={navigate} className={`block transition-colors hover:text-brand ${pathname === main.href ? "text-brand" : ""}`}>{c.title}</Link>
+                    ) : c.title}
+                  </p>
                   <ul className="mt-2">
-                    {c.links.map((l) => (
+                    {links.map((l) => (
                       <li key={l.label}>
                         <Link
                           href={l.href}
@@ -145,7 +152,8 @@ export default function ServicesMenu({ menu, onNavigate }: { menu: SiteContent["
                     ))}
                   </ul>
                 </div>
-              ))}
+                );
+              })}
             </div>
             </div>
       </div>
