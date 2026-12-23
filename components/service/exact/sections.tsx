@@ -1235,6 +1235,39 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
     image: applicationPhoto("1718816281270-ed6ef8357859"),
     alt: "Large room under renovation",
   },
+  // Revit Family Creation page. Placeholder photos from Unsplash: replace them with your own when ready.
+  "Residential Building Components": {
+    image: applicationPhoto("1600585154340-be6161a56a0c"),
+    alt: "Modern two-storey house with large windows at dusk",
+  },
+  "Commercial Building Components": {
+    image: applicationPhoto("1486406146926-c627a92ad1ab"),
+    alt: "Office towers seen from street level",
+  },
+  "Doors, Windows and Openings": {
+    image: applicationPhoto("1509644851169-2acc08aa25b5"),
+    alt: "Wide window with white frames and a garden view",
+  },
+  "Furniture and Interior Fixtures": {
+    image: applicationPhoto("1513694203232-719a280e022f"),
+    alt: "Sofa, chest of drawers and floor lamp in a bright room",
+  },
+  "Kitchen and Bathroom Fixtures": {
+    image: applicationPhoto("1556911220-bff31c812dba"),
+    alt: "Kitchen with white cabinets, cooktop and built-in oven",
+  },
+  "Curtain Wall and Façade Systems": {
+    image: applicationPhoto("1431576901776-e539bd916ba2"),
+    alt: "Glass curtain wall facades reflecting orange light",
+  },
+  "Manufacturer Product Content": {
+    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
+    alt: "Warehouse shelves filled with boxed products",
+  },
+  "Project-Specific BIM Libraries": {
+    image: applicationPhoto("1542621334-a254cf47733d"),
+    alt: "Pencil and scale ruler on a technical drawing",
+  },
 };
 
 /** Splits a title into two lines of similar length, always between words. */
