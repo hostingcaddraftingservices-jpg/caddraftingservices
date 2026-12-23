@@ -1275,7 +1275,7 @@ export const ApplicationCards = ({
                 className="group rounded-[28px] border border-line bg-white p-5 transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-slate-100">
-                  {photo && (
+                  {photo ? (
                     <Image
                       src={photo.image}
                       alt={photo.alt}
@@ -1283,6 +1283,11 @@ export const ApplicationCards = ({
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
                       className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
                     />
+                  ) : (
+                    // No photo for this title: show the icon of the item instead of an empty box.
+                    <span className="absolute inset-0 flex items-center justify-center bg-blush text-brand-dark">
+                      <Icon name={i.icon} size={56} strokeWidth={1.5} />
+                    </span>
                   )}
                   <span
                     aria-hidden
@@ -1357,8 +1362,9 @@ const SmallButtons = ({
 );
 
 /** Icon cards. The optional call to action closes the list. */
-/* Card count ke hisaab se columns: 4, 8, 12 → 4 columns | 3, 6, 9 → 3 columns | baaki → purana layout */
+/* Card count ke hisaab se columns: 2 → 2 columns | 4, 8, 12 → 4 columns | 3, 6, 9 → 3 columns | baaki → purana layout */
 const gridCols = (count: number) => {
+  if (count === 2) return "sm:grid-cols-2";
   if (count % 4 === 0) return "sm:grid-cols-2 lg:grid-cols-4";
   if (count % 3 === 0) return "sm:grid-cols-2 lg:grid-cols-3";
   return "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
@@ -1376,6 +1382,7 @@ const servicePhotos: Record<string, string> = {
   "Revit Family Creation Services": servicePhoto("1770200574989-a4cca2c70c00"),
   // unsplash.com/photos/Yn8D5B8C-eY
   "Architectural CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
+  "CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
 };
 
 export const IconCards = ({
