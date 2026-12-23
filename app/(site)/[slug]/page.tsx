@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import PageSeo from "@/components/PageSeo";
 import ServiceView from "@/components/service/ServiceView";
 import { getContent, getPageExtra, getService, getServices, redirectOrNotFound } from "@/lib/cms";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return seoMetadata({
     title: service.seo_title || `${service.title} | ${site.name}`,
     description: service.seo_description || service.excerpt,
-    path: `/${slug}`,
+    path: service.parent ? `/${service.parent}/${slug}` : `/${slug}`,
     image: service.image,
   });
 }
@@ -24,6 +25,8 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = await getService(slug);
   if (!service) return redirectOrNotFound(`/${slug}`);
+  // A child page lives under its main service, so its old one-level address moves there.
+  if (service.parent) permanentRedirect(`/${service.parent}/${slug}`);
   const [site, { alts }] = await Promise.all([getContent("site"), getPageExtra(`/${slug}`)]);
   const faqs = service.content.faqs?.items ?? [];
   const data = [

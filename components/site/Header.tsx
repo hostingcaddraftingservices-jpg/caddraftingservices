@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import Image from "@/components/SiteImage";
-import ServicesMenu from "@/components/site/ServicesMenu";
+ import ServicesMenu from "@/components/site/ServicesMenu";
 import { useSite } from "@/components/site/SiteProvider";
 import { btnPrimary, telHref } from "@/lib/ui";
+import EngagementMenu, { engagementHref } from "./EngagementMenu";
 
 const contactLink = "flex items-center gap-1.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-80";
 const metaLink = "text-[13px] font-semibold text-white transition-opacity hover:opacity-80";
@@ -124,16 +125,20 @@ export default function Header() {
           }`}
         >
           <ServicesMenu menu={menu} onNavigate={close} />
-          {menu.links.map((l) => (
-            <Link
-              key={l.label}
-              href={resolve(l.href)}
-              onClick={close}
-              className={`text-[15px] font-semibold text-ink transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-line max-lg:py-4 max-lg:text-[16.5px] ${isCurrent(l.href) ? "text-brand!" : ""}`}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {menu.links.map((l) =>
+            l.href === engagementHref ? (
+              <EngagementMenu key={l.label} label={l.label} onNavigate={close} />
+            ) : (
+              <Link
+                key={l.label}
+                href={resolve(l.href)}
+                onClick={close}
+                className={`text-[15px] font-semibold text-ink transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-line max-lg:py-4 max-lg:text-[16.5px] ${isCurrent(l.href) ? "text-brand!" : ""}`}
+              >
+                {l.label}
+              </Link>
+            ),
+          )}
           <Link href={contactHref} onClick={close} className={`${btnPrimary} text-[15px] font-semibold max-lg:mt-6 max-lg:py-3.5`}>{site.quoteButton}</Link>
         </nav>
       </div>

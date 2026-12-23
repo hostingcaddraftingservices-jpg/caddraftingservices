@@ -9,12 +9,19 @@ import type { SiteContent } from "@/lib/cms/types";
 /** Shown when no menu is saved in the admin panel. */
 const starterColumns = [
   {
-    title: "BIM Modeling",
+    title: "Architectural BIM Services",
     links: [
       { label: "Architectural BIM Services", href: "/architectural-bim-services" },
-      { label: "Architectural 3D Modeling Services", href: "/architectural-3d-modeling-services" },
-      { label: "Structural BIM Services", href: "/structural-bim-modeling" },
-      { label: "Tekla BIM Services", href: "/tekla-bim-services" },
+      { label: "Revit Family Creation Services", href: "/revit-family-creation-services" },
+    ],
+  },
+  {
+    title: "Structural BIM Services",
+    links: [{ label: "Structural BIM Services", href: "/structural-bim-modeling" }],
+  },
+  {
+    title: "MEP BIM Services",
+    links: [
       { label: "MEP BIM Services", href: "/mep-bim-services" },
       { label: "Mechanical BIM Services", href: "/mechanical-bim-services" },
       { label: "Electrical BIM Services", href: "/electrical-bim-services" },
@@ -22,33 +29,8 @@ const starterColumns = [
     ],
   },
   {
-    title: "Drafting",
-    links: [
-      { label: "Revit Drafting Services", href: "/revit-drafting-services" },
-      { label: "Architectural Drafting Services", href: "/architectural-drafting-services" },
-      { label: "Mechanical Drafting Services", href: "/mechanical-drafting-services" },
-      { label: "Electrical Drafting Services", href: "/electrical-drafting-services" },
-      { label: "Plumbing Drafting Services", href: "/plumbing-drafting-services" },
-      { label: "Shop Drawings Services", href: "/shop-drawings-services" },
-    ],
-  },
-  {
-    title: "Coordination",
-    links: [
-      { label: "BIM Coordination Services", href: "/bim-coordination-services" },
-      { label: "Clash Detection Services", href: "/clash-detection-services" },
-      { label: "BIM Consulting Services", href: "/bim-consulting-services" },
-      { label: "4D Construction Simulation Services", href: "/4d-construction-simulation-services" },
-    ],
-  },
-  {
-    title: "Conversion & Visuals",
-    links: [
-      { label: "CAD to BIM Services", href: "/cad-to-bim-services" },
-      { label: "Scan to BIM Services", href: "/scan-to-bim-services" },
-      { label: "Revit Family Creation Services", href: "/revit-family-creation-services" },
-      { label: "3D Rendering Services", href: "/3d-rendering-services" },
-    ],
+    title: "3D Rendering Services",
+    links: [{ label: "3D Rendering Services", href: "/3d-rendering-services" }],
   },
 ];
 /** The "all services" link at the end of the mobile menu. */
@@ -57,7 +39,7 @@ const starterPromo = { button: "All BIM Services", href: "/services" };
 const ease = "cubic-bezier(.22, 1, .36, 1)";
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
-/** Four columns on desktop, an accordion inside the drawer on mobile. Headings are not links. */
+/** One column per main service on desktop, an accordion inside the drawer on mobile. Headings are not links. */
 export default function ServicesMenu({ menu, onNavigate }: { menu: SiteContent["menu"]; onNavigate: () => void }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -129,8 +111,8 @@ export default function ServicesMenu({ menu, onNavigate }: { menu: SiteContent["
             data-lenis-prevent
             className="motion-reduce:transition-none! max-lg:hidden"
             style={{
-              position: "absolute", top: "100%", left: 0, right: 0, zIndex: 999, padding: "28px max(40px, calc((100% - 1440px) / 2 + 40px))",
-              maxHeight: "calc(100vh - 80px)", overflowY: "auto", background: "#faf9f6",
+              position: "absolute", top: "100%", left: 0, right: 0, zIndex: 999, padding: "24px max(40px, calc((100% - 1440px) / 2 + 40px))",
+              maxHeight: "calc(100vh - 120px)", overflowY: "auto", background: "#faf9f6",
               borderTop: "3px solid #c90428", borderRadius: "0 0 20px 20px", boxShadow: "0 30px 50px -10px rgba(56, 56, 56, .25)",
               // Unrolls from under the header; the negative sides leave room for the shadow.
               clipPath: open ? "inset(0 -60px -90px -60px)" : "inset(0 -60px 100% -60px)",
@@ -138,21 +120,25 @@ export default function ServicesMenu({ menu, onNavigate }: { menu: SiteContent["
               transition: `clip-path .4s ${ease}, opacity .25s ease, visibility 0s ${open ? "0s" : ".4s"}`,
             }}
           >
-            <div style={{ display: "grid", gridTemplateColumns: `repeat(${columns.length}, auto)`, gap: 28 }}>
+            {/* Every name stays on one line: the text size follows the screen width, and narrow desktops get three columns per row. */}
+            <div
+              className="grid justify-between gap-x-4 gap-y-6 text-[13px] whitespace-nowrap grid-cols-[repeat(3,max-content)] min-[1240px]:grid-cols-[repeat(var(--menu-columns),max-content)] min-[1240px]:text-[clamp(11.5px,calc((100vw-260px)/83),14.25px)]"
+              style={{ "--menu-columns": columns.length } as React.CSSProperties}
+            >
               {columns.map((c) => (
                 <div key={c.title}>
                   {/* A heading, not a link */}
-                  <p className="border-b border-brand/15 pb-2.5 text-[13px] leading-[1.3] font-extrabold tracking-[0.1em] text-brand-dark uppercase">{c.title}</p>
-                  <ul className="mt-2.5">
+                  <p className="border-b border-brand/15 pb-2 text-[.88em] leading-[1.3] font-extrabold tracking-[0.06em] text-brand-dark uppercase">{c.title}</p>
+                  <ul className="mt-2">
                     {c.links.map((l) => (
                       <li key={l.label}>
                         <Link
                           href={l.href}
                           prefetch={prefetch}
                           onClick={navigate}
-                          className={`group flex items-start gap-3 py-1 pl-0.5 text-[15px] leading-[1.75] font-medium transition-colors hover:text-brand ${pathname === l.href && pathname !== "/services" ? "text-brand" : "text-slate-900"}`}
+                          className={`group flex items-center gap-1.5 py-[3px] leading-[1.6] font-medium transition-colors hover:text-brand ${pathname === l.href && pathname !== "/services" ? "text-brand" : "text-slate-900"}`}
                         >
-                          <Icon name="chevron" size={10} strokeWidth={4} className="mt-2 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
+                          <Icon name="chevron" size={10} strokeWidth={4} className="shrink-0 text-brand transition-transform group-hover:translate-x-0.5" />
                           {l.label}
                         </Link>
                       </li>
