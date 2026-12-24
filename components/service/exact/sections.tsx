@@ -1315,6 +1315,10 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
     image: applicationPhoto("1513828583688-c52646db42da"),
     alt: "Steel pipes and tanks inside an industrial plant",
   },
+  "Industrial Facilities": {
+    image: applicationPhoto("1513828583688-c52646db42da"),
+    alt: "Steel pipes and tanks inside an industrial plant",
+  },
   "Warehouses and Logistics Facilities": {
     image: applicationPhoto("1586528116311-ad8dd3c8310d"),
     alt: "Warehouse shelves filled with boxed products",
@@ -1378,8 +1382,11 @@ const twoLines = (title: string): string[] => {
 /** Building types: white cards with a photo, a number pill and the name, four in a row. */
 export const ApplicationCards = ({
   industries: s,
+  descriptions = {},
 }: {
   industries: C["industries"];
+  /** Optional text below a title, by title. */
+  descriptions?: Record<string, string>;
 }) =>
   s.title && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
@@ -1430,6 +1437,11 @@ export const ApplicationCards = ({
                     </span>
                   ))}
                 </h3>
+                {descriptions[i.title] && (
+                  <p className="px-1 pb-3 text-[15px]/[24px] text-slate-600">
+                    {descriptions[i.title]}
+                  </p>
+                )}
               </li>
             );
           })}
@@ -1510,6 +1522,11 @@ const servicePhotos: Record<string, string> = {
   // unsplash.com/photos/Yn8D5B8C-eY
   "Architectural CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
   "CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
+  // Structural BIM cards
+  "Structural BIM Modeling": "/images/bim/concrete-frame.webp",
+  "Structural Steel Detailing": servicePhoto("1504917595217-d4dc5ebe6122"),
+  "Rebar Detailing": `${servicePhoto("1541888946425-d81bb19240f5")}&crop=focalpoint&fp-x=0.4&fp-y=0.35&fp-z=2`,
+  "Structural Shop Drawings": servicePhoto("1542621334-a254cf47733d"),
   // CAD drafting cards
   "Architectural CAD Drafting Services": servicePhoto("1542621334-a254cf47733d"),
   // Zoomed in on the reinforcement, so the people on site are not shown.

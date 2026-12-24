@@ -12,6 +12,8 @@ type PageTexts = {
   form?: { title?: string; text: string };
   /** Text below each scope tile title. */
   scope?: Record<string, string>;
+  /** Text below each building type title. */
+  applications?: Record<string, string>;
 };
 
 const pageTexts: Record<string, PageTexts> = {
@@ -87,6 +89,30 @@ const pageTexts: Record<string, PageTexts> = {
         "Update drawings from verified field markups, records or survey information supplied by the client.",
     },
   },
+  "Structural BIM Services": {
+    form: {
+      title: "Tell Us About Your Structural BIM Requirements",
+      text: "Share your project scope, required deliverables and timeline. Our team will review the information and respond with the next steps.",
+    },
+    applications: {
+      "Residential Buildings":
+        "Structural model production for houses, apartments and multi-family developments.",
+      "Commercial Buildings":
+        "Structural modeling support for offices, business facilities and commercial properties.",
+      "Office and Corporate Spaces":
+        "Structural BIM production for workplace and corporate building projects.",
+      "Hospitality Projects":
+        "Modeling support for hotels, resorts and hospitality developments.",
+      "Educational Facilities":
+        "Structural model and documentation support for schools, colleges and campuses.",
+      "Institutional Buildings":
+        "Production support for public, civic and institutional building projects.",
+      "Industrial Facilities":
+        "Structural modeling support for industrial and process-related building structures, subject to confirmed scope.",
+      "Renovation and Retrofit Projects":
+        "Model updates and documentation based on supplied existing-condition information and verified project inputs.",
+    },
+  },
 };
 
 /** Design 5, "Architectural BIM". */
@@ -121,7 +147,7 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
         <Deliverables detailing={c.detailing} />
         <AdvantageCards benefits={c.benefits} label="The Offshore Team Advantage" />
         <SoftwareTools clients={c.clients} />
-        <ApplicationCards industries={c.industries} />
+        <ApplicationCards industries={c.industries} descriptions={texts.applications} />
         <QuestionsWithForm faqs={c.faqs} form={texts.form} />
         <BlueprintCta
           closing={c.closing}
