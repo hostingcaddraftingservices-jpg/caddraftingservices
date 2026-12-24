@@ -830,7 +830,14 @@ const softwareLogos: Record<string, { image: string; showName?: boolean }> = {
 };
 
 /** Software logos from the "clients" content. The name is written only when the logo lacks it. */
-export const SoftwareTools = ({ clients }: { clients: C["clients"] }) =>
+export const SoftwareTools = ({
+  clients,
+  descriptions = {},
+}: {
+  clients: C["clients"];
+  /** Text below each logo, by software name. */
+  descriptions?: Record<string, string>;
+}) =>
   clients.title &&
   clients.items.length > 0 && (
     <section className="py-14 lg:py-[88px]">
@@ -880,6 +887,11 @@ export const SoftwareTools = ({ clients }: { clients: C["clients"] }) =>
                     className={`${semi} text-[17px]/[22px] font-bold text-slate-900`}
                   >
                     {src ? t.name.replace(/^Autodesk\s+/, "") : t.name}
+                  </p>
+                )}
+                {descriptions[t.name] && (
+                  <p className="text-[14px]/[22px] text-slate-600">
+                    {descriptions[t.name]}
                   </p>
                 )}
               </li>

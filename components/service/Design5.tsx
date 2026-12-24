@@ -16,6 +16,8 @@ type PageTexts = {
   parent?: { label: string; href: string };
   /** Text below each scope tile title. */
   scope?: Record<string, string>;
+  /** Text below each software logo. */
+  software?: Record<string, string>;
   /** Text below each building type title. */
   applications?: Record<string, string>;
 };
@@ -164,6 +166,63 @@ const pageTexts: Record<string, PageTexts> = {
         "Updates to existing steel models and drawings based on verified site information and approved revisions.",
     },
   },
+  "Structural BIM Modeling Services": {
+    parent: { label: "Structural BIM Services", href: "/structural-bim-modeling" },
+    scopeIntro:
+      "Model content is defined by supplied design information and project requirements. Scope is confirmed against drawing completeness and the agreed deliverables.",
+    form: {
+      title: "Tell Us About Your Structural BIM Project",
+      text: "Share your drawings, modeling requirements and expected deliverables. Our team will review the scope and respond with the next steps.",
+    },
+    scope: {
+      "Foundations and Footings":
+        "Model foundation elements shown in supplied structural drawings, including agreed footing and foundation types.",
+      "Columns and Vertical Supports":
+        "Represent structural columns and vertical support elements using provided dimensions and locations.",
+      "Beams and Framing":
+        "Develop beam and framing elements from approved plans, schedules and structural references.",
+      "Slabs and Floor Systems":
+        "Model structural slabs and floor elements to specified thicknesses, levels and boundaries.",
+      "Structural Walls":
+        "Represent structural walls, cores and related elements where included in design inputs.",
+      "Roof Framing Elements":
+        "Model roof beams, framing members and structural roof components within agreed scope.",
+      "Grids and Levels":
+        "Set up structural grids and levels based on project references and client instructions.",
+      "Structural Openings":
+        "Represent openings and penetrations where locations and dimensions are defined in supplied information.",
+      "Model Updates and Revisions":
+        "Update existing structural Revit models based on documented revisions, markups and approved changes.",
+    },
+    software: {
+      "Autodesk Revit":
+        "Structural model development and model updates, subject to project requirements.",
+      "AutoCAD":
+        "Review of supplied DWG drawings and CAD references.",
+      "Navisworks":
+        "Only where model federation or review is specifically included.",
+      "Autodesk Construction Cloud":
+        "Only where used by the client and access is authorised.",
+    },
+    applications: {
+      "Residential Buildings":
+        "Structural Revit modeling for houses, apartments and multi-family developments.",
+      "Commercial Buildings":
+        "Modeling support for offices, commercial buildings and mixed-use properties.",
+      "Office and Corporate Spaces":
+        "Structural model production for workplace and corporate building projects.",
+      "Hospitality Projects":
+        "Structural modeling support for hotels, resorts and hospitality facilities.",
+      "Educational Facilities":
+        "Modeling support for schools, colleges and campus buildings.",
+      "Institutional Buildings":
+        "Structural model production for civic, public and institutional facilities.",
+      "Industrial Facilities":
+        "Structural modeling for industrial buildings where inputs and team capability support the scope.",
+      "Renovation and Retrofit Projects":
+        "Updates to existing structural models based on supplied surveys, verified existing-condition information and approved changes.",
+    },
+  },
 };
 
 /** Design 5, "Architectural BIM". */
@@ -203,7 +262,7 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
         <Steps process={c.process} />
         <Deliverables detailing={c.detailing} />
         <AdvantageCards benefits={c.benefits} label="The Offshore Team Advantage" />
-        <SoftwareTools clients={c.clients} />
+        <SoftwareTools clients={c.clients} descriptions={texts.software} />
         <ApplicationCards industries={c.industries} descriptions={texts.applications} />
         <QuestionsWithForm faqs={c.faqs} form={texts.form} />
         <BlueprintCta
