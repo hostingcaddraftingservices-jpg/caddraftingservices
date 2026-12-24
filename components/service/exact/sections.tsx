@@ -763,9 +763,12 @@ const DoneIcon = () => (
  *  descriptions: optional text below a title, by title. */
 export const ProductionScope = ({
   detail,
+  text,
   descriptions = {},
 }: {
   detail: C["detail"];
+  /** Intro below the title. */
+  text?: string;
   descriptions?: Record<string, string>;
 }) => {
   const items = scopeItems(detail.html);
@@ -773,7 +776,12 @@ export const ProductionScope = ({
   return (
     <section className="py-14 lg:py-[88px]">
       <div className={box}>
-        <SectionHead label={detail.label} title={detail.title} />
+        <SectionHead
+          textClass={body16}
+          label={detail.label}
+          title={detail.title}
+          text={text}
+        />
         <ul className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           {items.map((item) => (
             <li
@@ -1318,6 +1326,22 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
   "Industrial Facilities": {
     image: applicationPhoto("1513828583688-c52646db42da"),
     alt: "Steel pipes and tanks inside an industrial plant",
+  },
+  "Warehouses and Distribution Centres": {
+    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
+    alt: "Warehouse shelves filled with boxed products",
+  },
+  "Multi-Storey Buildings": {
+    image: applicationPhoto("1486406146926-c627a92ad1ab"),
+    alt: "Office towers seen from street level",
+  },
+  "Canopies and Entrance Structures": {
+    image: applicationPhoto("1487958449943-2429e8be8625"),
+    alt: "Glass and metal building with an overhanging upper floor",
+  },
+  "Renovation and Structural Alteration": {
+    image: applicationPhoto("1718816281270-ed6ef8357859"),
+    alt: "Large room under renovation",
   },
   "Warehouses and Logistics Facilities": {
     image: applicationPhoto("1586528116311-ad8dd3c8310d"),

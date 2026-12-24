@@ -10,6 +10,10 @@ type PageTexts = {
   cardLink?: string;
   /** Heading and line above the enquiry form. */
   form?: { title?: string; text: string };
+  /** Text above the scope tiles. */
+  scopeIntro?: string;
+  /** Parent page for the breadcrumb, when the page tree does not hold it. */
+  parent?: { label: string; href: string };
   /** Text below each scope tile title. */
   scope?: Record<string, string>;
   /** Text below each building type title. */
@@ -113,6 +117,53 @@ const pageTexts: Record<string, PageTexts> = {
         "Model updates and documentation based on supplied existing-condition information and verified project inputs.",
     },
   },
+  "Structural Steel Detailing Services": {
+    parent: { label: "Structural BIM Services", href: "/structural-bim-modeling" },
+    scopeIntro:
+      "Each detailing package is defined around the project stage, supplied engineering information, fabrication requirements and agreed drawing outputs.",
+    form: {
+      title: "Tell Us About Your Steel Detailing Project",
+      text: "Share your structural drawings, detailing requirements and expected deliverables. Our team will review the scope and respond with the next steps.",
+    },
+    scope: {
+      "Structural Steel Modeling":
+        "Develop 3D steel models from approved structural drawings, member schedules and project specifications.",
+      "Primary Steel Members":
+        "Detail columns, beams and other primary members using dimensions and section information supplied by the client.",
+      "Secondary Steel Members":
+        "Model secondary framing elements such as purlins, girts, bracing and support members where defined in the design inputs.",
+      "Connection Representation":
+        "Represent connection details using approved connection information and client-provided engineering criteria; connection design is excluded unless separately authorised and appropriately qualified.",
+      "Steel Shop Drawings":
+        "Prepare agreed shop drawing sheets and member information based on approved design and detailing requirements.",
+      "Assembly and Part Details":
+        "Develop assembly and part drawing outputs where included in the agreed fabrication documentation scope.",
+      "Material and Quantity Information":
+        "Prepare agreed material lists, part marks or quantity schedules where supported by the detailing workflow.",
+      "Erection Documentation":
+        "Prepare erection views or drawings where specifically requested and supported by approved project information.",
+      "Model Revisions and Updates":
+        "Update steel models and drawing outputs based on documented, approved revisions within the agreed scope.",
+    },
+    applications: {
+      "Commercial Buildings":
+        "Steel detailing support for offices, retail buildings and commercial developments.",
+      "Industrial Facilities":
+        "Steel modeling and detailing for industrial buildings and facilities, subject to confirmed project scope.",
+      "Warehouses and Distribution Centres":
+        "Detailing production for structural framing and building steel packages based on approved design information.",
+      "Institutional Buildings":
+        "Steel detailing support for educational, civic and institutional building projects.",
+      "Hospitality Projects":
+        "Structural steel detailing for hotels, resorts and hospitality developments.",
+      "Multi-Storey Buildings":
+        "Steel member modeling and drawing production for multi-level building structures.",
+      "Canopies and Entrance Structures":
+        "Detailing support for defined canopy, entrance and architectural steel elements.",
+      "Renovation and Structural Alteration":
+        "Updates to existing steel models and drawings based on verified site information and approved revisions.",
+    },
+  },
 };
 
 /** Design 5, "Architectural BIM". */
@@ -123,6 +174,12 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
     // "Architectural BIM Services (New)" shows as "Architectural BIM Services" in the breadcrumb.
     const name = service.title.replace(/\s*\(new\)\s*$/i, "");
     const texts: PageTexts = pageTexts[name.trim()] ?? {};
+    // Adds the parent page to the breadcrumb if it is missing there.
+    const { parent } = texts;
+    const crumbs =
+      parent && !trail.some((t) => t.label === parent.label)
+        ? [...trail, parent]
+        : trail;
     // Cards without a page of their own open the contact form until their link is set in Supabase.
     const offerings = {
       ...c.offerings,
@@ -136,13 +193,13 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
         <HeroWide
           hero={c.hero}
           service={name}
-          trail={trail}
+          trail={crumbs}
           phone={site.phone}
           second={{ label: "Build Your Team", href: "#contact" }}
         />
         <Intro intro={c.intro} cta={texts.overviewButton} />
         <IconCards offerings={offerings} phone={site.phone} cta={texts.cardLink ?? "Explore Service"} />
-        <ProductionScope detail={c.detail} descriptions={texts.scope} />
+        <ProductionScope detail={c.detail} text={texts.scopeIntro} descriptions={texts.scope} />
         <Steps process={c.process} />
         <Deliverables detailing={c.detailing} />
         <AdvantageCards benefits={c.benefits} label="The Offshore Team Advantage" />
