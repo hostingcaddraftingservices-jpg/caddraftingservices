@@ -62,6 +62,31 @@ const pageTexts: Record<string, PageTexts> = {
         "Incorporate client-issued revisions or verified field markups into existing interior CAD drawings.",
     },
   },
+  "Construction Documentation Services": {
+    form: {
+      text: "Share your drawing list, project references, CAD standards, markups and expected deliverables. Our team will review the requirements and respond with the next steps.",
+    },
+    scope: {
+      "Construction Drawing Sets":
+        "Prepare agreed CAD drawing sheets using client-approved design information, templates and project standards.",
+      "Floor Plans and Layouts":
+        "Draft dimensioned plans and related layouts from supplied architectural or discipline-specific references.",
+      "Exterior Elevations":
+        "Prepare exterior elevations with the specified dimensions, annotations, materials and reference information.",
+      "Building Sections":
+        "Draft building and wall sections from approved design references and supplied detailing information.",
+      "Enlarged Plans and Details":
+        "Prepare enlarged views, callouts and construction details defined by the project team.",
+      "Schedules and Legends":
+        "Format and update schedules, legends and drawing notes where supplied information and scope allow.",
+      "Sheet Setup and Organization":
+        "Arrange drawing sheets, title blocks, view references and sheet information to client standards.",
+      "Redline and Revision Updates":
+        "Incorporate client-issued markups, revision instructions and approved drawing changes.",
+      "As-Built Documentation Updates":
+        "Update drawings from verified field markups, records or survey information supplied by the client.",
+    },
+  },
 };
 
 /** Design 5, "Architectural BIM". */

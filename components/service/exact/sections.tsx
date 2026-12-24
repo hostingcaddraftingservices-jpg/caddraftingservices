@@ -1347,6 +1347,10 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
     image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
     alt: "Curved reception desk in a hospital corridor",
   },
+  "Healthcare and Institutional Facilities": {
+    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
+    alt: "Curved reception desk in a hospital corridor",
+  },
   "Educational and Institutional Interiors": {
     image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
     alt: "Classroom with rows of desks",
