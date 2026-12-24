@@ -1339,6 +1339,182 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
     image: applicationPhoto("1513828583688-c52646db42da"),
     alt: "Steel pipes and tanks inside an industrial plant",
   },
+  "Residential and Multi-Family Buildings": {
+    image: applicationPhoto("1624204386084-dd8c05e32226"),
+    alt: "Apartment building with glass balconies at sunset",
+  },
+  "Healthcare and Institutional Buildings": {
+    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
+    alt: "Curved reception desk in a hospital corridor",
+  },
+  "Educational Institutions": {
+    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
+    alt: "Classroom with rows of desks",
+  },
+  "Residential Developments": {
+    image: applicationPhoto("1624204386084-dd8c05e32226"),
+    alt: "Apartment building with glass balconies at sunset",
+  },
+  "Industrial and Warehouse Facilities": {
+    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
+    alt: "Warehouse shelves filled with boxed products",
+  },
+  "Commercial and Office Buildings": {
+    image: applicationPhoto("1621831337128-35676ca30868"),
+    alt: "Curved glass commercial building",
+  },
+  "Industrial Plants": {
+    image: applicationPhoto("1513828583688-c52646db42da"),
+    alt: "Steel pipes and tanks inside an industrial plant",
+  },
+  "Manufacturing Facilities": {
+    image: applicationPhoto("1504917595217-d4dc5ebe6122"),
+    alt: "Sparks from grinding metal in a workshop",
+  },
+  "Power and Utility Facilities": {
+    image: applicationPhoto("1473341304170-971dccb5ac1e"),
+    alt: "Power lines at sunset",
+  },
+  "Water and Wastewater Facilities": {
+    image: `${applicationPhoto("1513828583688-c52646db42da")}&crop=focalpoint&fp-x=0.75&fp-y=0.6&fp-z=1.8`,
+    alt: "Steel pipes and valves in a plant",
+  },
+  "Process and Mechanical Plantrooms": {
+    image: "/images/bim/mep-plant.webp",
+    alt: "3D model of plant room pumps and pipework",
+  },
+  "HVAC Equipment Libraries": {
+    image: "/images/bim/mep-duct.webp",
+    alt: "3D model of ductwork and air handling equipment",
+  },
+  "Mechanical Plantroom Components": {
+    image: "/images/bim/mep-plant.webp",
+    alt: "3D model of plant room pumps and pipework",
+  },
+  "Air Distribution Components": {
+    image: "/images/bim/mep-systems.webp",
+    alt: "3D model of ducts and pipes above a ceiling",
+  },
+  "Electrical Fixtures and Devices": {
+    image: applicationPhoto("1524484485831-a92ffc0de03f"),
+    alt: "Pendant light above a counter",
+  },
+  "Electrical Equipment Content": {
+    image: "/images/bim/mep-electrical.webp",
+    alt: "3D model of electrical equipment and cable trays",
+  },
+  "Plumbing Fixtures and Equipment": {
+    image: applicationPhoto("1585704032915-c3400ca199e7"),
+    alt: "Chrome bath tap and shower hose",
+  },
+  "MEP Manufacturer Product Libraries": {
+    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
+    alt: "Warehouse shelves filled with boxed products",
+  },
+  "Project-Specific BIM Content Libraries": {
+    image: applicationPhoto("1542621334-a254cf47733d"),
+    alt: "Pencil and scale ruler on a technical drawing",
+  },
+  "Commercial Office Buildings": {
+    image: applicationPhoto("1621831337128-35676ca30868"),
+    alt: "Curved glass commercial building",
+  },
+  "Education and Institutional Buildings": {
+    image: applicationPhoto("1656849093674-937910978e7a"),
+    alt: "Public library with open floors and white stairs",
+  },
+  "Hospitality Developments": {
+    image: applicationPhoto("1758193783649-13371d7fb8dd"),
+    alt: "Hotel lobby with a marble reception desk",
+  },
+  "Retail and Mixed-Use Projects": {
+    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
+    alt: "Shopping mall interior with escalators",
+  },
+  "Commercial Building Bid Packages": {
+    image: applicationPhoto("1621831337128-35676ca30868"),
+    alt: "Curved glass commercial building",
+  },
+  "Office and Corporate Developments": {
+    image: applicationPhoto("1497366811353-6870744d04b2"),
+    alt: "Meeting table in a bright modern office",
+  },
+  "Residential Building Projects": {
+    image: applicationPhoto("1624204386084-dd8c05e32226"),
+    alt: "Apartment building with glass balconies at sunset",
+  },
+  "Hospitality and Mixed-Use Projects": {
+    image: applicationPhoto("1758193783649-13371d7fb8dd"),
+    alt: "Hotel lobby with a marble reception desk",
+  },
+  "Education Facilities": {
+    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
+    alt: "Classroom with rows of desks",
+  },
+  "Retail and Tenant Improvement Projects": {
+    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
+    alt: "Shopping mall interior with escalators",
+  },
+  "Single-Family Residential Interiors": {
+    image: applicationPhoto("1513694203232-719a280e022f"),
+    alt: "Sofa, chest of drawers and floor lamp in a bright room",
+  },
+  "Multifamily Residential Interiors": {
+    image: applicationPhoto("1556911220-bff31c812dba"),
+    alt: "Kitchen with white cabinets, cooktop and built-in oven",
+  },
+  "Commercial Office Interiors": {
+    image: applicationPhoto("1497366811353-6870744d04b2"),
+    alt: "Meeting table in a bright modern office",
+  },
+  "Hospitality and Hotel Interiors": {
+    image: applicationPhoto("1758193783649-13371d7fb8dd"),
+    alt: "Hotel lobby with a marble reception desk",
+  },
+  "Education and Institutional Interiors": {
+    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
+    alt: "Classroom with rows of desks",
+  },
+  "Renovation and Tenant Improvement Interiors": {
+    image: applicationPhoto("1718816281270-ed6ef8357859"),
+    alt: "Large room under renovation",
+  },
+  "Single-Family Residential Projects": {
+    image: applicationPhoto("1600585154340-be6161a56a0c"),
+    alt: "Modern two-storey house with large windows at dusk",
+  },
+  "Multifamily Residential Developments": {
+    image: applicationPhoto("1624204386084-dd8c05e32226"),
+    alt: "Apartment building with glass balconies at sunset",
+  },
+  "Hospitality and Leisure Projects": {
+    image: applicationPhoto("1758193783649-13371d7fb8dd"),
+    alt: "Hotel lobby with a marble reception desk",
+  },
+  "Interior Design Presentations": {
+    image: applicationPhoto("1513694203232-719a280e022f"),
+    alt: "Sofa, chest of drawers and floor lamp in a bright room",
+  },
+  "Renovation and Redevelopment Projects": {
+    image: applicationPhoto("1718816281270-ed6ef8357859"),
+    alt: "Large room under renovation",
+  },
+  "Healthcare Facilities": {
+    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
+    alt: "Curved reception desk in a hospital corridor",
+  },
+  "Mixed-Use Developments": {
+    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
+    alt: "Shopping mall interior with escalators",
+  },
+  "Parking Structures": {
+    image: applicationPhoto("1506521781263-d8422e82f27a"),
+    alt: "Cars parked on a concrete parking deck seen from above",
+  },
+  "Infrastructure and Civil Structures": {
+    image: applicationPhoto("1470723710355-95304d8aece4"),
+    alt: "City highways at night with light trails",
+  },
   "Warehouses and Distribution Centres": {
     image: applicationPhoto("1586528116311-ad8dd3c8310d"),
     alt: "Warehouse shelves filled with boxed products",
@@ -1563,6 +1739,20 @@ const servicePhotos: Record<string, string> = {
   "Structural Steel Detailing": servicePhoto("1504917595217-d4dc5ebe6122"),
   "Rebar Detailing": `${servicePhoto("1541888946425-d81bb19240f5")}&crop=focalpoint&fp-x=0.4&fp-y=0.35&fp-z=2`,
   "Structural Shop Drawings": servicePhoto("1542621334-a254cf47733d"),
+  // MEP BIM cards
+  "MEP BIM Modeling Services": "/images/bim/mep-plant.webp",
+  "Mechanical BIM Services": "/images/bim/mep-duct.webp",
+  "Electrical BIM Services": "/images/bim/mep-electrical.webp",
+  "Plumbing BIM Services": servicePhoto("1585704032915-c3400ca199e7"),
+  "Fire Protection BIM Services": "/images/bim/mep-systems.webp",
+  "MEP Shop Drawing Services": servicePhoto("1542621334-a254cf47733d"),
+  "MEP Spool Drawing Services": servicePhoto("1513828583688-c52646db42da"),
+  "MEP Revit Family Creation": servicePhoto("1770200574989-a4cca2c70c00"),
+  "MEP Pre-Bid Estimation Services": `${servicePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`,
+  // 3D rendering cards
+  "3D Interior Rendering Services": "/images/bim/interior.webp",
+  "3D Exterior Rendering Services": "/images/bim/house.webp",
+  "Architectural Walkthrough Services": "/images/bim/arch-night.webp",
   // CAD drafting cards
   "Architectural CAD Drafting Services": servicePhoto("1542621334-a254cf47733d"),
   // Zoomed in on the reinforcement, so the people on site are not shown.
@@ -3413,15 +3603,18 @@ const countries = [
 /** Countries we serve: centered title and text, photo cards below. */
 export const Regions = ({
   coverage: c,
+  text,
 }: {
   coverage: C["coverage"];
+  /** Text below the title. */
+  text?: string;
   regions?: ServiceData["home"]["regions"];
   small?: boolean;
 }) =>
   c.title && (
     <section className="py-14 lg:py-[104px]">
       <div className={box}>
-        <SectionHead label="Global Markets" titleClass={h40} title={c.title}>
+        <SectionHead label="Global Markets" titleClass={h40} textClass={body16} title={c.title} text={text}>
           {/* <Rich html={c.html} className={`mt-5 ${body17} [&_ol]:hidden [&_ul]:hidden`} /> */}
         </SectionHead>
 

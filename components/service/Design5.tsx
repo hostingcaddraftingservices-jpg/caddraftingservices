@@ -10,6 +10,12 @@ type PageTexts = {
   cardLink?: string;
   /** Heading and line above the enquiry form. */
   form?: { title?: string; text: string };
+  /** One button in the last section, in place of the usual two. */
+  closingButton?: string;
+  /** Shows the Global Markets section, with this text below its title. */
+  globalMarkets?: string;
+  /** Shows the blog articles picked for this page. */
+  insights?: boolean;
   /** Text above the scope tiles. */
   scopeIntro?: string;
   /** Parent page for the breadcrumb, when the page tree does not hold it. */
@@ -223,6 +229,92 @@ const pageTexts: Record<string, PageTexts> = {
         "Updates to existing structural models based on supplied surveys, verified existing-condition information and approved changes.",
     },
   },
+  "Rebar Detailing Services": {
+    parent: { label: "Structural BIM Services", href: "/structural-bim-modeling" },
+    closingButton: "Discuss Your Project",
+    scope: {
+      "Reinforcement Modeling":
+        "Develop reinforcement models from approved structural information and agreed modeling requirements.",
+      "Foundation Reinforcement":
+        "Detail reinforcement layouts for footings, foundation elements and related structural components.",
+      "Beam Reinforcement":
+        "Prepare beam reinforcement details, including longitudinal bars, links and specified reinforcement information.",
+      "Column Reinforcement":
+        "Detail column reinforcement layouts, bar arrangements and project-defined reinforcement annotations.",
+      "Slab Reinforcement":
+        "Prepare slab reinforcement layouts, sections and detailing information from approved design inputs.",
+      "Wall Reinforcement":
+        "Detail reinforcement for structural walls, including openings and boundary zones where shown in the design information.",
+      "Rebar Placing Drawings":
+        "Prepare placing drawings and related views in line with the agreed project drawing standards.",
+      "Bar Bending Schedules":
+        "Produce bar bending schedules and bar lists where the required data, shapes and project conventions are supplied and within scope.",
+      "Revisions and Detail Updates":
+        "Update reinforcement details against authorized markups, revised drawings and documented project changes.",
+    },
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "Structural Shop Drawing Services": {
+    parent: { label: "Structural BIM Services", href: "/structural-bim-modeling" },
+    closingButton: "Discuss Your Project",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "MEP BIM Services": {
+    globalMarkets:
+      "We work with AEC teams across key international markets, aligning production handoffs, project communication and deliverables with each client’s requirements. For MEP BIM engagements, scope, software, model standards and review procedures are confirmed before production begins.",
+    insights: true,
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "MEP BIM Modeling Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Discuss Your Project",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "3D Rendering Services": {
+    globalMarkets:
+      "We support AEC teams across international markets with architectural visualization production aligned to project inputs, communication requirements and agreed delivery workflows.",
+    insights: true,
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "3D Interior Rendering Services": {
+    parent: { label: "3D Rendering Services", href: "/3d-rendering-services" },
+    closingButton: "Discuss Your Scope",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "MEP Pre-Bid Estimation Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Discuss Your Scope",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "Mechanical BIM Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Discuss Your Scope",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "MEP Revit Family Creation Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Discuss Your Scope",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "MEP Spool Drawing Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Get a Quote",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "MEP Shop Drawing Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Get a Quote",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "Electrical BIM Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Get a Quote",
+  },
+  // Scope tiles on this page show headings only, as its document asks.
+  "Plumbing BIM Services": {
+    parent: { label: "MEP BIM Services", href: "/mep-bim-services" },
+    closingButton: "Get a Quote",
+  },
 };
 
 /** Design 5, "Architectural BIM". */
@@ -265,12 +357,20 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
         <SoftwareTools clients={c.clients} descriptions={texts.software} />
         <ApplicationCards industries={c.industries} descriptions={texts.applications} />
         <QuestionsWithForm faqs={c.faqs} form={texts.form} />
+        {texts.globalMarkets && (
+          <Regions coverage={c.coverage} regions={home.regions} text={texts.globalMarkets} small />
+        )}
+        {texts.insights && <PostCards articles={c.articles} posts={posts} />}
         <BlueprintCta
           closing={c.closing}
-          buttons={[
-            { label: "Get a Quote", href: "#contact" },
-            { label: "Build Your Team", href: "#contact" },
-          ]}
+          buttons={
+            texts.closingButton
+              ? [{ label: texts.closingButton, href: "#contact" }]
+              : [
+                  { label: "Get a Quote", href: "#contact" },
+                  { label: "Build Your Team", href: "#contact" },
+                ]
+          }
         />
       </ExactPage>
     );
