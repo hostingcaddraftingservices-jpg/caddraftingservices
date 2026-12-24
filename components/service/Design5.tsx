@@ -1,6 +1,69 @@
 import { AdvantageCards, ApplicationCards, BlueprintCta, Deliverables, Detailing, ExactPage, HeroWide, IconCards, Intro, LogoWall, Numbers, PostCards, ProductionScope, Projects, Questions, QuestionsWithForm, Quote, Regions, ReviewCards, scopeItems, SoftwareTools, Steps } from "@/components/service/exact/sections";
 import type { ServiceData } from "@/components/service/parts";
 
+/** Texts from the content documents that have no field in Supabase, by page title.
+ *  A page that is not in this list keeps the default buttons and the plain form. */
+type PageTexts = {
+  /** Button in the Overview section. */
+  overviewButton?: string;
+  /** Link text on the service cards. */
+  cardLink?: string;
+  /** Heading and line above the enquiry form. */
+  form?: { title?: string; text: string };
+  /** Text below each scope tile title. */
+  scope?: Record<string, string>;
+};
+
+const pageTexts: Record<string, PageTexts> = {
+  "CAD Drafting Services": {
+    overviewButton: "Discuss Your Project",
+    cardLink: "View Service",
+    form: {
+      title: "Tell Us About Your CAD Drafting Requirements",
+      text: "Share your drawing scope and project requirements. Our team will review the information and respond with the appropriate next step.",
+    },
+  },
+  "Architectural CAD Drafting Services": {
+    overviewButton: "Discuss Your Drawings",
+    form: {
+      title: "Discuss Your Architectural CAD Drafting Requirements",
+      text: "Share your drawing list, source files and CAD standards. Our team will review the scope and discuss the appropriate production support.",
+    },
+  },
+  "Structural CAD Drafting Services": {
+    overviewButton: "Discuss Your Structural Drawings",
+    form: {
+      title: "Discuss Your Structural CAD Drafting Requirements",
+      text: "Share your structural drawing list, engineer markups and CAD standards. Our team will review the scope and discuss the appropriate production support.",
+    },
+  },
+  "Interior CAD Drafting Services": {
+    form: {
+      text: "Share your interior drawing requirements, reference files, markups and expected deliverables. Our team will review the information and respond with the next steps.",
+    },
+    scope: {
+      "Interior Space Plans":
+        "Draft interior layouts and room arrangements from client-approved plans and design references.",
+      "Furniture and Fixture Plans":
+        "Prepare furniture, fixture and equipment layouts based on supplied schedules and placement information.",
+      "Reflected Ceiling Plans":
+        "Draft ceiling layouts, grids, ceiling features and indicated fixtures from approved design inputs.",
+      "Interior Elevations":
+        "Prepare interior wall elevations showing specified finishes, fixtures, millwork and built-in elements.",
+      "Floor Finish Plans":
+        "Document floor finish boundaries, transitions and references from client-issued information.",
+      "Partition and Wall Layouts":
+        "Draft partition layouts, wall types and related annotations where defined by the project team.",
+      "Millwork and Joinery Details":
+        "Prepare enlarged details and drawing views for client-specified casework and built-in elements.",
+      "Enlarged Plans and Details":
+        "Develop enlarged room plans, interior details and callouts from supplied design references.",
+      "Redline and As-Built Updates":
+        "Incorporate client-issued revisions or verified field markups into existing interior CAD drawings.",
+    },
+  },
+};
+
 /** Design 5, "Architectural BIM". */
 export default function Design5({ service, c, home, site, trail, posts }: ServiceData) {
   // Parent service page: its "detail" content is only a bullet list (the production scope).
@@ -8,6 +71,7 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
   if (scopeItems(c.detail.html).length > 0) {
     // "Architectural BIM Services (New)" shows as "Architectural BIM Services" in the breadcrumb.
     const name = service.title.replace(/\s*\(new\)\s*$/i, "");
+    const texts: PageTexts = pageTexts[name.trim()] ?? {};
     // Cards without a page of their own open the contact form until their link is set in Supabase.
     const offerings = {
       ...c.offerings,
@@ -25,15 +89,15 @@ export default function Design5({ service, c, home, site, trail, posts }: Servic
           phone={site.phone}
           second={{ label: "Build Your Team", href: "#contact" }}
         />
-        <Intro intro={c.intro} />
-        <IconCards offerings={offerings} phone={site.phone} cta="Explore Service" />
-        <ProductionScope detail={c.detail} />
+        <Intro intro={c.intro} cta={texts.overviewButton} />
+        <IconCards offerings={offerings} phone={site.phone} cta={texts.cardLink ?? "Explore Service"} />
+        <ProductionScope detail={c.detail} descriptions={texts.scope} />
         <Steps process={c.process} />
         <Deliverables detailing={c.detailing} />
         <AdvantageCards benefits={c.benefits} label="The Offshore Team Advantage" />
         <SoftwareTools clients={c.clients} />
         <ApplicationCards industries={c.industries} />
-        <QuestionsWithForm faqs={c.faqs} />
+        <QuestionsWithForm faqs={c.faqs} form={texts.form} />
         <BlueprintCta
           closing={c.closing}
           buttons={[

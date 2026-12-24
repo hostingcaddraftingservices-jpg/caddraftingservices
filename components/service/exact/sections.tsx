@@ -597,10 +597,13 @@ export const Intro = ({
   intro,
   wide = false,
   phone,
+  cta = "Get a Quote",
 }: {
   intro: C["intro"];
   wide?: boolean;
   phone?: string;
+  /** Text of the red button. */
+  cta?: string;
 }) =>
   intro.title && (
     <section data-align="left" className="py-14 lg:py-[88px]">
@@ -625,7 +628,7 @@ export const Intro = ({
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="#contact" tone="red" arrow>
-              Get a Quote
+              {cta}
             </Button>
             {phone && (
               <CallButton phone={phone} tone="light" icon="phoneSolid" />
@@ -756,8 +759,15 @@ const DoneIcon = () => (
   </span>
 );
 
-/** Production scope: centered title and one card with a done tick per entry. */
-export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
+/** Production scope: centered title and one card with a done tick per entry.
+ *  descriptions: optional text below a title, by title. */
+export const ProductionScope = ({
+  detail,
+  descriptions = {},
+}: {
+  detail: C["detail"];
+  descriptions?: Record<string, string>;
+}) => {
   const items = scopeItems(detail.html);
   if (!detail.title || items.length === 0) return null;
   return (
@@ -768,14 +778,21 @@ export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
           {items.map((item) => (
             <li
               key={item}
-              className="flex items-center gap-3 rounded-[12px] bg-linear-to-br from-brand to-brand-dark px-5 py-3.5"
+              className={`flex gap-3 rounded-[12px] bg-linear-to-br from-brand to-brand-dark px-5 ${descriptions[item] ? "items-start py-5" : "items-center py-3.5"}`}
             >
               <DoneIcon />
-              <h3
-                className={`${semi} text-[15px]/[21px] font-bold text-white!`}
-              >
-                {item}
-              </h3>
+              <div className="min-w-0">
+                <h3
+                  className={`${semi} text-[15px]/[21px] font-bold text-white! ${descriptions[item] ? "pt-[3px]" : ""}`}
+                >
+                  {item}
+                </h3>
+                {descriptions[item] && (
+                  <p className="mt-1.5 text-[14px]/[22px] text-white/90!">
+                    {descriptions[item]}
+                  </p>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -790,6 +807,10 @@ export const ProductionScope = ({ detail }: { detail: C["detail"] }) => {
  *  showName: the logo does not contain the product name, so it is written below. */
 const softwareLogos: Record<string, { image: string; showName?: boolean }> = {
   AutoCAD: {
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/d/db/Autodesk_AutoCAD_Logo.svg",
+  },
+  "Autodesk AutoCAD": {
     image:
       "https://upload.wikimedia.org/wikipedia/commons/d/db/Autodesk_AutoCAD_Logo.svg",
   },
@@ -812,7 +833,9 @@ export const SoftwareTools = ({ clients }: { clients: C["clients"] }) =>
           title={clients.title}
           text={clients.text}
         />
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <ul
+          className={`mt-10 lg:mt-14 ${clients.items.length < 4 ? "flex flex-wrap justify-center gap-5 [&>li]:w-full sm:[&>li]:w-[290px]" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-4"}`}
+        >
           {clients.items.map((t) => {
             const known = softwareLogos[t.name];
             const src = t.image || known?.image;
@@ -1027,6 +1050,9 @@ const advantagePhotos: Record<string, { image: string }> = {
   "Zero-Friction Production": {
     image: advantagePhoto("1618385455730-2571c38966b7"),
   },
+  "Production Integration": {
+    image: advantagePhoto("1618385455730-2571c38966b7"),
+  },
 };
 
 /** Reasons to choose the team. Plain white cards with a number; on hover a photo fades in
@@ -1123,7 +1149,8 @@ const listGroups = (html = "") => {
         plainText(l[1]),
       ),
     })),
-    note: plainText(html.replace(pattern, "")),
+    // Kept as HTML, so links in the note stay clickable.
+    note: html.replace(pattern, "").trim(),
   };
 };
 
@@ -1180,9 +1207,12 @@ export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) =>
           })}
         </ul>
         {note && (
-          <p className="mx-auto mt-8 w-fit max-w-full rounded-[16px] border border-brand/15 bg-white px-6 py-3.5 text-center text-[15px]/[24px] font-medium text-slate-700">
-            {note}
-          </p>
+          <div className="mx-auto mt-8 w-fit max-w-full rounded-[16px] border border-brand/15 bg-white px-6 py-3.5">
+            <Rich
+              html={note}
+              className="text-center text-[15px]/[24px] font-medium text-slate-700 [&_a]:font-semibold [&_a]:text-brand! [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-brand-dark! [&_p]:mb-0!"
+            />
+          </div>
         )}
       </div>
     </section>
@@ -1267,6 +1297,63 @@ const applicationPhotos: Record<string, { image: string; alt: string }> = {
   "Project-Specific BIM Libraries": {
     image: applicationPhoto("1542621334-a254cf47733d"),
     alt: "Pencil and scale ruler on a technical drawing",
+  },
+  // CAD drafting pages: Architectural, Structural and Interior.
+  "Single-Family Residential": {
+    image: applicationPhoto("1600585154340-be6161a56a0c"),
+    alt: "Modern two-storey house with large windows at dusk",
+  },
+  "Multi-Family Residential": {
+    image: applicationPhoto("1624204386084-dd8c05e32226"),
+    alt: "Apartment building with glass balconies at sunset",
+  },
+  "Office and Corporate Facilities": {
+    image: applicationPhoto("1497366811353-6870744d04b2"),
+    alt: "Meeting table in a bright modern office",
+  },
+  "Industrial Buildings": {
+    image: applicationPhoto("1513828583688-c52646db42da"),
+    alt: "Steel pipes and tanks inside an industrial plant",
+  },
+  "Warehouses and Logistics Facilities": {
+    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
+    alt: "Warehouse shelves filled with boxed products",
+  },
+  "Educational and Institutional Buildings": {
+    image: applicationPhoto("1656849093674-937910978e7a"),
+    alt: "Public library with open floors and white stairs",
+  },
+  "Residential Interiors": {
+    image: applicationPhoto("1513694203232-719a280e022f"),
+    alt: "Sofa, chest of drawers and floor lamp in a bright room",
+  },
+  "Commercial Interiors": {
+    image: applicationPhoto("1497366216548-37526070297c"),
+    alt: "Corridor with glass partitions and a polished floor",
+  },
+  "Office and Corporate Interiors": {
+    image: applicationPhoto("1497366811353-6870744d04b2"),
+    alt: "Meeting table in a bright modern office",
+  },
+  "Hospitality and Restaurant Interiors": {
+    image: applicationPhoto("1758193783649-13371d7fb8dd"),
+    alt: "Hotel lobby with a marble reception desk",
+  },
+  "Retail and Showroom Interiors": {
+    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
+    alt: "Shopping mall interior with escalators",
+  },
+  "Healthcare Interiors": {
+    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
+    alt: "Curved reception desk in a hospital corridor",
+  },
+  "Educational and Institutional Interiors": {
+    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
+    alt: "Classroom with rows of desks",
+  },
+  "Renovation and Tenant Improvement Projects": {
+    image: applicationPhoto("1718816281270-ed6ef8357859"),
+    alt: "Large room under renovation",
   },
 };
 
@@ -1398,6 +1485,9 @@ const SmallButtons = ({
 /* Card count ke hisaab se columns: 2 → 2 columns | 4, 8, 12 → 4 columns | 3, 6, 9 → 3 columns | baaki → purana layout */
 const gridCols = (count: number) => {
   if (count === 2) return "sm:grid-cols-2";
+  // 5 cards: three on top, two centered below.
+  if (count === 5)
+    return "sm:grid-cols-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(4)]:col-start-2";
   if (count % 4 === 0) return "sm:grid-cols-2 lg:grid-cols-4";
   if (count % 3 === 0) return "sm:grid-cols-2 lg:grid-cols-3";
   return "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
@@ -1416,6 +1506,14 @@ const servicePhotos: Record<string, string> = {
   // unsplash.com/photos/Yn8D5B8C-eY
   "Architectural CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
   "CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
+  // CAD drafting cards
+  "Architectural CAD Drafting Services": servicePhoto("1542621334-a254cf47733d"),
+  // Zoomed in on the reinforcement, so the people on site are not shown.
+  "Structural CAD Drafting Services": `${servicePhoto("1541888946425-d81bb19240f5")}&crop=focalpoint&fp-x=0.4&fp-y=0.35&fp-z=2`,
+  "MEP CAD Drafting Services": servicePhoto("1513828583688-c52646db42da"),
+  "Interior CAD Drafting Services": servicePhoto("1513694203232-719a280e022f"),
+  // Zoomed in on the drawing, so the logo on the shirt is not shown.
+  "Construction Documentation Services": `${servicePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`,
 };
 
 export const IconCards = ({
@@ -3416,7 +3514,14 @@ const compactFormCss = `
 .compact-form { overflow: hidden; border: 1px solid #e2e6ee; border-radius: 24px; }`;
 
 /** Questions on the left, the enquiry form on the right, both with the same top and bottom. */
-export const QuestionsWithForm = ({ faqs: f }: { faqs: C["faqs"] }) => (
+export const QuestionsWithForm = ({
+  faqs: f,
+  form,
+}: {
+  faqs: C["faqs"];
+  /** Heading and text above the enquiry form. */
+  form?: { title?: string; text: string };
+}) => (
   <section
     id="contact"
     className={`${tint} scroll-mt-24 py-14 lg:py-[88px] [&_*]:shadow-none!`}
@@ -3427,7 +3532,27 @@ export const QuestionsWithForm = ({ faqs: f }: { faqs: C["faqs"] }) => (
       <div className="mt-10 lg:mt-14">
         <MatchHeight
           left={<Faq items={f.items} variant="boxes" />}
-          right={<QuoteForm />}
+          right={
+            form ? (
+              <div className="bg-white">
+                <div className="px-6 pt-8 lg:px-10">
+                  {form.title && (
+                    <h3
+                      className={`${semi} mb-2.5 text-[22px]/[29px] font-bold text-slate-900`}
+                    >
+                      {form.title}
+                    </h3>
+                  )}
+                  <p className="text-[15px]/[25px] text-slate-600">
+                    {form.text}
+                  </p>
+                </div>
+                <QuoteForm />
+              </div>
+            ) : (
+              <QuoteForm />
+            )
+          }
         />
       </div>
     </div>
