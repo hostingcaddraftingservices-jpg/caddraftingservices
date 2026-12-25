@@ -9,7 +9,7 @@ import SeoBox from "@/components/admin/SeoBox";
 import { Card, inputClass, Labeled, quietBtn } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
 import { fieldsForPage } from "@/lib/cms/schemas";
-import { type DocumentContent, fillDocument, isDocument, syncDocument } from "@/lib/cms/service-page";
+import { type DocumentContent, fillDocument, syncDocument } from "@/lib/cms/service-page";
 import type { Service } from "@/lib/cms/types";
 
 const designs = [
@@ -44,15 +44,15 @@ type Props = { service: Service; parents: { slug: string; title: string }[]; cat
 
 export default function ServiceEditor({ service, parents, categories, siteUrl, siteName }: Props) {
   // The form starts with everything that the page shows now, also texts and photos that were never saved.
-  const [start] = useState(() => (service.design === 5 && isDocument(service.content) ? { ...service, content: toDocument(service) } : service));
+  const [start] = useState(() => (service.design === 5 ? { ...service, content: toDocument(service) } : service));
   const editor = useItem("services", start);
   const { item, change } = editor;
   const [copied, setCopied] = useState(false);
   // A new number draws the form again after an import.
   const [imported, setImported] = useState(0);
   const menuLink = `/${item.slug}`;
-  // Pages that follow a content document have a form with every section.
-  const isDocumentPage = item.design === 5 && isDocument(item.content);
+  // Design 5 has a form with every section.
+  const isDocumentPage = item.design === 5;
 
   return (
     <>
@@ -79,21 +79,9 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
           <div className="space-y-3">
             <h2 className="text-xl font-black">Page content</h2>
             {isDocumentPage && <p className="text-slate-500">Every section in the order of the page. Click a section to edit it.</p>}
-            {item.design === 5 && !isDocumentPage && (
-              <button
-                type="button"
-                onClick={() => {
-                  change({ content: toDocument(item) });
-                  setImported(imported + 1);
-                }}
-                className={quietBtn}
-              >
-                Use the new layout with tiles, cards and call to action
-              </button>
-            )}
             <SchemaForm
-              key={`${item.design}-${isDocumentPage}-${imported}`}
-              fields={fieldsForPage(item.design, item.content)}
+              key={`${item.design}-${imported}`}
+              fields={fieldsForPage(item.design)}
               value={(isDocumentPage ? toDocument(item) : item.content) as unknown as Record<string, unknown>}
               onChange={(content) => change({ content: (isDocumentPage ? syncDocument(content as unknown as DocumentContent) : content) as unknown as Service["content"] })}
             />

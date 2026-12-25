@@ -1,4 +1,4 @@
-/** Service pages of design 5 that follow the content documents: what they show and what the admin panel edits.
+/** Service pages of design 5: what they show and what the admin panel edits.
  *  fillDocument() returns every text, picture, and button of the page. The page and the editor both use it,
  *  so the editor always starts with what visitors see. The lists below are the starting values. As soon as a
  *  page is saved in the admin panel, its own content counts and the lists are no longer used for it. */
@@ -479,6 +479,27 @@ const applicationPhoto = (id: string) =>
 
 const applicationPhotos: Record<string, { image: string; alt: string }> = {
   // unsplash.com/photos/4453DIQWtsQ
+  // Older pages
+  "Offices and Commercial Buildings": {
+    image: applicationPhoto("1621831337128-35676ca30868"),
+    alt: "Curved glass commercial building",
+  },
+  "Schools and Universities": {
+    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
+    alt: "Classroom with rows of desks",
+  },
+  "Hotels and Resorts": {
+    image: applicationPhoto("1758193783649-13371d7fb8dd"),
+    alt: "Hotel lobby with a marble reception desk",
+  },
+  "Apartments and Residential Towers": {
+    image: applicationPhoto("1624204386084-dd8c05e32226"),
+    alt: "Apartment building with glass balconies at sunset",
+  },
+  "Hospitals and Clinics": {
+    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
+    alt: "Curved reception desk in a hospital corridor",
+  },
   "Residential Buildings": {
     image: applicationPhoto("1624204386084-dd8c05e32226"),
     alt: "Apartment building with glass balconies at sunset",
@@ -1070,6 +1091,48 @@ const countries = [
 ];
 
 
+/** Picture and icon for a service card without its own, by words in its title. The first match counts. */
+const cardLooks: [RegExp, string, string][] = [
+  [/ceiling/i, "/images/bim/draw-ceiling.webp", "grid"],
+  [/elevation|fa[cç]ade/i, "/images/bim/draw-elevation.webp", "building"],
+  [/section/i, "/images/bim/draw-section.webp", "layers"],
+  [/as-built|survey|existing/i, "/images/bim/arch-plan.webp", "search"],
+  [/scan|point cloud/i, "/images/bim/scan-split.webp", "search"],
+  [/3d|model/i, "/images/bim/arch-building.webp", "cube"],
+  [/site|roof/i, "/images/bim/draw-site.webp", "pin"],
+  [/duct|hvac|mechanical|ventilation/i, "/images/bim/mep-duct.webp", "settings"],
+  [/electric|lighting|power/i, "/images/bim/mep-electrical.webp", "zap"],
+  [/plumb|pip(e|ing)|drain|water/i, "/images/bim/mep-plant.webp", "droplet"],
+  [/fire|sprinkler|\bmep/i, "/images/bim/mep-systems.webp", "shield"],
+  [/rebar|reinforc/i, "/images/bim/rebar.webp", "grid"],
+  [/steel|shop drawing|fabricat/i, "/images/bim/steel-sheet.webp", "wrench"],
+  [/concrete|foundation|structur|fram/i, "/images/bim/concrete-frame.webp", "layers"],
+  [/interior|furniture|finish|kitchen/i, "/images/bim/interior.webp", "home"],
+  [/render|walkthrough|visual/i, "/images/bim/render-dusk.webp", "eye"],
+  [/detail/i, "/images/bim/draw-detail.webp", "ruler"],
+  [/plan|layout/i, "/images/bim/draw-floor-plan.webp", "grid"],
+  [/schedule|quantit|list|report/i, `${servicePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`, "list"],
+  [/revision|markup|update|convert|conversion|pdf/i, servicePhoto("1603901622056-0a5bee231395"), "compare"],
+  [/drawing|document|permit|set/i, servicePhoto("1542621334-a254cf47733d"), "clipboard"],
+];
+const cardLook = (title: string) => cardLooks.find(([words]) => words.test(title));
+
+/** Every service card gets a picture for the hover effect, without repeating one on the page while others are left. */
+export function withCardLooks<T extends { title: string; icon: string; image: string }>(items: T[]): T[] {
+  const used = new Set(items.map((i) => i.image || servicePhotos[i.title]).filter(Boolean));
+  // The same check mark on every card means that nobody chose the icons.
+  const noIcons = items.length > 1 && items.every((i) => !i.icon || i.icon === "check");
+  return items.map((i) => {
+    const look = cardLook(i.title);
+    let image = i.image || servicePhotos[i.title];
+    if (!image) {
+      image = look && !used.has(look[1]) ? look[1] : (cardLooks.find((l) => !used.has(l[1])) ?? cardLooks[0])[1];
+      used.add(image);
+    }
+    return { ...i, image, icon: noIcons || !i.icon ? (look?.[2] ?? "clipboard") : i.icon };
+  });
+}
+
 export { applicationPhotos, countries, listGroups, servicePhotos, softwareLogos, advantagePhotos };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -1094,6 +1157,8 @@ export function fillDocument(content: unknown, title: string): DocumentContent {
   /** The saved value, or the starting value on a page that was never saved with this layout. */
   const own = <T,>(value: T | undefined, start: T, empty: T): T => (saved ? (value ?? empty) : start);
   const list = (value: unknown): Loose[] => (Array.isArray(value) ? value : []);
+  // Pages from before this layout showed these two sections whenever they had a title.
+  const older = !isDocument(c);
   const lists = saved ? { groups: [], note: "" } : listGroups(c.detailing?.html);
 
   return {
@@ -1105,7 +1170,9 @@ export function fillDocument(content: unknown, title: string): DocumentContent {
       label: "", title: "", text: "", ...c.offerings,
       cardLink: own(c.offerings?.cardLink, t.cardLink ?? "Explore Service", ""),
       // Cards without a page of their own open the contact form, until their link is edited.
-      items: list(c.offerings?.items).map((i) => ({ ...i, href: own(i.href, i.href || "#contact", ""), image: own(i.image, servicePhotos[i.title] ?? "", "") })),
+      items: saved
+        ? list(c.offerings?.items).map((i) => ({ ...i, href: i.href ?? "", image: i.image ?? "" }))
+        : withCardLooks(list(c.offerings?.items).map((i) => ({ ...i, title: i.title ?? "", icon: i.icon ?? "", href: i.href || "#contact", image: i.image ?? "" }))),
     },
     detail: {
       label: "", title: "", html: "", ...c.detail,
@@ -1142,10 +1209,10 @@ export function fillDocument(content: unknown, title: string): DocumentContent {
       title: "", html: "", note: "", endHtml: "", ...c.coverage,
       label: own(c.coverage?.label, "Global Markets", ""),
       text: own(c.coverage?.text, t.globalMarkets ?? "", ""),
-      hide: own(c.coverage?.hide, !t.globalMarkets, false),
+      hide: own(c.coverage?.hide, !older && !t.globalMarkets, false),
       countries: own(c.coverage?.countries, countries, []),
     },
-    articles: { title: "", text: "", ...c.articles, hide: own(c.articles?.hide, !t.insights, false) },
+    articles: { title: "", text: "", ...c.articles, hide: own(c.articles?.hide, !older && !t.insights, false) },
     closing: { title: "", text: "", ...c.closing, buttons: own(c.closing?.buttons, t.closingButton ? contact(t.closingButton) : contact("Get a Quote", "Build Your Team"), []) },
   } as DocumentContent;
 }

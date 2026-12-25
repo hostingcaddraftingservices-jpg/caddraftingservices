@@ -1,6 +1,6 @@
 import { contentIcons } from "@/components/Icon";
 import { documentFields, fieldsForDesign, fieldsForPage, type Field } from "@/lib/cms/schemas";
-import { type DocumentContent, fillDocument, isDocument, syncDocument } from "@/lib/cms/service-page";
+import { type DocumentContent, fillDocument, syncDocument } from "@/lib/cms/service-page";
 import type { Service } from "@/lib/cms/types";
 
 /* Fills a service from a JSON file, and writes one. Used by the buttons in the service editor. */
@@ -109,7 +109,7 @@ export function importService(source: string, service: Service): { values: Parti
   }
   const design = Number.isInteger(file.design) && Number(file.design) >= 1 && Number(file.design) <= 19 ? Number(file.design) : service.design;
   values.design = design;
-  if (design === 5 && isDocument(file.content)) {
+  if (design === 5) {
     // Files made before the document layout had its own fields are brought into the new form first.
     const { layout, ...content } = file.content;
     const source = layout === "document" ? content : pickKnown(documentFields, fillDocument(content, String(values.title ?? service.title)) as unknown as Values, content);
@@ -130,5 +130,5 @@ export function exportService(service: Service): string {
       }),
     );
   const { slug, title, excerpt, category, design, seo_title, seo_description, focus_keyword } = service;
-  return JSON.stringify({ slug, title, excerpt, category, design, seo_title, seo_description, focus_keyword, content: { ...(design === 5 && isDocument(service.content) ? { layout: "document" } : {}), ...pick(fieldsForPage(design, service.content), service.content as unknown as Values) } }, null, 2);
+  return JSON.stringify({ slug, title, excerpt, category, design, seo_title, seo_description, focus_keyword, content: { ...(design === 5 ? { layout: "document" } : {}), ...pick(fieldsForPage(design), service.content as unknown as Values) } }, null, 2);
 }

@@ -1,4 +1,3 @@
-import { isDocument } from "@/lib/cms/service-page";
 import type { ContentKey } from "@/lib/cms/types";
 
 /** Describes a form. components/admin/SchemaForm.tsx draws the inputs from this. */
@@ -117,14 +116,14 @@ const hide: Field = { name: "hide", label: "Hide this section", type: "toggle" }
 const buttons = list("buttons", "Buttons", "button", "label", [text("label", "Text"), text("href", "Link", "A page such as /pricing, or #contact for the enquiry form.")], "The first button is red. Two fit best.");
 const alt = text("imageAlt", "Photo description", "For search engines and screen readers.");
 
-/** Design 5 pages that follow a content document (see lib/cms/service-page.ts). Every section, in the order of the page. */
+/** Design 5 (see lib/cms/service-page.ts). Every section, in the order of the page. */
 export const documentFields: Field[] = [
   group("hero", "1. Top section", [hide, text("eyebrow", "Small label above the title"), text("title", "Title"), area("text", "Text", blankLine), image("image", "Main image"), buttons, text("inputsLabel", "Heading above the trust points (optional)"), lines("inputs", "Trust points")]),
   group("intro", "2. Overview", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text", blankLine), image("image", "Image"), buttons]),
-  group("offerings", "3. Service cards", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text"), text("cardLink", "Link text on every card"), list("items", "Cards", "card", "title", [icon, text("title", "Title"), area("text", "Text"), text("href", "Link", "The page that the card opens, or #contact for the enquiry form. Without a link, the card cannot be clicked."), image("image", "Photo on hover")])], "Without cards, the section is hidden."),
+  group("offerings", "3. Service cards", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text"), text("cardLink", "Link text on every card"), list("items", "Cards", "card", "title", [icon, text("title", "Title"), area("text", "Text"), text("href", "Link", "The page that the card opens, or #contact for the enquiry form. Without a link, the card cannot be clicked."), image("image", "Photo on hover", "Without a photo, a matching one is used.")])], "Without cards, the section is hidden."),
   group("detail", "4. Scope tiles", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text above the tiles"), list("tiles", "Red tiles", "tile", "title", [text("title", "Title"), area("text", "Text below the title (optional)")])], "Without tiles, the section is hidden."),
   group("process", "5. Process", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text"), image("image", "Image"), list("steps", "Steps", "step", "title", [icon, text("title", "Title"), area("text", "Text")]), area("note", "Closing line")]),
-  group("detailing", "6. Deliverables", [hide, text("label", "Small label"), text("title", "Title"), list("groups", "Cards", "card", "title", [text("title", "Title"), lines("items", "Check points")], "Three fit in one row."), html("endHtml", "Note below the cards")]),
+  group("detailing", "6. Deliverables", [hide, text("label", "Small label"), text("title", "Title"), list("groups", "Cards", "card", "title", [text("title", "Title"), lines("items", "Check points")], "Three fit in one row."), html("endHtml", "Note below the cards"), image("image", "Image (shown only without cards)"), lines("points", "Check points (shown only without cards)")]),
   group("benefits", "7. Advantage cards", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text"), list("items", "Cards", "card", "title", [text("title", "Title"), area("text", "Text"), image("image", "Photo on hover")])]),
   group("clients", "8. Software logos", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text"), list("items", "Logos", "logo", "name", [text("name", "Name"), image("image", "Logo", "Without a logo, the name is shown."), { name: "showName", label: "Write the name below the logo", type: "toggle" }, area("text", "Text below (optional)")], "Four fit in one row.")]),
   group("industries", "9. Applications", [hide, text("label", "Small label"), text("title", "Title"), area("text", "Text"), list("items", "Cards", "card", "title", [text("title", "Title"), image("image", "Photo", "Without a photo, the icon is shown."), alt, icon, area("text", "Text below the title (optional)")])]),
@@ -134,8 +133,8 @@ export const documentFields: Field[] = [
   group("closing", "13. Call to action", [hide, text("title", "Title"), area("text", "Text", blankLine), buttons]),
 ];
 
-/** The form of one service: the document layout has its own. */
-export const fieldsForPage = (design: number, content: unknown): Field[] => (design === 5 && isDocument(content) ? documentFields : fieldsForDesign(design));
+/** The form of one service: design 5 has its own. */
+export const fieldsForPage = (design: number): Field[] => (design === 5 ? documentFields : fieldsForDesign(design));
 
 const linkFields = [text("label", "Text"), text("href", "Link", "A page on this site, such as /pricing, or a full web address.")];
 

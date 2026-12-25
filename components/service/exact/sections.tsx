@@ -37,6 +37,7 @@ import {
   scopeItems,
   servicePhotos,
   softwareLogos,
+  withCardLooks,
   type Country,
   type PageButton,
 } from "@/lib/cms/service-page";
@@ -1375,7 +1376,7 @@ export const IconCards = ({
   darkHelper?: boolean;
   /** Link text at the bottom of every card that has a page to open. */
   cta?: string;
-  /** Uses the picture of each item as its hover photo, also when it is empty. */
+  /** Uses the picture of each item as its hover photo. A card without one gets a matching photo. */
   photos?: boolean;
 } & Phone) =>
   o.items.length > 0 && (
@@ -1390,7 +1391,7 @@ export const IconCards = ({
         <ul
           className={`mt-10 grid gap-[18px] lg:mt-14 ${gridCols(o.items.length)}`}
         >
-          {o.items.map((item, n) => {
+          {(photos ? withCardLooks(o.items) : o.items).map((item, n) => {
             const photo = photos ? item.image : cta ? servicePhotos[item.title] : undefined;
             const onPhoto = (style: string) => (photo ? style : "");
             const inside = (
