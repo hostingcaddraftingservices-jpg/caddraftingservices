@@ -43,7 +43,10 @@ function FieldInput({ field, value, onChange }: { field: Field; value: unknown; 
         <details className="group/section rounded-2xl border border-slate-200 bg-[#fdfcfa]">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 [&::-webkit-details-marker]:hidden">
             <span>
-              <span className="block font-extrabold text-slate-900">{label}</span>
+              <span className="block font-extrabold text-slate-900">
+                {label}
+                {Boolean((value as Values | undefined)?.hide) && <span className="ml-2.5 rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-600">Hidden</span>}
+              </span>
               {help && <span className="block text-sm text-slate-500">{help}</span>}
             </span>
             <Icon name="chevronDown" size={18} className="shrink-0 text-slate-500 transition-transform group-open/section:rotate-180" />

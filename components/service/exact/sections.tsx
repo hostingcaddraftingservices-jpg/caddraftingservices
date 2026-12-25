@@ -29,7 +29,20 @@ import {
 } from "@/components/service/exact/ui";
 import type { ServiceData } from "@/components/service/parts";
 import { telHref } from "@/lib/ui";
+import {
+  advantagePhotos,
+  applicationPhotos,
+  countries as defaultCountries,
+  listGroups,
+  scopeItems,
+  servicePhotos,
+  softwareLogos,
+  type Country,
+  type PageButton,
+} from "@/lib/cms/service-page";
 import TestimonialSlider from "./TestimonialSlider";
+
+export { scopeItems };
 
 type C = ServiceData["c"];
 /** Same page column as the header (see the wrap utility in globals.css),
@@ -104,12 +117,35 @@ export const ExactPage = ({
   /** Removes every box shadow on the page. */
   flat?: boolean;
 }) => (
-  <div
-    className={`stack-sections stack-center ${flat ? "[&_*]:shadow-none!" : ""}`}
-  >
-    {children}
-  </div>
+  <>
+    <div
+      // The last section is square here. FooterCorners draws its rounded corners in the colour of the footer.
+      className={`stack-sections stack-center [&>*:last-child]:rounded-none! [&>*:last-child]:[clip-path:none]! ${flat ? "[&_*]:shadow-none!" : ""}`}
+      style={{ position: "relative", zIndex: 1, marginBottom: -1 }}
+    >
+      {children}
+    </div>
+    <FooterCorners />
+  </>
 );
+
+/** Two corner pieces on top of the end of the page, so nothing white can show between the last section and the footer. */
+const FooterCorners = () => {
+  const corner = (side: "left" | "right"): React.CSSProperties => ({
+    position: "absolute",
+    bottom: -1,
+    [side]: 0,
+    width: "clamp(32px, 4.5vw, 56px)",
+    height: "clamp(32px, 4.5vw, 56px)",
+    background: `radial-gradient(circle farthest-side at ${side === "left" ? "100%" : "0"} 0, transparent calc(100% - .5px), #f1f5f9 100%)`,
+  });
+  return (
+    <div aria-hidden style={{ position: "relative", zIndex: 2, height: 0, pointerEvents: "none" }}>
+      <span style={corner("left")} />
+      <span style={corner("right")} />
+    </div>
+  );
+};
 
 /* ------------------------------- Top of the page ------------------------------- */
 
@@ -173,6 +209,7 @@ export const HeroWide = ({
   wide = false,
   bar = false,
   second,
+  buttons,
 }: {
   hero: C["hero"];
   service: string;
@@ -182,6 +219,8 @@ export const HeroWide = ({
   bar?: boolean;
   /** Replaces the call button when set. */
   second?: { label: string; href: string };
+  /** Replaces all buttons when set. The first one is red. */
+  buttons?: PageButton[];
 } & Phone) => (
   <section
     className={`text-[#0f1423] pt-10 pb-14 lg:pt-16 ${hero.inputs.length ? "lg:pb-20" : "lg:pb-[86px]"}`}
@@ -204,6 +243,22 @@ export const HeroWide = ({
           <Paragraphs text={hero.text} />
         </div>
         <div className="mt-[22px] flex flex-wrap gap-3">
+          {buttons ? (
+            buttons.map((b, n) =>
+              n === 0 ? (
+                <Button key={n} href={b.href || "#contact"} tone="red" arrow>
+                  {b.label}
+                </Button>
+              ) : (
+                <div key={n} className="flex [&_*]:text-[#0f1423]! [&>*]:border-[#0f1423]/25!">
+                  <Button href={b.href || "#contact"} tone="ghost">
+                    {b.label}
+                  </Button>
+                </div>
+              ),
+            )
+          ) : (
+            <>
           <Button href="#contact" tone="red" arrow>
             {portfolio ? "Contact us" : "Get a Quote"}
           </Button>
@@ -220,6 +275,8 @@ export const HeroWide = ({
               <CallButton phone={phone} tone="ghost" icon="phoneSolid" />
             )}
           </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -598,8 +655,13 @@ export const Intro = ({
   wide = false,
   phone,
   cta = "Get a Quote",
+  label = "Overview",
+  buttons,
 }: {
   intro: C["intro"];
+  label?: string;
+  /** Replaces the red button when set. */
+  buttons?: PageButton[];
   wide?: boolean;
   phone?: string;
   /** Text of the red button. */
@@ -620,16 +682,18 @@ export const Intro = ({
 
         {/* Right: content */}
         <div className="min-w-0 text-left">
-          <Label>Overview</Label>
+          {label && <Label>{label}</Label>}
           <h2 className={`mt-3.5 ${h38} text-left!`}>{intro.title}</h2>
           <Bar className="mt-4" />
           <div className={`mt-6 ${body16} [&>p+p]:mt-4 [&_p]:mb-0!`}>
             <Paragraphs text={intro.text} />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="#contact" tone="red" arrow>
-              {cta}
-            </Button>
+            {(buttons ?? [{ label: cta, href: "#contact" }]).map((b, n) => (
+              <Button key={n} href={b.href || "#contact"} tone={n === 0 ? "red" : "light"} arrow={n === 0}>
+                {b.label}
+              </Button>
+            ))}
             {phone && (
               <CallButton phone={phone} tone="light" icon="phoneSolid" />
             )}
@@ -725,20 +789,6 @@ export const LongText = ({ detail }: { detail: C["detail"] }) =>
     </section>
   );
 
-/** The entries of a detail text that is only one bullet list, otherwise an empty array. */
-export const scopeItems = (html = ""): string[] => {
-  const list = html.trim().match(/^<ul[^>]*>([\s\S]*)<\/ul>$/);
-  if (!list || /<\/?ul/.test(list[1])) return [];
-  return [...list[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)]
-    .map((m) =>
-      m[1]
-        .replace(/<[^>]+>/g, "")
-        .replace(/&amp;/g, "&")
-        .trim(),
-    )
-    .filter(Boolean);
-};
-
 /** Round white "done" badge with a thick red tick, for red cards. */
 const DoneIcon = () => (
   <span
@@ -765,13 +815,16 @@ export const ProductionScope = ({
   detail,
   text,
   descriptions = {},
+  tiles,
 }: {
   detail: C["detail"];
+  /** Replaces the bullet list of the detail text when set. */
+  tiles?: { title: string; text?: string }[];
   /** Intro below the title. */
   text?: string;
   descriptions?: Record<string, string>;
 }) => {
-  const items = scopeItems(detail.html);
+  const items = tiles ?? scopeItems(detail.html).map((title) => ({ title, text: descriptions[title] }));
   if (!detail.title || items.length === 0) return null;
   return (
     <section className="py-14 lg:py-[88px]">
@@ -783,21 +836,21 @@ export const ProductionScope = ({
           text={text}
         />
         <ul className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
-          {items.map((item) => (
+          {items.map((item, n) => (
             <li
-              key={item}
-              className={`flex gap-3 rounded-[12px] bg-linear-to-br from-brand to-brand-dark px-5 ${descriptions[item] ? "items-start py-5" : "items-center py-3.5"}`}
+              key={n}
+              className={`flex gap-3 rounded-[12px] bg-linear-to-br from-brand to-brand-dark px-5 ${item.text ? "items-start py-5" : "items-center py-3.5"}`}
             >
               <DoneIcon />
               <div className="min-w-0">
                 <h3
-                  className={`${semi} text-[15px]/[21px] font-bold text-white! ${descriptions[item] ? "pt-[3px]" : ""}`}
+                  className={`${semi} text-[15px]/[21px] font-bold text-white! ${item.text ? "pt-[3px]" : ""}`}
                 >
-                  {item}
+                  {item.title}
                 </h3>
-                {descriptions[item] && (
+                {item.text && (
                   <p className="mt-1.5 text-[14px]/[22px] text-white/90!">
-                    {descriptions[item]}
+                    {item.text}
                   </p>
                 )}
               </div>
@@ -809,32 +862,12 @@ export const ProductionScope = ({
   );
 };
 
-/** Logos for software without an image in the content, by name (Wikimedia Commons).
- *  To use your own file, put it in /public/images/tools/ and replace the link with
- *  its path, such as "/images/tools/autocad.svg".
- *  showName: the logo does not contain the product name, so it is written below. */
-const softwareLogos: Record<string, { image: string; showName?: boolean }> = {
-  AutoCAD: {
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/d/db/Autodesk_AutoCAD_Logo.svg",
-  },
-  "Autodesk AutoCAD": {
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/d/db/Autodesk_AutoCAD_Logo.svg",
-  },
-  "Autodesk Construction Cloud": {
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/4/41/Autodesk_Logo_2021.svg",
-    showName: true,
-  },
-};
-
 /** Software logos from the "clients" content. The name is written only when the logo lacks it. */
 export const SoftwareTools = ({
   clients,
   descriptions = {},
 }: {
-  clients: C["clients"];
+  clients: Omit<C["clients"], "items"> & { items: { name: string; image: string; text?: string; showName?: boolean }[] };
   /** Text below each logo, by software name. */
   descriptions?: Record<string, string>;
 }) =>
@@ -851,14 +884,15 @@ export const SoftwareTools = ({
         <ul
           className={`mt-10 lg:mt-14 ${clients.items.length < 4 ? "flex flex-wrap justify-center gap-5 [&>li]:w-full sm:[&>li]:w-[290px]" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-4"}`}
         >
-          {clients.items.map((t) => {
+          {clients.items.map((t, n) => {
             const known = softwareLogos[t.name];
             const src = t.image || known?.image;
-            const showName = !src || (!t.image && known?.showName);
+            const showName = !src || (t.showName ?? (!t.image && known?.showName));
+            const text = t.text ?? descriptions[t.name];
             const logo = "h-auto max-h-[64px] w-full max-w-[190px] object-contain";
             return (
               <li
-                key={t.name}
+                key={n}
                 className={`${card} group relative flex min-h-[150px] flex-col items-center justify-center gap-3 overflow-hidden px-6 py-8 text-center`}
               >
                 <TopLine />
@@ -889,9 +923,9 @@ export const SoftwareTools = ({
                     {src ? t.name.replace(/^Autodesk\s+/, "") : t.name}
                   </p>
                 )}
-                {descriptions[t.name] && (
+                {text && (
                   <p className="text-[14px]/[22px] text-slate-600">
-                    {descriptions[t.name]}
+                    {text}
                   </p>
                 )}
               </li>
@@ -1037,51 +1071,13 @@ const TopLine = () => (
   />
 );
 
-/** Photos of the advantage cards, by card title. Free to use under the Unsplash License.
- *  To use your own photo, put it in /public/images/advantages/ and replace `image`
- *  with its path, such as "/images/advantages/team.jpg".
- *  A card whose title is not in this list stays white on hover. */
-const advantagePhoto = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=560&q=80`;
-
-const advantagePhotos: Record<string, { image: string }> = {
-  // unsplash.com/photos/HtBlQdxfG9k
-  "Experienced Professionals": {
-    // Zoomed in on the drawing, so the logo on the shirt is not shown.
-    image: `${advantagePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`,
-  },
-  // unsplash.com/photos/3QzMBrvCeyQ
-  "AIA-Trained Professionals": {
-    image: advantagePhoto("1608303588026-884930af2559"),
-  },
-  // unsplash.com/photos/QckxruozjRg
-  "Dedicated Client Teams": {
-    image: advantagePhoto("1522071820081-009f0129c71c"),
-  },
-  // unsplash.com/photos/QrPDA15pRkM
-  "Time-Zone Alignment": {
-    image: advantagePhoto("1525562929550-63ef340cfe1d"),
-  },
-  // unsplash.com/photos/BeVGrXEktIk
-  "24/7 Support": {
-    image: advantagePhoto("1553775282-20af80779df7"),
-  },
-  // unsplash.com/photos/lVWozBOVY2M
-  "Zero-Friction Production": {
-    image: advantagePhoto("1618385455730-2571c38966b7"),
-  },
-  "Production Integration": {
-    image: advantagePhoto("1618385455730-2571c38966b7"),
-  },
-};
-
 /** Reasons to choose the team. Plain white cards with a number; on hover a photo fades in
  *  as the background with a dark red shade, and the text turns white. */
 export const AdvantageCards = ({
   benefits: b,
   label,
 }: {
-  benefits: C["benefits"];
+  benefits: { title: string; text: string; items: { title: string; text: string; image?: string }[] };
   label?: string;
 }) =>
   b.items.length > 0 && (
@@ -1095,11 +1091,11 @@ export const AdvantageCards = ({
         />
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {b.items.map((i, n) => {
-            const photo = advantagePhotos[i.title];
+            const photo = i.image ?? advantagePhotos[i.title]?.image;
             const onPhoto = (style: string) => (photo ? style : "");
             return (
               <li
-                key={i.title}
+                key={n}
                 className="group relative isolate flex min-h-[230px] flex-col overflow-hidden rounded-[22px] border border-brand/12 bg-white px-7 pt-7 pb-8 shadow-[0_18px_40px_-28px_#90000a66] transition-shadow duration-500 ease-out-expo hover:shadow-[0_30px_60px_-26px_#90000a99]"
               >
                 {/* Soft red glow in the top-right corner */}
@@ -1113,7 +1109,7 @@ export const AdvantageCards = ({
                     className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   >
                     <Image
-                      src={photo.image}
+                      src={photo}
                       alt=""
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 640px"
@@ -1152,33 +1148,12 @@ export const AdvantageCards = ({
     </section>
   );
 
-const plainText = (html: string) =>
-  html
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .trim();
-
-/** Reads "bold heading + bullet list" groups from a text. What is left over is the note. */
-const listGroups = (html = "") => {
-  const pattern =
-    /<p[^>]*>\s*<strong[^>]*>([\s\S]*?)<\/strong>\s*<\/p>\s*<ul[^>]*>([\s\S]*?)<\/ul>/g;
-  return {
-    groups: [...html.matchAll(pattern)].map((m) => ({
-      title: plainText(m[1]),
-      items: [...m[2].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((l) =>
-        plainText(l[1]),
-      ),
-    })),
-    // Kept as HTML, so links in the note stay clickable.
-    note: html.replace(pattern, "").trim(),
-  };
-};
-
 const groupIcons = ["cube", "ruler", "clipboard"];
 
 /** Deliverables: light section, one card per group with a red header and a tick list. */
-export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) => {
-  const { groups, note } = listGroups(d.html);
+export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] & { groups?: { title: string; items: string[] }[]; endHtml?: string } }) => {
+  const { groups, note } = d.groups ? { groups: d.groups, note: d.endHtml } : listGroups(d.html);
+  if (d.groups && groups.length === 0) return null;
   if (groups.length === 0) return <Detailing detailing={d} />;
   return (
     <section className={`${tint} py-14 lg:py-[88px]`}>
@@ -1189,7 +1164,7 @@ export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) =>
             const icon = groupIcons[n % groupIcons.length];
             return (
               <li
-                key={g.title}
+                key={n}
                 className="group flex flex-col overflow-hidden rounded-[24px] border border-brand/15 bg-white transition-colors duration-500 hover:border-brand/50"
               >
                 <div className="relative flex items-center gap-4 overflow-hidden bg-linear-to-br from-brand to-brand-dark px-7 py-7 text-white">
@@ -1239,344 +1214,6 @@ export const Deliverables = ({ detailing: d }: { detailing: C["detailing"] }) =>
   );
 };
 
-/** Photos of the building types, by title. Free to use under the Unsplash License.
- *  To use your own photo, put it in /public/images/applications/ and replace `image`. */
-const applicationPhoto = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=500&q=80`;
-
-const applicationPhotos: Record<string, { image: string; alt: string }> = {
-  // unsplash.com/photos/4453DIQWtsQ
-  "Residential Buildings": {
-    image: applicationPhoto("1624204386084-dd8c05e32226"),
-    alt: "Apartment building with glass balconies at sunset",
-  },
-  // unsplash.com/photos/Wm8opOd-MDE
-  "Commercial Buildings": {
-    image: applicationPhoto("1621831337128-35676ca30868"),
-    alt: "Curved glass commercial building",
-  },
-  // unsplash.com/photos/eHD8Y1Znfpk
-  "Office and Corporate Spaces": {
-    image: applicationPhoto("1497366811353-6870744d04b2"),
-    alt: "Meeting table in a bright modern office",
-  },
-  // unsplash.com/photos/Accg0bUgp7k
-  "Hospitality Projects": {
-    image: applicationPhoto("1758193783649-13371d7fb8dd"),
-    alt: "Hotel lobby with a marble reception desk",
-  },
-  // unsplash.com/photos/PDRFeeDniCk
-  "Educational Facilities": {
-    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
-    alt: "Classroom with rows of desks",
-  },
-  // unsplash.com/photos/IKf-H_mPoh0
-  "Institutional Buildings": {
-    image: applicationPhoto("1656849093674-937910978e7a"),
-    alt: "Public library with open floors and white stairs",
-  },
-  // unsplash.com/photos/hMMbIptXPjI
-  "Retail and Mixed-Use Developments": {
-    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
-    alt: "Shopping mall interior with escalators",
-  },
-  // unsplash.com/photos/Dqvb5xO0_Vg
-  "Renovation and Retrofit Projects": {
-    image: applicationPhoto("1718816281270-ed6ef8357859"),
-    alt: "Large room under renovation",
-  },
-  // Revit Family Creation page. Placeholder photos from Unsplash: replace them with your own when ready.
-  "Residential Building Components": {
-    image: applicationPhoto("1600585154340-be6161a56a0c"),
-    alt: "Modern two-storey house with large windows at dusk",
-  },
-  "Commercial Building Components": {
-    image: applicationPhoto("1486406146926-c627a92ad1ab"),
-    alt: "Office towers seen from street level",
-  },
-  "Doors, Windows and Openings": {
-    image: applicationPhoto("1509644851169-2acc08aa25b5"),
-    alt: "Wide window with white frames and a garden view",
-  },
-  "Furniture and Interior Fixtures": {
-    image: applicationPhoto("1513694203232-719a280e022f"),
-    alt: "Sofa, chest of drawers and floor lamp in a bright room",
-  },
-  "Kitchen and Bathroom Fixtures": {
-    image: applicationPhoto("1556911220-bff31c812dba"),
-    alt: "Kitchen with white cabinets, cooktop and built-in oven",
-  },
-  "Curtain Wall and Façade Systems": {
-    image: applicationPhoto("1431576901776-e539bd916ba2"),
-    alt: "Glass curtain wall facades reflecting orange light",
-  },
-  "Manufacturer Product Content": {
-    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
-    alt: "Warehouse shelves filled with boxed products",
-  },
-  "Project-Specific BIM Libraries": {
-    image: applicationPhoto("1542621334-a254cf47733d"),
-    alt: "Pencil and scale ruler on a technical drawing",
-  },
-  // CAD drafting pages: Architectural, Structural and Interior.
-  "Single-Family Residential": {
-    image: applicationPhoto("1600585154340-be6161a56a0c"),
-    alt: "Modern two-storey house with large windows at dusk",
-  },
-  "Multi-Family Residential": {
-    image: applicationPhoto("1624204386084-dd8c05e32226"),
-    alt: "Apartment building with glass balconies at sunset",
-  },
-  "Office and Corporate Facilities": {
-    image: applicationPhoto("1497366811353-6870744d04b2"),
-    alt: "Meeting table in a bright modern office",
-  },
-  "Industrial Buildings": {
-    image: applicationPhoto("1513828583688-c52646db42da"),
-    alt: "Steel pipes and tanks inside an industrial plant",
-  },
-  "Industrial Facilities": {
-    image: applicationPhoto("1513828583688-c52646db42da"),
-    alt: "Steel pipes and tanks inside an industrial plant",
-  },
-  "Residential and Multi-Family Buildings": {
-    image: applicationPhoto("1624204386084-dd8c05e32226"),
-    alt: "Apartment building with glass balconies at sunset",
-  },
-  "Healthcare and Institutional Buildings": {
-    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
-    alt: "Curved reception desk in a hospital corridor",
-  },
-  "Educational Institutions": {
-    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
-    alt: "Classroom with rows of desks",
-  },
-  "Residential Developments": {
-    image: applicationPhoto("1624204386084-dd8c05e32226"),
-    alt: "Apartment building with glass balconies at sunset",
-  },
-  "Industrial and Warehouse Facilities": {
-    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
-    alt: "Warehouse shelves filled with boxed products",
-  },
-  "Commercial and Office Buildings": {
-    image: applicationPhoto("1621831337128-35676ca30868"),
-    alt: "Curved glass commercial building",
-  },
-  "Industrial Plants": {
-    image: applicationPhoto("1513828583688-c52646db42da"),
-    alt: "Steel pipes and tanks inside an industrial plant",
-  },
-  "Manufacturing Facilities": {
-    image: applicationPhoto("1504917595217-d4dc5ebe6122"),
-    alt: "Sparks from grinding metal in a workshop",
-  },
-  "Power and Utility Facilities": {
-    image: applicationPhoto("1473341304170-971dccb5ac1e"),
-    alt: "Power lines at sunset",
-  },
-  "Water and Wastewater Facilities": {
-    image: `${applicationPhoto("1513828583688-c52646db42da")}&crop=focalpoint&fp-x=0.75&fp-y=0.6&fp-z=1.8`,
-    alt: "Steel pipes and valves in a plant",
-  },
-  "Process and Mechanical Plantrooms": {
-    image: "/images/bim/mep-plant.webp",
-    alt: "3D model of plant room pumps and pipework",
-  },
-  "HVAC Equipment Libraries": {
-    image: "/images/bim/mep-duct.webp",
-    alt: "3D model of ductwork and air handling equipment",
-  },
-  "Mechanical Plantroom Components": {
-    image: "/images/bim/mep-plant.webp",
-    alt: "3D model of plant room pumps and pipework",
-  },
-  "Air Distribution Components": {
-    image: "/images/bim/mep-systems.webp",
-    alt: "3D model of ducts and pipes above a ceiling",
-  },
-  "Electrical Fixtures and Devices": {
-    image: applicationPhoto("1524484485831-a92ffc0de03f"),
-    alt: "Pendant light above a counter",
-  },
-  "Electrical Equipment Content": {
-    image: "/images/bim/mep-electrical.webp",
-    alt: "3D model of electrical equipment and cable trays",
-  },
-  "Plumbing Fixtures and Equipment": {
-    image: applicationPhoto("1585704032915-c3400ca199e7"),
-    alt: "Chrome bath tap and shower hose",
-  },
-  "MEP Manufacturer Product Libraries": {
-    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
-    alt: "Warehouse shelves filled with boxed products",
-  },
-  "Project-Specific BIM Content Libraries": {
-    image: applicationPhoto("1542621334-a254cf47733d"),
-    alt: "Pencil and scale ruler on a technical drawing",
-  },
-  "Commercial Office Buildings": {
-    image: applicationPhoto("1621831337128-35676ca30868"),
-    alt: "Curved glass commercial building",
-  },
-  "Education and Institutional Buildings": {
-    image: applicationPhoto("1656849093674-937910978e7a"),
-    alt: "Public library with open floors and white stairs",
-  },
-  "Hospitality Developments": {
-    image: applicationPhoto("1758193783649-13371d7fb8dd"),
-    alt: "Hotel lobby with a marble reception desk",
-  },
-  "Retail and Mixed-Use Projects": {
-    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
-    alt: "Shopping mall interior with escalators",
-  },
-  "Commercial Building Bid Packages": {
-    image: applicationPhoto("1621831337128-35676ca30868"),
-    alt: "Curved glass commercial building",
-  },
-  "Office and Corporate Developments": {
-    image: applicationPhoto("1497366811353-6870744d04b2"),
-    alt: "Meeting table in a bright modern office",
-  },
-  "Residential Building Projects": {
-    image: applicationPhoto("1624204386084-dd8c05e32226"),
-    alt: "Apartment building with glass balconies at sunset",
-  },
-  "Hospitality and Mixed-Use Projects": {
-    image: applicationPhoto("1758193783649-13371d7fb8dd"),
-    alt: "Hotel lobby with a marble reception desk",
-  },
-  "Education Facilities": {
-    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
-    alt: "Classroom with rows of desks",
-  },
-  "Retail and Tenant Improvement Projects": {
-    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
-    alt: "Shopping mall interior with escalators",
-  },
-  "Single-Family Residential Interiors": {
-    image: applicationPhoto("1513694203232-719a280e022f"),
-    alt: "Sofa, chest of drawers and floor lamp in a bright room",
-  },
-  "Multifamily Residential Interiors": {
-    image: applicationPhoto("1556911220-bff31c812dba"),
-    alt: "Kitchen with white cabinets, cooktop and built-in oven",
-  },
-  "Commercial Office Interiors": {
-    image: applicationPhoto("1497366811353-6870744d04b2"),
-    alt: "Meeting table in a bright modern office",
-  },
-  "Hospitality and Hotel Interiors": {
-    image: applicationPhoto("1758193783649-13371d7fb8dd"),
-    alt: "Hotel lobby with a marble reception desk",
-  },
-  "Education and Institutional Interiors": {
-    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
-    alt: "Classroom with rows of desks",
-  },
-  "Renovation and Tenant Improvement Interiors": {
-    image: applicationPhoto("1718816281270-ed6ef8357859"),
-    alt: "Large room under renovation",
-  },
-  "Single-Family Residential Projects": {
-    image: applicationPhoto("1600585154340-be6161a56a0c"),
-    alt: "Modern two-storey house with large windows at dusk",
-  },
-  "Multifamily Residential Developments": {
-    image: applicationPhoto("1624204386084-dd8c05e32226"),
-    alt: "Apartment building with glass balconies at sunset",
-  },
-  "Hospitality and Leisure Projects": {
-    image: applicationPhoto("1758193783649-13371d7fb8dd"),
-    alt: "Hotel lobby with a marble reception desk",
-  },
-  "Interior Design Presentations": {
-    image: applicationPhoto("1513694203232-719a280e022f"),
-    alt: "Sofa, chest of drawers and floor lamp in a bright room",
-  },
-  "Renovation and Redevelopment Projects": {
-    image: applicationPhoto("1718816281270-ed6ef8357859"),
-    alt: "Large room under renovation",
-  },
-  "Healthcare Facilities": {
-    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
-    alt: "Curved reception desk in a hospital corridor",
-  },
-  "Mixed-Use Developments": {
-    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
-    alt: "Shopping mall interior with escalators",
-  },
-  "Parking Structures": {
-    image: applicationPhoto("1506521781263-d8422e82f27a"),
-    alt: "Cars parked on a concrete parking deck seen from above",
-  },
-  "Infrastructure and Civil Structures": {
-    image: applicationPhoto("1470723710355-95304d8aece4"),
-    alt: "City highways at night with light trails",
-  },
-  "Warehouses and Distribution Centres": {
-    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
-    alt: "Warehouse shelves filled with boxed products",
-  },
-  "Multi-Storey Buildings": {
-    image: applicationPhoto("1486406146926-c627a92ad1ab"),
-    alt: "Office towers seen from street level",
-  },
-  "Canopies and Entrance Structures": {
-    image: applicationPhoto("1487958449943-2429e8be8625"),
-    alt: "Glass and metal building with an overhanging upper floor",
-  },
-  "Renovation and Structural Alteration": {
-    image: applicationPhoto("1718816281270-ed6ef8357859"),
-    alt: "Large room under renovation",
-  },
-  "Warehouses and Logistics Facilities": {
-    image: applicationPhoto("1586528116311-ad8dd3c8310d"),
-    alt: "Warehouse shelves filled with boxed products",
-  },
-  "Educational and Institutional Buildings": {
-    image: applicationPhoto("1656849093674-937910978e7a"),
-    alt: "Public library with open floors and white stairs",
-  },
-  "Residential Interiors": {
-    image: applicationPhoto("1513694203232-719a280e022f"),
-    alt: "Sofa, chest of drawers and floor lamp in a bright room",
-  },
-  "Commercial Interiors": {
-    image: applicationPhoto("1497366216548-37526070297c"),
-    alt: "Corridor with glass partitions and a polished floor",
-  },
-  "Office and Corporate Interiors": {
-    image: applicationPhoto("1497366811353-6870744d04b2"),
-    alt: "Meeting table in a bright modern office",
-  },
-  "Hospitality and Restaurant Interiors": {
-    image: applicationPhoto("1758193783649-13371d7fb8dd"),
-    alt: "Hotel lobby with a marble reception desk",
-  },
-  "Retail and Showroom Interiors": {
-    image: `${applicationPhoto("1758448500717-2e4bcd79108b")}&crop=focalpoint&fp-x=0.72&fp-y=0.5&fp-z=1.4`,
-    alt: "Shopping mall interior with escalators",
-  },
-  "Healthcare Interiors": {
-    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
-    alt: "Curved reception desk in a hospital corridor",
-  },
-  "Healthcare and Institutional Facilities": {
-    image: applicationPhoto("1519494026892-80bbd2d6fd0d"),
-    alt: "Curved reception desk in a hospital corridor",
-  },
-  "Educational and Institutional Interiors": {
-    image: `${applicationPhoto("1580582932707-520aed937b7b")}&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.25`,
-    alt: "Classroom with rows of desks",
-  },
-  "Renovation and Tenant Improvement Projects": {
-    image: applicationPhoto("1718816281270-ed6ef8357859"),
-    alt: "Large room under renovation",
-  },
-};
-
 /** Splits a title into two lines of similar length, always between words. */
 const twoLines = (title: string): string[] => {
   const words = title.split(" ");
@@ -1596,7 +1233,7 @@ export const ApplicationCards = ({
   industries: s,
   descriptions = {},
 }: {
-  industries: C["industries"];
+  industries: Omit<C["industries"], "items"> & { items: { icon: string; title: string; text?: string; image?: string; imageAlt?: string }[] };
   /** Optional text below a title, by title. */
   descriptions?: Record<string, string>;
 }) =>
@@ -1611,10 +1248,14 @@ export const ApplicationCards = ({
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {s.items.map((i, n) => {
-            const photo = applicationPhotos[i.title];
+            const photo =
+              i.image === undefined
+                ? applicationPhotos[i.title]
+                : i.image && { image: i.image, alt: i.imageAlt ?? "" };
+            const text = i.text ?? descriptions[i.title];
             return (
               <li
-                key={i.title}
+                key={n}
                 className="group rounded-[28px] border border-line bg-white p-5 transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-slate-100">
@@ -1649,9 +1290,9 @@ export const ApplicationCards = ({
                     </span>
                   ))}
                 </h3>
-                {descriptions[i.title] && (
+                {text && (
                   <p className="px-1 pb-3 text-[15px]/[24px] text-slate-600">
-                    {descriptions[i.title]}
+                    {text}
                   </p>
                 )}
               </li>
@@ -1721,60 +1362,21 @@ const gridCols = (count: number) => {
   return "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 };
 
-/** Photos behind the service cards on hover, by card title. Free to use under the Unsplash License.
- *  To use your own photo, put it in /public/images/services/ and replace the link. */
-const servicePhoto = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=800&q=80`;
-
-const servicePhotos: Record<string, string> = {
-  // unsplash.com/photos/C-zio8nFBDg
-  "Architectural BIM Modeling Services": servicePhoto("1653164488636-7407bec89281"),
-  // unsplash.com/photos/S3cF3QeZ7Zs
-  "Revit Family Creation Services": servicePhoto("1770200574989-a4cca2c70c00"),
-  // unsplash.com/photos/Yn8D5B8C-eY
-  "Architectural CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
-  "CAD to BIM Services": servicePhoto("1603901622056-0a5bee231395"),
-  // Structural BIM cards
-  "Structural BIM Modeling": "/images/bim/concrete-frame.webp",
-  "Structural Steel Detailing": servicePhoto("1504917595217-d4dc5ebe6122"),
-  "Rebar Detailing": `${servicePhoto("1541888946425-d81bb19240f5")}&crop=focalpoint&fp-x=0.4&fp-y=0.35&fp-z=2`,
-  "Structural Shop Drawings": servicePhoto("1542621334-a254cf47733d"),
-  // MEP BIM cards
-  "MEP BIM Modeling Services": "/images/bim/mep-plant.webp",
-  "Mechanical BIM Services": "/images/bim/mep-duct.webp",
-  "Electrical BIM Services": "/images/bim/mep-electrical.webp",
-  "Plumbing BIM Services": servicePhoto("1585704032915-c3400ca199e7"),
-  "Fire Protection BIM Services": "/images/bim/mep-systems.webp",
-  "MEP Shop Drawing Services": servicePhoto("1542621334-a254cf47733d"),
-  "MEP Spool Drawing Services": servicePhoto("1513828583688-c52646db42da"),
-  "MEP Revit Family Creation": servicePhoto("1770200574989-a4cca2c70c00"),
-  "MEP Pre-Bid Estimation Services": `${servicePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`,
-  // 3D rendering cards
-  "3D Interior Rendering Services": "/images/bim/interior.webp",
-  "3D Exterior Rendering Services": "/images/bim/house.webp",
-  "Architectural Walkthrough Services": "/images/bim/arch-night.webp",
-  // CAD drafting cards
-  "Architectural CAD Drafting Services": servicePhoto("1542621334-a254cf47733d"),
-  // Zoomed in on the reinforcement, so the people on site are not shown.
-  "Structural CAD Drafting Services": `${servicePhoto("1541888946425-d81bb19240f5")}&crop=focalpoint&fp-x=0.4&fp-y=0.35&fp-z=2`,
-  "MEP CAD Drafting Services": servicePhoto("1513828583688-c52646db42da"),
-  "Interior CAD Drafting Services": servicePhoto("1513694203232-719a280e022f"),
-  // Zoomed in on the drawing, so the logo on the shirt is not shown.
-  "Construction Documentation Services": `${servicePhoto("1503387762-592deb58ef4e")}&crop=focalpoint&fp-x=0.38&fp-y=0.75&fp-z=1.6`,
-};
-
 export const IconCards = ({
   offerings: o,
   helper,
   phone,
   darkHelper = false,
   cta,
+  photos = false,
 }: {
   offerings: C["offerings"];
   helper?: C["helper"];
   darkHelper?: boolean;
   /** Link text at the bottom of every card that has a page to open. */
   cta?: string;
+  /** Uses the picture of each item as its hover photo, also when it is empty. */
+  photos?: boolean;
 } & Phone) =>
   o.items.length > 0 && (
     <section className={`${tint} py-14 lg:py-[88px]`}>
@@ -1789,7 +1391,7 @@ export const IconCards = ({
           className={`mt-10 grid gap-[18px] lg:mt-14 ${gridCols(o.items.length)}`}
         >
           {o.items.map((item, n) => {
-            const photo = cta ? servicePhotos[item.title] : undefined;
+            const photo = photos ? item.image : cta ? servicePhotos[item.title] : undefined;
             const onPhoto = (style: string) => (photo ? style : "");
             const inside = (
               <>
@@ -3517,95 +3119,16 @@ export const OverlapPosts = ({
 
 /* ------------------------------- Regions, questions, contact ------------------------------- */
 
-/** Country photos from Unsplash (free to use, credit not required).
- *  The page link of each photo is in the comment beside it.
- *  To use your own photo instead, put it in /public/images/countries/ and
- *  replace the link with its path, such as "/images/countries/usa.jpg".
- *  A card with an empty `image` shows a dark panel with the country code. */
-const unsplash = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=1125&q=80`;
-
-const countries = [
-  // unsplash.com/photos/empire-state-building-new-york-at-night-fT6-YkB0nfg
-  {
-    code: "US",
-    name: "USA",
-    note: "United States",
-    region: "North America",
-    image: unsplash("1541336032412-2048a678540d"),
-    alt: "New York skyline with the Empire State Building at sunset",
-  },
-  // unsplash.com/photos/big-ben-london-iXqTqC-f6jI
-  {
-    code: "UK",
-    name: "UK",
-    note: "United Kingdom",
-    region: "Europe",
-    image: unsplash("1486299267070-83823f5448dd"),
-    alt: "Big Ben and the Houses of Parliament in London",
-  },
-  // unsplash.com/photos/sydney-opera-house-near-body-of-water-during-daytime-JmuyB_LibRo
-  {
-    code: "AU",
-    name: "Australia",
-    note: "Sydney, Melbourne & more",
-    region: "Asia Pacific",
-    image: unsplash("1624138784614-87fd1b6528f8"),
-    alt: "Sydney Opera House and Harbour Bridge",
-  },
-  // unsplash.com/photos/cn-tower-skyline-in-toronto-qlKaN7eqay8
-  {
-    code: "CA",
-    name: "Canada",
-    note: "Toronto, Vancouver & more",
-    region: "North America",
-    image: unsplash("1517935706615-2717063c2225"),
-    alt: "Toronto skyline and the CN Tower at golden hour",
-  },
-  // unsplash.com/photos/kingdom-centre-skyscraper-in-riyadh-_UxsPARhtOg
-  {
-    code: "SA",
-    name: "KSA",
-    note: "Saudi Arabia",
-    region: "Middle East",
-    image: unsplash("1694018359679-49465b4c0d61"),
-    alt: "Kingdom Centre tower in Riyadh at sunset",
-  },
-  // unsplash.com/photos/burj-khalifa-and-highway-in-dubai-Fr6zexbmjmc
-  {
-    code: "AE",
-    name: "UAE",
-    note: "Including Dubai",
-    region: "Middle East",
-    image: unsplash("1512453979798-5ea266f8880c"),
-    alt: "Dubai skyline with the Burj Khalifa",
-  },
-  // unsplash.com/photos/petronas-towers-skyline-in-kuala-lumpur--9B08uduMyY
-  {
-    code: "MY",
-    name: "Malaysia",
-    note: "Kuala Lumpur & more",
-    region: "Asia Pacific",
-    image: unsplash("1596422846543-75c6fc197f07"),
-    alt: "Petronas Towers in Kuala Lumpur at dusk",
-  },
-  // unsplash.com/photos/boats-on-canal-in-amsterdam-QRtym77B6xk
-  {
-    code: "NL",
-    name: "Netherlands",
-    note: "Amsterdam, Rotterdam & more",
-    region: "Europe",
-    image: unsplash("1534351590666-13e3e96b5017"),
-    alt: "Canal lined with trees and boats in Amsterdam",
-  },
-];
-
 /** Countries we serve: centered title and text, photo cards below. */
 export const Regions = ({
   coverage: c,
   text,
+  label = "Global Markets",
+  countries = defaultCountries,
 }: {
-  coverage: C["coverage"];
+  coverage: { title: string };
+  label?: string;
+  countries?: Country[];
   /** Text below the title. */
   text?: string;
   regions?: ServiceData["home"]["regions"];
@@ -3614,14 +3137,14 @@ export const Regions = ({
   c.title && (
     <section className="py-14 lg:py-[104px]">
       <div className={box}>
-        <SectionHead label="Global Markets" titleClass={h40} textClass={body16} title={c.title} text={text}>
+        <SectionHead label={label} titleClass={h40} textClass={body16} title={c.title} text={text}>
           {/* <Rich html={c.html} className={`mt-5 ${body17} [&_ol]:hidden [&_ul]:hidden`} /> */}
         </SectionHead>
 
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-          {countries.map((k:any) => (
+          {countries.map((k, n) => (
             <li
-              key={k.code}
+              key={n}
               className="group relative isolate aspect-[4/3] overflow-hidden rounded-[22px] bg-linear-to-br from-[#2a2526] to-ink shadow-[0_24px_50px_-28px_rgba(18,8,9,.6)] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_34px_60px_-26px_#90000a99] sm:aspect-[4/5]"
             >
               {/* Shown when the photo is missing */}
@@ -3647,12 +3170,16 @@ export const Regions = ({
 
               {/* Top: code and region */}
               <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-5">
-                <span className="rounded-full bg-white px-3 py-1.5 text-[12px]/[1] font-extrabold tracking-[1px] text-brand">
-                  {k.code}
-                </span>
-                <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px]/[1] font-bold tracking-[1.5px] text-white uppercase backdrop-blur-sm">
-                  {k.region}
-                </span>
+                {k.code && (
+                  <span className="rounded-full bg-white px-3 py-1.5 text-[12px]/[1] font-extrabold tracking-[1px] text-brand">
+                    {k.code}
+                  </span>
+                )}
+                {k.region && (
+                  <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px]/[1] font-bold tracking-[1.5px] text-white uppercase backdrop-blur-sm">
+                    {k.region}
+                  </span>
+                )}
               </div>
 
               {/* Bottom: name and cities on the left, Explore arrow button on the right */}
@@ -3672,7 +3199,7 @@ export const Regions = ({
 
                 {/* Round arrow button. The after: layer stretches the link over the whole card, so the full card is clickable. */}
                 <Link
-                  href={k.href ?? "#contact"}
+                  href={k.href || "#contact"}
                   aria-label={`Explore ${k.name}`}
                   className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 after:absolute after:inset-0 after:content-[''] group-hover:border-brand group-hover:bg-brand lg:size-12"
                 >
@@ -3875,8 +3402,8 @@ export const BlueprintCta = ({
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           {buttons.map((b, n) => (
             <Button
-              key={b.label}
-              href={b.href}
+              key={n}
+              href={b.href || "#contact"}
               tone={n === 0 ? "red" : "ghost"}
               size={17}
               arrow={n === 0}

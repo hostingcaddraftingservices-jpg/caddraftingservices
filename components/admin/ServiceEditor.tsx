@@ -8,7 +8,8 @@ import SchemaForm from "@/components/admin/SchemaForm";
 import SeoBox from "@/components/admin/SeoBox";
 import { Card, inputClass, Labeled, quietBtn } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
-import { fieldsForDesign } from "@/lib/cms/schemas";
+import { fieldsForPage } from "@/lib/cms/schemas";
+import { type DocumentContent, fillDocument, isDocument, syncDocument } from "@/lib/cms/service-page";
 import type { Service } from "@/lib/cms/types";
 
 const designs = [
@@ -37,15 +38,21 @@ const designs = [
 const plainText = (value: unknown): string =>
   typeof value === "string" ? (/^(\/|https?:)/.test(value) ? "" : value.replace(/<[^>]+>/g, " ")) : value && typeof value === "object" ? Object.values(value).map(plainText).join(" ") : "";
 
+const toDocument = (service: Service) => fillDocument(service.content, service.title) as unknown as Service["content"];
+
 type Props = { service: Service; parents: { slug: string; title: string }[]; categories: string[]; siteUrl: string; siteName: string };
 
 export default function ServiceEditor({ service, parents, categories, siteUrl, siteName }: Props) {
-  const editor = useItem("services", service);
+  // The form starts with everything that the page shows now, also texts and photos that were never saved.
+  const [start] = useState(() => (service.design === 5 && isDocument(service.content) ? { ...service, content: toDocument(service) } : service));
+  const editor = useItem("services", start);
   const { item, change } = editor;
   const [copied, setCopied] = useState(false);
   // A new number draws the form again after an import.
   const [imported, setImported] = useState(0);
   const menuLink = `/${item.slug}`;
+  // Pages that follow a content document have a form with every section.
+  const isDocumentPage = item.design === 5 && isDocument(item.content);
 
   return (
     <>
@@ -71,14 +78,32 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
           <Card><Basics item={item} base="/services/" change={change} stopAutoSlug={editor.stopAutoSlug} /></Card>
           <div className="space-y-3">
             <h2 className="text-xl font-black">Page content</h2>
-            <SchemaForm key={`${item.design}-${imported}`} fields={fieldsForDesign(item.design)} value={item.content as unknown as Record<string, unknown>} onChange={(content) => change({ content: content as unknown as Service["content"] })} />
+            {isDocumentPage && <p className="text-slate-500">Every section in the order of the page. Click a section to edit it.</p>}
+            {item.design === 5 && !isDocumentPage && (
+              <button
+                type="button"
+                onClick={() => {
+                  change({ content: toDocument(item) });
+                  setImported(imported + 1);
+                }}
+                className={quietBtn}
+              >
+                Use the new layout with tiles, cards and call to action
+              </button>
+            )}
+            <SchemaForm
+              key={`${item.design}-${isDocumentPage}-${imported}`}
+              fields={fieldsForPage(item.design, item.content)}
+              value={(isDocumentPage ? toDocument(item) : item.content) as unknown as Record<string, unknown>}
+              onChange={(content) => change({ content: (isDocumentPage ? syncDocument(content as unknown as DocumentContent) : content) as unknown as Service["content"] })}
+            />
           </div>
           <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={menuLink} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.image)} text={plainText(item.content)} minWords={300} saved={Boolean(item.id) && item.slug === service.slug} />
         </div>
 
         <div className="space-y-6">
           <JsonTransfer
-            service={item}
+            service={isDocumentPage ? { ...item, content: toDocument(item) } : item}
             onImport={(values) => {
               change(values);
               setImported(imported + 1);

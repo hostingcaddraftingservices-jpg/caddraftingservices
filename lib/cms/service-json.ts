@@ -1,5 +1,6 @@
 import { contentIcons } from "@/components/Icon";
-import { fieldsForDesign, type Field } from "@/lib/cms/schemas";
+import { documentFields, fieldsForDesign, fieldsForPage, type Field } from "@/lib/cms/schemas";
+import { type DocumentContent, fillDocument, isDocument, syncDocument } from "@/lib/cms/service-page";
 import type { Service } from "@/lib/cms/types";
 
 /* Fills a service from a JSON file, and writes one. Used by the buttons in the service editor. */
@@ -75,6 +76,17 @@ function fill(fields: Field[], file: Values, old: Values, path: string, report: 
   return next;
 }
 
+/** The sections that an older file really has, with only the fields of the form. */
+const pickKnown = (fields: Field[], full: Values, file: Values): Values =>
+  Object.fromEntries(
+    fields
+      .filter((f) => isObject(file[f.name]) && isObject(full[f.name]))
+      .map((f) => {
+        const section = full[f.name] as Values;
+        return [f.name, Object.fromEntries((f.fields ?? []).filter((x) => section[x.name] !== undefined).map((x) => [x.name, x.type === "list" ? (section[x.name] as Values[]).map((item) => Object.fromEntries((x.fields ?? []).filter((y) => item[y.name] !== undefined).map((y) => [y.name, item[y.name]]))) : section[x.name]]))];
+      }),
+  );
+
 /** Reads the file. Nothing is saved here: the editor shows the result first. Address and status never change. */
 export function importService(source: string, service: Service): { values: Partial<Service>; report: ImportReport } {
   let file: unknown;
@@ -97,7 +109,12 @@ export function importService(source: string, service: Service): { values: Parti
   }
   const design = Number.isInteger(file.design) && Number(file.design) >= 1 && Number(file.design) <= 19 ? Number(file.design) : service.design;
   values.design = design;
-  values.content = fill(fieldsForDesign(design), file.content, service.content as unknown as Values, "", report);
+  if (design === 5 && isDocument(file.content)) {
+    // Files made before the document layout had its own fields are brought into the new form first.
+    const { layout, ...content } = file.content;
+    const source = layout === "document" ? content : pickKnown(documentFields, fillDocument(content, String(values.title ?? service.title)) as unknown as Values, content);
+    values.content = syncDocument({ ...fill(documentFields, source, fillDocument(service.content, service.title) as unknown as Values, "", report), layout: "document" } as unknown as DocumentContent) as unknown as Values;
+  } else values.content = fill(fieldsForDesign(design), file.content, service.content as unknown as Values, "", report);
   return { values: values as Partial<Service>, report };
 }
 
@@ -113,5 +130,5 @@ export function exportService(service: Service): string {
       }),
     );
   const { slug, title, excerpt, category, design, seo_title, seo_description, focus_keyword } = service;
-  return JSON.stringify({ slug, title, excerpt, category, design, seo_title, seo_description, focus_keyword, content: pick(fieldsForDesign(design), service.content as unknown as Values) }, null, 2);
+  return JSON.stringify({ slug, title, excerpt, category, design, seo_title, seo_description, focus_keyword, content: { ...(design === 5 && isDocument(service.content) ? { layout: "document" } : {}), ...pick(fieldsForPage(design, service.content), service.content as unknown as Values) } }, null, 2);
 }

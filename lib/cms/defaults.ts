@@ -5,6 +5,7 @@ import { exactServices } from "@/lib/cms/exact-services";
 import { emptyService } from "@/lib/cms/empty";
 import library from "@/lib/cms/service-library";
 import { extraBenefits, sampleCover, samplePicture, sampleProjects, serviceFaqs } from "@/lib/cms/sample-data";
+import { isDocument } from "@/lib/cms/service-page";
 import type { Post, Service, SiteContent } from "@/lib/cms/types";
 import { servicesMenu, type MenuItem } from "@/lib/menu";
 import postData from "@/lib/posts.json";
@@ -163,6 +164,8 @@ const isEmpty = (value: unknown) => value === undefined || value === null || val
 
 /** Fills the empty parts of a saved service with dummy data. Text that is already there stays. */
 export function withSampleData(service: Service): Partial<Service> {
+  // Finished document pages leave sections empty on purpose, so they never get dummy data.
+  if (service.design === 5 && isDocument(service.content)) return { content: service.content };
   const starter = defaultServices.find((s) => s.slug === service.slug);
   const sameCategory = servicesMenu.find((c) => c.label === service.category) ?? servicesMenu[0];
   const sample =
