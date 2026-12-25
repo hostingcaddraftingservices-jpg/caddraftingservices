@@ -17,7 +17,7 @@ export default function AboutView({ about, stats, phone }: { about: About; stats
       <HeroWide hero={{ eyebrow: hero.label, title: hero.title, text: hero.text, image: hero.image, points: [], inputsLabel: "", inputs: [], before: "", beforeLabel: "", afterLabel: "" }} service="About Us" trail={[{ label: "Home", href: "/" }]} phone={phone} buttons={hero.buttons} />
 
       {stats.length > 0 && (
-        <section data-keep-bg="ink" className="py-12 text-white lg:py-16" style={{ backgroundColor: "#0f172a", backgroundImage: `radial-gradient(70% 140% at 100% 100%, rgba(210,4,45,.45), transparent 60%), ${grid}`, backgroundSize: "auto, 48px 48px, 48px 48px" }}>
+        <section data-keep-bg="ink" className="py-12 text-white lg:py-16" style={{ backgroundColor: "#0f172a", backgroundImage: `radial-gradient(70% 140% at 100% 100%, rgba(210,4,45,.45), transparent 60%), ${grid}, linear-gradient(#0f172a, #0f172a)`, backgroundSize: "auto, 48px 48px, 48px 48px, auto" }}>
           <h2 className="sr-only">Our numbers</h2>
           <ul className={`${wrap} flex flex-wrap justify-center gap-x-6 gap-y-10`}>
             {stats.map((s, i) => (

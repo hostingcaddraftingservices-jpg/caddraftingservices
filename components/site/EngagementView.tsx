@@ -156,7 +156,12 @@ const ModelCards = ({ content, keys }: { content: Content; keys: Key[] }) => (
 
 /* ---------- 5. Overview page only: when each model fits, side by side ---------- */
 const Compare = ({ content }: { content: Content }) => (
-  <section className="relative overflow-hidden py-14 lg:py-[88px]" style={{ backgroundColor: "#0f172a", backgroundImage: `radial-gradient(60% 90% at 100% 100%, rgba(210,4,45,.4), transparent 65%), ${grid}`, backgroundSize: "auto, 48px 48px, 48px 48px" }}>
+  <section
+    // The site gives every section a light colour. "data-keep-bg" and the dark last layer of the picture keep this one dark.
+    data-keep-bg="ink"
+    className="relative overflow-hidden py-14 lg:py-[88px]"
+    style={{ backgroundColor: "#0f172a", backgroundImage: `radial-gradient(60% 90% at 100% 100%, rgba(210,4,45,.4), transparent 65%), ${grid}, linear-gradient(#0f172a, #0f172a)`, backgroundSize: "auto, 48px 48px, 48px 48px, auto" }}
+  >
     <div className="wrap">
       <h2 className={`${h2} text-white!`}>{content.cadTeams.fitsTitle}</h2>
       <Bar />

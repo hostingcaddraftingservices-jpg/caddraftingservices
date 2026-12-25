@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ImageField from "@/components/admin/ImageField";
 import { Basics, EditorHeader, stickyColumn, useItem } from "@/components/admin/ItemEditor";
 import JsonTransfer from "@/components/admin/JsonTransfer";
 import { useIsMaster } from "@/components/admin/role";
 import SchemaForm from "@/components/admin/SchemaForm";
 import SeoBox from "@/components/admin/SeoBox";
-import { Card, inputClass, Labeled, quietBtn } from "@/components/admin/ui";
+import { Card, inputClass, Labeled, primaryBtn, quietBtn } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
 import { fieldsForPage } from "@/lib/cms/schemas";
 import { type DocumentContent, fillDocument, syncDocument } from "@/lib/cms/service-page";
@@ -35,6 +35,87 @@ const designs = [
   { id: 19, name: "3D Rendering", note: "Two text columns, picture tabs, dark process" },
 ];
 
+const Thumb = ({ id, className }: { id: number; className: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={`/images/admin/service-${id}.webp`} alt="" loading="lazy" className={`${className} rounded-lg border border-slate-200 object-cover object-top`} />
+);
+
+/** Popup with all designs. Nothing changes until "Use this design" is clicked. */
+function DesignPopup({ value, onPick, onClose }: { value: number; onPick: (design: number) => void; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [chosen, setChosen] = useState(value);
+  useEffect(() => {
+    const box = dialog.current;
+    box?.showModal();
+    box?.querySelector<HTMLInputElement>("input:checked")?.focus();
+    // The page behind the popup does not scroll.
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = "";
+      box?.close();
+    };
+  }, []);
+  const name = designs.find((d) => d.id === chosen)?.name;
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="design-title"
+      onCancel={(e) => { e.preventDefault(); onClose(); }}
+      onClick={(e) => e.target === dialog.current && onClose()}
+      className="m-auto w-[min(1180px,calc(100vw-24px))] max-w-none overflow-hidden rounded-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/60"
+    >
+      <div className="flex max-h-[calc(100dvh-32px)] flex-col">
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 lg:px-7">
+          <div>
+            <h2 id="design-title" className="text-xl font-black">Choose a page design</h2>
+            <p className="text-sm text-slate-500">Your text stays saved. The form shows only the sections of the chosen design.</p>
+          </div>
+          <button type="button" aria-label="Close" onClick={onClose} className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 hover:border-slate-400">
+            <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
+          </button>
+        </header>
+        <div className="min-h-0 grow overflow-y-auto overscroll-contain bg-slate-100 p-5 lg:p-7"><fieldset className="min-w-0">
+          <legend className="sr-only">Page design</legend>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4 xl:grid-cols-5">
+            {designs.map((d) => (
+              <label key={d.id} className={`relative cursor-pointer rounded-2xl border-2 bg-white p-2.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand ${chosen === d.id ? "border-brand" : "border-transparent hover:border-slate-400"}`}>
+                <input type="radio" name="design" checked={chosen === d.id} onChange={() => setChosen(d.id)} className="sr-only" />
+                <Thumb id={d.id} className="aspect-4/3 w-full" />
+                {value === d.id && <span className="absolute top-4 left-4 rounded-md bg-brand px-2 py-0.5 text-sm font-bold text-white">In use</span>}
+                <span className="mt-2 block text-[15px] font-extrabold">{d.id}. {d.name}</span>
+                <span className="block text-sm leading-[1.4] text-slate-500">{d.note}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset></div>
+        <footer className="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-slate-200 px-5 py-4 lg:px-7">
+          <p className="mr-auto font-bold">{chosen}. {name}</p>
+          <button type="button" onClick={onClose} className={quietBtn}>Cancel</button>
+          <button type="button" disabled={chosen === value} onClick={() => { onPick(chosen); onClose(); }} className={primaryBtn}>Use this design</button>
+        </footer>
+      </div>
+    </dialog>
+  );
+}
+
+/** One line with the chosen design. "Change design" opens the popup. */
+function DesignPicker({ value, onChange }: { value: number; onChange: (design: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const current = designs.find((d) => d.id === value) ?? designs[0];
+  return (
+    <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-[#fdfcfa] p-4">
+      <Thumb id={current.id} className="h-14 w-[76px] shrink-0" />
+      <div className="min-w-0 grow basis-[200px]">
+        <h2 className="text-sm text-slate-500">Page design</h2>
+        <p className="font-extrabold">{current.id}. {current.name}</p>
+      </div>
+      <button type="button" onClick={() => setOpen(true)} className={quietBtn}>Change design</button>
+      {open && <DesignPopup value={value} onPick={onChange} onClose={() => setOpen(false)} />}
+    </section>
+  );
+}
+
 /** All text in the content, for the SEO checks. */
 const plainText = (value: unknown): string =>
   typeof value === "string" ? (/^(\/|https?:)/.test(value) ? "" : value.replace(/<[^>]+>/g, " ")) : value && typeof value === "object" ? Object.values(value).map(plainText).join(" ") : "";
@@ -61,22 +142,7 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
       <EditorHeader table="services" name="service" editor={editor as never} />
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-6">
-          <Card title="Page design" note="Change it any time. Your text stays saved. The form below shows only the sections of the chosen design.">
-            <fieldset>
-              <legend className="sr-only">Page design</legend>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-                {designs.map((d) => (
-                  <label key={d.id} className={`cursor-pointer rounded-2xl border-2 bg-white p-3 has-focus-visible:outline-2 has-focus-visible:outline-brand ${item.design === d.id ? "border-brand" : "border-slate-200 hover:border-slate-400"}`}>
-                    <input type="radio" name="design" checked={item.design === d.id} onChange={() => change({ design: d.id })} className="sr-only" />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/images/admin/service-${d.id}.webp`} alt="" className="aspect-4/3 w-full rounded-lg border border-slate-200 object-cover object-top" />
-                    <span className="mt-2.5 block font-extrabold">{d.id}. {d.name}</span>
-                    <span className="block text-sm leading-[1.4] text-slate-500">{d.note}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </Card>
+          <DesignPicker value={item.design} onChange={(design) => change({ design })} />
           <Card><Basics item={item} base="/" change={change} stopAutoSlug={editor.stopAutoSlug} /></Card>
           <div className="space-y-3">
             <h2 className="text-xl font-black">Page content</h2>
