@@ -169,7 +169,7 @@ export default function AdminShell({ email, role, local, logo, newEnquiries, chi
           <strong>Test mode.</strong> Changes are saved only on this computer. Connect Supabase (see README) to use the admin panel on your live site.
         </p>
       )}
-      <main className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8"><NoticeProvider><RoleProvider value={role}>{children}</RoleProvider></NoticeProvider></main>
+      <main className="mx-auto max-w-[1280px] overflow-visible! px-5 py-8 lg:px-8"><NoticeProvider><RoleProvider value={role}>{children}</RoleProvider></NoticeProvider></main>
     </div>
   );
 }

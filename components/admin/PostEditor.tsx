@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ImageField from "@/components/admin/ImageField";
-import { Basics, EditorHeader, useItem } from "@/components/admin/ItemEditor";
+import { Basics, EditorHeader, stickyColumn, useItem } from "@/components/admin/ItemEditor";
 import RichEditor from "@/components/admin/RichEditor";
 import { useIsMaster } from "@/components/admin/role";
 import SeoBox from "@/components/admin/SeoBox";
@@ -54,7 +54,7 @@ export default function PostEditor({ post, topics, categories, siteUrl, siteName
           <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={`/blogs/${item.slug}`} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.cover)} text={text} minWords={300} saved={Boolean(item.id) && item.slug === post.slug} />
         </div>
 
-        <div className="space-y-6">
+        <div className={`space-y-6 ${stickyColumn}`}>
           <Card title="Visibility">
             <p className="flex items-center justify-between">
               Status

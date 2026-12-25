@@ -74,12 +74,16 @@ export function useItem<T extends Base>(table: "posts" | "services", initial: T)
 
 type Editor = Pick<ReturnType<typeof useItem<Base>>, "save" | "dirty" | "busy"> & { item: Base };
 
+/** Right column of the editors. It stays below the admin header and the title bar, and has its own scroll bar when it is taller than the screen. */
+export const stickyColumn = "xl:sticky xl:top-[164px] xl:max-h-[calc(100vh-180px)] xl:overflow-y-auto xl:overscroll-contain xl:pr-1.5 xl:[scrollbar-width:thin]";
+
+/** Title and buttons. On large screens the bar stays below the admin header (72px high). */
 export function EditorHeader({ table, editor, name }: { table: "posts" | "services"; editor: Editor; name: string }) {
   const { item, save, dirty, busy } = editor;
   const live = item.status === "published";
   const updated = item.updated_at ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(item.updated_at)) : "";
   return (
-    <>
+    <div className="mb-6 lg:sticky lg:top-[72px] lg:z-20 lg:-mx-8 lg:border-b lg:border-slate-200 lg:bg-cream lg:px-8 lg:py-3 lg:[&_h1]:text-[1.5rem]! [&>div]:mb-0! lg:[&>div]:items-center">
       <PageTitle
         title={item.id ? `Edit ${name}` : `New ${name}`}
         note={<span suppressHydrationWarning>{dirty ? "Unsaved changes" : updated ? `Last updated ${updated}` : "Not saved yet"}</span>}
@@ -93,7 +97,7 @@ export function EditorHeader({ table, editor, name }: { table: "posts" | "servic
         <button type="button" disabled={busy} onClick={() => save("draft")} className={quietBtn}>{live ? "Unpublish" : "Save draft"}</button>
         <button type="button" disabled={busy} onClick={() => save("published")} className={primaryBtn}>{busy ? "Saving..." : live ? "Update" : "Publish"}</button>
       </PageTitle>
-    </>
+    </div>
   );
 }
 

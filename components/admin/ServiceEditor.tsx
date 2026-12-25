@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ImageField from "@/components/admin/ImageField";
-import { Basics, EditorHeader, useItem } from "@/components/admin/ItemEditor";
+import { Basics, EditorHeader, stickyColumn, useItem } from "@/components/admin/ItemEditor";
 import JsonTransfer from "@/components/admin/JsonTransfer";
 import { useIsMaster } from "@/components/admin/role";
 import SchemaForm from "@/components/admin/SchemaForm";
@@ -91,8 +91,7 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
           <SeoBox value={item} onChange={change} title={item.title} excerpt={item.excerpt} path={menuLink} siteUrl={siteUrl} siteName={siteName} hasImage={Boolean(item.image)} text={plainText(item.content)} minWords={300} saved={Boolean(item.id) && item.slug === service.slug} />
         </div>
 
-        {/* Stays in view while the long form scrolls. 88px is the admin header plus a gap. On a low screen the column has its own scroll bar. */}
-        <div className="space-y-6 xl:sticky xl:top-[88px] xl:max-h-[calc(100vh-104px)] xl:overflow-y-auto xl:overscroll-contain xl:pr-1.5 xl:[scrollbar-width:thin]">
+        <div className={`space-y-6 ${stickyColumn}`}>
           <JsonTransfer
             service={isDocumentPage ? { ...item, content: toDocument(item) } : item}
             onImport={(values) => {
