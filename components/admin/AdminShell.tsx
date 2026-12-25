@@ -35,6 +35,16 @@ const allGroups = [
       { label: "Tracking & Sitemap", href: "/admin/content/seo", icon: "code" },
     ],
   },
+  {
+    title: "SEO tools",
+    links: [
+      { label: "SEO to leads", href: "/admin/seo/leads", icon: "inbox" },
+      { label: "Clusters and links", href: "/admin/seo/links", icon: "layers" },
+      { label: "AI meta writer", href: "/admin/seo/writer", icon: "code" },
+      { label: "AI content brief", href: "/admin/seo/brief", icon: "file" },
+      { label: "SEO tasks", href: "/admin/seo/tasks", icon: "clipboard" },
+    ],
+  },
   { title: "Master admin", links: [{ label: "Users", href: "/admin/users", icon: "users" }, { label: "Activity log", href: "/admin/logs", icon: "clock" }] },
   { title: "Settings", links: [{ label: "Mega menu", href: "/admin/content/menu", icon: "menu" }, { label: "Company details", href: "/admin/content/site", icon: "settings" }] },
 ];

@@ -160,7 +160,11 @@ export async function saveContent(key: string, value: unknown) {
 
 export async function addEnquiry(row: Omit<Enquiry, "id" | "status" | "created_at">) {
   if (supabaseReady) {
-    const { error } = await publicClient().from("enquiries").insert(row);
+    const { source, ...lead } = row;
+    const db = publicClient();
+    let { error } = await db.from("enquiries").insert(source ? row : lead);
+    // Without the new column (seo-tools-query.txt not run yet) the enquiry is saved without its source.
+    if (source && (error?.code === "PGRST204" || error?.code === "42703")) ({ error } = await db.from("enquiries").insert(lead));
     if (error) fail(error);
     return;
   }

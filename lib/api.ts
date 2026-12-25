@@ -19,7 +19,7 @@ export const masterOnly = "Only a master admin can do this.";
 type Context<P> = { params: Promise<P> };
 
 /** Wraps every admin endpoint: checks the admin, handles errors, and refreshes the public pages after a change. */
-export function adminRoute<P = object>(handler: (request: NextRequest, params: P, admin: Admin) => Promise<unknown>, options: { role?: "master" } = {}) {
+export function adminRoute<P = object>(handler: (request: NextRequest, params: P, admin: Admin) => Promise<unknown>, options: { role?: "master"; /** false when nothing on the website changes */ refresh?: boolean } = {}) {
   return async (request: NextRequest, context: Context<P>) => {
     try {
       if (!sameOrigin(request)) return json({ error: "Request blocked." }, 403);
@@ -27,7 +27,7 @@ export function adminRoute<P = object>(handler: (request: NextRequest, params: P
       if (!admin.ok) return json({ error: "Please sign in again." }, admin.reason === "not-admin" ? 403 : 401);
       if (options.role === "master" && admin.role !== "master") return json({ error: masterOnly }, 403);
       const result = await handler(request, await context.params, admin);
-      if (request.method !== "GET") revalidatePath("/", "layout");
+      if (request.method !== "GET" && options.refresh !== false) revalidatePath("/", "layout");
       return json(result ?? { ok: true });
     } catch (error) {
       return errorResponse(error);

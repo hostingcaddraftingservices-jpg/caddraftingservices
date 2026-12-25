@@ -1,3 +1,4 @@
+import type { LeadSource } from "@/lib/lead-source";
 import type { contact, home, menu, news, pricing, privacy, seo, site } from "@/lib/cms/default-content";
 
 export type Status = "draft" | "published";
@@ -88,6 +89,8 @@ export type Enquiry = {
   service: string;
   message: string;
   page: string;
+  /** Where the visitor came from. Empty for enquiries before seo-tools-query.txt. */
+  source?: Partial<LeadSource> | null;
   status: "new" | "read" | "done";
   created_at: string;
 };

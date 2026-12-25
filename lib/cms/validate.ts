@@ -64,4 +64,6 @@ export const publicEnquiry = z.object({
   service: text(160).default(""),
   message: text(5000).min(1, "is required"),
   page: text(300).default(""),
+  // A wrong value here must never stop an enquiry.
+  source: z.object({ landing: text(300), referrer: text(100), source: text(100), medium: text(100), campaign: text(100), ad: z.boolean() }).partial().optional().catch(undefined),
 });

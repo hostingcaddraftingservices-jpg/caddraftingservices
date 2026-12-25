@@ -2,6 +2,7 @@ import "server-only";
 import nodemailer from "nodemailer";
 import { getContent, getSite } from "@/lib/cms";
 import type { Enquiry } from "@/lib/cms/types";
+import { channelOf } from "@/lib/lead-source";
 import { SITE_URL } from "@/lib/seo";
 
 /* Emails after an enquiry. The mailbox is set in .env.local and in Vercel: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, LEAD_EMAIL. */
@@ -60,7 +61,7 @@ export async function sendThankYou(lead: Lead) {
 
 export async function sendLeadNotice(lead: Lead) {
   const site = await getSite();
-  const rows = ([["Name", lead.name], ["Email", lead.email], ["Phone", lead.phone], ["Company", lead.company], ["Project scope", lead.service], ["Sent from page", lead.page]] as const).filter(([, value]) => value);
+  const rows = ([["Name", lead.name], ["Email", lead.email], ["Phone", lead.phone], ["Company", lead.company], ["Project scope", lead.service], ["Sent from page", lead.page], ["Came from", lead.source ? [channelOf(lead.source), lead.source.referrer || lead.source.source].filter(Boolean).join(", ") : ""]] as const).filter(([, value]) => value);
   const link = `${SITE_URL}/admin/enquiries`;
   // A link to localhost makes mail programs suspicious, so it is left out on your own computer.
   const online = !/localhost|127\.0\.0\.1/.test(SITE_URL);

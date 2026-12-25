@@ -7,6 +7,7 @@ import Icon from "@/components/Icon";
 import Image from "@/components/SiteImage";
 import ServicesMenu from "@/components/site/ServicesMenu";
 import { useSite } from "@/components/site/SiteProvider";
+import { rememberVisit } from "@/lib/lead-source";
 import { btnPrimary, telHref } from "@/lib/ui";
 import EngagementMegaMenu from "./EngagementMegaMenu";
 import { engagementHref } from "./EngagementMenu";
@@ -35,6 +36,9 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const header = useRef<HTMLElement>(null);
+
+  // For Admin > SEO to leads: the first page and the website the visitor came from.
+  useEffect(rememberVisit, []);
 
   // The header is not pinned: it leaves the screen together with the page and comes back when the visitor scrolls up.
   useEffect(() => {

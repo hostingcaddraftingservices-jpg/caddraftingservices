@@ -19,11 +19,12 @@ const actions: Record<string, { label: string; style: string }> = {
   "delete-image": { label: "Image deleted", style: "bg-red-100 text-red-900" },
   password: { label: "Password changed", style: "bg-amber-100 text-amber-900" },
 };
-const areas: Record<string, string> = { services: "Service page", posts: "Blog post", site_content: "Settings and SEO", enquiries: "Enquiry", media: "Images", admins: "Users", session: "Sign-in" };
+const areas: Record<string, string> = { services: "Service page", posts: "Blog post", site_content: "Settings and SEO", enquiries: "Enquiry", media: "Images", admins: "Users", seo_tasks: "SEO task", session: "Sign-in" };
 
 const basics: Record<string, string> = {
   title: "Title", slug: "URL slug", excerpt: "Short description", category: "Category", parent: "Belongs under", image: "Sharing image", design: "Page design", sort: "Order", status: "Status",
   seo_title: "SEO title", seo_description: "SEO description", focus_keyword: "Focus keyword", content: "Content", takeaways: "Key takeaways", topic: "Topic", cover: "Cover image", cover_alt: "Cover description",
+  notes: "Notes", path: "Page", priority: "Priority", assignee: "Assigned to", due: "Due date", source: "Lead source",
   featured: "Featured", published_at: "Publish date", minutes: "Reading time", role: "Role", active: "Access", name: "Name", email: "Email",
 };
 

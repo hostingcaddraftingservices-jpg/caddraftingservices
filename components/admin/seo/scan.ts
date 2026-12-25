@@ -1,5 +1,5 @@
 /** What a visitor really gets at one address of this website. */
-export type Scan = { ok: boolean; status: number; h1: number; words: number; images: { src: string; alt: string }[]; links: string[] };
+export type Scan = { ok: boolean; status: number; h1: number; words: number; images: { src: string; alt: string }[]; links: string[]; /** Links inside the text, without menu, breadcrumb, and footer */ contentLinks: string[]; /** The page text in lower case */ text: string };
 
 /** The original address of an image that next/image has resized. */
 const originalSrc = (src: string) => {
@@ -8,7 +8,7 @@ const originalSrc = (src: string) => {
 };
 
 export async function scanPage(path: string): Promise<Scan> {
-  const empty = { h1: 0, words: 0, images: [], links: [] };
+  const empty = { h1: 0, words: 0, images: [], links: [], contentLinks: [], text: "" };
   let response: Response;
   try {
     response = await fetch(path, { cache: "no-store" });
@@ -27,19 +27,26 @@ export async function scanPage(path: string): Promise<Scan> {
     images.set(src, images.get(src) || (img.getAttribute("alt") ?? ""));
   });
   const links = new Set<string>();
+  const contentLinks = new Set<string>();
   doc.querySelectorAll("a[href]").forEach((a) => {
     const url = new URL(a.getAttribute("href")!, window.location.origin + path);
-    if (url.origin === window.location.origin) links.add(url.pathname.replace(/(.)\/$/, "$1"));
+    if (url.origin !== window.location.origin) return;
+    const address = url.pathname.replace(/(.)\/$/, "$1");
+    links.add(address);
+    if (main.contains(a) && !a.closest("header, footer, nav")) contentLinks.add(address);
   });
   const h1 = main.querySelectorAll("h1").length;
-  main.querySelectorAll("script, style, noscript").forEach((e) => e.remove());
+  main.querySelectorAll("script, style, noscript, header, footer, nav").forEach((e) => e.remove());
+  const text = (main.textContent ?? "").replace(/\s+/g, " ").trim();
   return {
     ok: true,
     status: response.status,
     h1,
-    words: (main.textContent ?? "").split(/\s+/).filter(Boolean).length,
+    words: text ? text.split(" ").length : 0,
     images: [...images].map(([src, alt]) => ({ src, alt })),
     links: [...links],
+    contentLinks: [...contentLinks],
+    text: text.toLowerCase(),
   };
 }
 

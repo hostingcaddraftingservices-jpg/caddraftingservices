@@ -6,6 +6,7 @@ import { api, message } from "@/components/admin/api";
 import { useIsMaster } from "@/components/admin/role";
 import { PageTitle, quietBtn, useNotice } from "@/components/admin/ui";
 import type { Enquiry } from "@/lib/cms/types";
+import { channelOf } from "@/lib/lead-source";
 
 const labels = { new: "New", read: "Read", done: "Done" };
 
@@ -58,6 +59,8 @@ export default function EnquiryInbox({ initial }: { initial: Enquiry[] }) {
                   {r.phone && <div><dt className="text-slate-500">Phone</dt><dd className="font-semibold">{r.phone}</dd></div>}
                   {r.company && <div><dt className="text-slate-500">Company</dt><dd className="font-semibold">{r.company}</dd></div>}
                   {r.page && <div><dt className="text-slate-500">Sent from page</dt><dd className="font-semibold">{r.page}</dd></div>}
+                  {r.source?.landing && <div><dt className="text-slate-500">Came from</dt><dd className="font-semibold break-words">{[channelOf(r.source), r.source.referrer || r.source.source, r.source.campaign].filter(Boolean).join(", ")}</dd></div>}
+                  {r.source?.landing && <div><dt className="text-slate-500">First page of the visit</dt><dd className="font-semibold break-words">{r.source.landing}</dd></div>}
                 </dl>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a href={`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent("Your enquiry to CAD Drafting Services")}`} className={quietBtn}>Reply by email</a>
