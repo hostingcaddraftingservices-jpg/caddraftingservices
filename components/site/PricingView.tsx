@@ -66,7 +66,9 @@ export default function PricingView({ pricing, faqs, phone, email }: Props) {
             </div>
           </div>
         </div>
-        <div id="plans" className="wrap relative -mt-28 scroll-mt-8 lg:-mt-36">
+        <div id="plans" className="relative scroll-mt-8" style={{ marginTop: "clamp(-150px, -11vw, -110px)" }}>
+          {/* The margin is a style on its own block, because the "wrap" class resets margins. */}
+          <div className="wrap">
           <ul className={`mx-auto grid gap-6 ${columns[Math.min(plans.length, 4)]}`}>
             {plans.map((p, i) => {
               const hot = p.recommended;
@@ -99,6 +101,7 @@ export default function PricingView({ pricing, faqs, phone, email }: Props) {
               );
             })}
           </ul>
+          </div>
         </div>
       </section>
 

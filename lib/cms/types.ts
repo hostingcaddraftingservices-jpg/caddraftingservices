@@ -1,5 +1,5 @@
 import type { LeadSource } from "@/lib/lead-source";
-import type { about, contact, home, menu, news, pricing, privacy, seo, site } from "@/lib/cms/default-content";
+import type { about, contact, engagement, home, menu, news, pricing, privacy, seo, site } from "@/lib/cms/default-content";
 
 export type Status = "draft" | "published";
 
@@ -105,6 +105,7 @@ export type SiteContent = {
   news: typeof news;
   contact: typeof contact;
   about: typeof about;
+  engagement: typeof engagement;
   privacy: typeof privacy;
 };
 export type ContentKey = keyof SiteContent;

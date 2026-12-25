@@ -11,7 +11,7 @@ import type { Status } from "@/lib/cms/types";
 type Base = { id: string; slug: string; title: string; excerpt: string; status: Status; updated_at: string };
 
 /** Slugs a service can't use, because a page already lives at that URL. */
-const RESERVED_SLUGS = ["blogs", "about-us", "contact-us", "services", "pricing", "privacy-policy", "news-updates", "search", "admin", "api", "fonts"];
+const RESERVED_SLUGS = ["blogs", "engagement-models", "about-us", "contact-us", "services", "pricing", "privacy-policy", "news-updates", "search", "admin", "api", "fonts"];
 
 /** Public URL of a published item. Services live at the root: /my-service */
 export const publicPath = (table: "posts" | "services", slug: string) =>

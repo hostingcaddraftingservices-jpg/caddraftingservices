@@ -31,6 +31,15 @@ const html = (name: string, label: string): Field => ({ name, label, type: "html
 const label = only([5, 7, 8, 11, 12, 13, 14, 15, 17, 18], text("label", "Small label above the title"));
 const blankLine = "Leave an empty line between paragraphs.";
 
+/** Top section of the engagement pages. */
+const engagementTop: Field[] = [
+  text("label", "Small label above the title"),
+  text("title", "Title"),
+  area("text", "Text", blankLine),
+  image("image", "Image"),
+  list("buttons", "Buttons", "button", "label", [text("label", "Text"), text("href", "Link")], "The first button is red. #contact opens the form."),
+];
+
 /** In the order of the page. The editor shows only the fields that the chosen design uses. */
 export const serviceFields: Field[] = [
   group("hero", "Top section", [
@@ -234,6 +243,29 @@ export const contentForms: Record<ContentKey, { title: string; intro: string; vi
     intro: "Short company updates, newest first.",
     view: "/news-updates",
     fields: [text("title", "Title"), area("text", "Text"), list("items", "News", "news item", "title", [text("title", "Title"), text("date", "Date"), text("category", "Category"), area("text", "Text")])],
+  },
+  engagement: {
+    title: "Engagement Models",
+    intro: "Texts, images, and buttons of the overview page and the four engagement pages. The addresses stay the same. Change Google titles under Pages SEO.",
+    view: "/engagement-models",
+    fields: [
+      group("overview", "Overview page", engagementTop),
+      ...([["cadTeams", "Dedicated CAD Teams"], ["bimTeams", "Dedicated BIM Teams"], ["projectBased", "Project-Based Engagement"], ["hourlyBased", "Hourly-Based Engagement"]] as const).map(([name, title]) =>
+        group(name, `Page: ${title}`, [
+          ...engagementTop,
+          area("excerpt", "Short text", "On the card of this model on the other pages."),
+          text("fitsTitle", "When it fits: title"),
+          lines("goodFor", "When it fits: points", "One point per line. Leave it empty to hide this section."),
+          text("stepsTitle", "How it works: title"),
+          image("stepsImage", "How it works: image"),
+          list("steps", "How it works: steps", "step", "title", [text("title", "Title"), area("text", "Text")], listHelp),
+        ]),
+      ),
+      text("othersTitle", "All pages: title above the other models"),
+      text("formTitle", "All pages: form title"),
+      area("formText", "All pages: form text"),
+      group("closing", "All pages: call to action (CTA)", [text("title", "Title"), area("text", "Text"), list("buttons", "Buttons", "button", "label", [text("label", "Text"), text("href", "Link")], "The first button is red.")], "This section is always shown."),
+    ],
   },
   about: {
     title: "About page",

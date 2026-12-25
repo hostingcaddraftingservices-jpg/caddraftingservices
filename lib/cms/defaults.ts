@@ -13,8 +13,8 @@ import { serviceText } from "@/lib/service-text";
 
 /* Starter content: shown before the database is connected, and copied into it by "Import starter content". */
 
-const { about, contact, home, menu, news, pricing, privacy, seo, site } = content;
-export const defaultContent: SiteContent = { about, contact, home, menu, news, pricing, privacy, seo, site, redirects: { items: [] } };
+const { about, contact, engagement, home, menu, news, pricing, privacy, seo, site } = content;
+export const defaultContent: SiteContent = { about, contact, engagement, home, menu, news, pricing, privacy, seo, site, redirects: { items: [] } };
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 

@@ -1,3 +1,4 @@
+import { engagementIntro, engagementModels } from "@/lib/engagement-models";
 /** Starter content. It is shown until the same section is saved in the admin panel. */
 const services = [
   {
@@ -331,6 +332,8 @@ export const seo = {
   pages: [
     { path: "/services", title: "Services | CAD Drafting Services", description: "CAD drafting, BIM modeling, Scan to BIM, 3D rendering, façade, and shop drawing services." },
     { path: "/blogs", title: "Blog | CAD Drafting Services", description: "Stay updated with the latest trends in digital construction, LOD standards, and international CAD/BIM compliance." },
+    { path: "/engagement-models", title: "Engagement Models | CAD Drafting Services", description: engagementIntro },
+    ...engagementModels.map((m) => ({ path: `/engagement-models/${m.slug}`, title: `${m.title} | CAD Drafting Services`, description: m.excerpt })),
     { path: "/about-us", title: "About Us | CAD Drafting Services", description: "Learn about CAD Drafting Services: CAD drafting, BIM modeling and construction documentation for architects, engineers, contractors and design firms." },
     { path: "/contact-us", title: "Contact Us | CAD Drafting Services", description: "Contact CAD Drafting Services about CAD drafting, BIM modeling, Scan to BIM and 3D rendering. Share your project scope and get a reply from our team." },
     { path: "/pricing", title: "Pricing | CAD Drafting Services", description: "Hourly, fixed-price, and dedicated staff options for CAD drafting and BIM projects." },
@@ -376,6 +379,46 @@ export const pricing = {
     facts: [{ label: "Time", value: "Full-time, 160 hours a month" }, { label: "Billing", value: "Monthly flat rate" }, { label: "Team", value: "Fully embedded" }, { label: "Ideal for", value: "Large AEC firms, ongoing pipelines" }],
   },
 ],
+};
+
+const engagementPage = (slug: string, image: string, stepsImage: string) => {
+  const model = engagementModels.find((m) => m.slug === slug)!;
+  return {
+    label: "Engagement Models",
+    title: model.title,
+    text: model.intro,
+    /** Text of the card on the overview page */
+    excerpt: model.excerpt,
+    image,
+    buttons: [{ label: "Get a Quote", href: "#contact" }, { label: "How It Works", href: "#steps" }],
+    fitsTitle: "When it fits",
+    goodFor: model.goodFor,
+    stepsTitle: "How it works",
+    stepsImage,
+    steps: model.steps,
+  };
+};
+
+export const engagement = {
+  overview: {
+    label: "Engagement Models",
+    title: "Engagement Models",
+    text: engagementIntro,
+    image: "/images/hero/workforce.webp",
+    buttons: [{ label: "Get a Quote", href: "#contact" }, { label: "Compare Models", href: "#models" }],
+  },
+  cadTeams: engagementPage("dedicated-cad-teams", "/images/bim/draw-floor-plan.webp", "/images/bim/draw-section.webp"),
+  bimTeams: engagementPage("dedicated-bim-teams", "/images/bim/arch-building.webp", "/images/bim/mep-systems.webp"),
+  projectBased: engagementPage("project-based", "/images/bim/arch-night.webp", "/images/bim/arch-plan.webp"),
+  hourlyBased: engagementPage("hourly-based", "/images/bim/draw-detail.webp", "/images/bim/draw-elevation.webp"),
+  othersTitle: "Other engagement models",
+  formTitle: "Tell us about your project",
+  formText: "Share your drawings, scope and timeline. Our team will review the information and reply with the next steps.",
+  closing: {
+    title: "Let's Talk About Your Project",
+    text: "Choose how you want to work with us. You can change model as your projects change.",
+    buttons: [{ label: "Get a Quote", href: "#contact" }, { label: "View Pricing", href: "/pricing" }],
+  },
 };
 
 export const about = {

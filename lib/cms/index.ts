@@ -31,7 +31,7 @@ const fixedPaths = ["/", "/services", "/blogs", "/about-us", "/contact-us", "/pr
 /** All keywords of one page. The main keyword of a service or post is kept in its own row. */
 export async function getPageKeywords(path: string): Promise<string[]> {
   const { keywords } = await getPageExtra(path);
-  if (fixedPaths.includes(path)) return keywords;
+  if (fixedPaths.includes(path) || path.startsWith("/engagement-models")) return keywords;
   const slug = path.split("/").pop() ?? "";
   const row = path.startsWith("/blogs/") ? await getPost(slug) : await getService(slug);
   return [...new Set([row?.focus_keyword ?? "", ...keywords].map((k) => k.trim()).filter(Boolean))];

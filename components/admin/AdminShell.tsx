@@ -19,6 +19,7 @@ const allGroups = [
       { label: "Blog posts", href: "/admin/posts", icon: "file" },
       { label: "Home page", href: "/admin/content/home", icon: "home" },
       { label: "About page", href: "/admin/content/about", icon: "users" },
+      { label: "Engagement Models", href: "/admin/content/engagement", icon: "layers" },
       { label: "Contact page", href: "/admin/content/contact", icon: "send" },
       { label: "Pricing page", href: "/admin/content/pricing", icon: "list" },
       { label: "News page", href: "/admin/content/news", icon: "megaphone" },
