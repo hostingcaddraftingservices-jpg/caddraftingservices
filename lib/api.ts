@@ -2,7 +2,7 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
-import { getAdmin } from "@/lib/auth";
+import { getAdmin, type AdminState } from "@/lib/auth";
 import { StoreError } from "@/lib/cms/store";
 
 export const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
@@ -13,16 +13,20 @@ export function sameOrigin(request: NextRequest) {
   return !origin || new URL(origin).host === request.headers.get("host");
 }
 
+export type Admin = Extract<AdminState, { ok: true }>;
+export const masterOnly = "Only a master admin can do this.";
+
 type Context<P> = { params: Promise<P> };
 
 /** Wraps every admin endpoint: checks the admin, handles errors, and refreshes the public pages after a change. */
-export function adminRoute<P = object>(handler: (request: NextRequest, params: P) => Promise<unknown>) {
+export function adminRoute<P = object>(handler: (request: NextRequest, params: P, admin: Admin) => Promise<unknown>, options: { role?: "master" } = {}) {
   return async (request: NextRequest, context: Context<P>) => {
     try {
       if (!sameOrigin(request)) return json({ error: "Request blocked." }, 403);
       const admin = await getAdmin();
       if (!admin.ok) return json({ error: "Please sign in again." }, admin.reason === "not-admin" ? 403 : 401);
-      const result = await handler(request, await context.params);
+      if (options.role === "master" && admin.role !== "master") return json({ error: masterOnly }, 403);
+      const result = await handler(request, await context.params, admin);
       if (request.method !== "GET") revalidatePath("/", "layout");
       return json(result ?? { ok: true });
     } catch (error) {

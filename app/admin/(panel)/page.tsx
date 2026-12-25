@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/admin-page";
 import { listRows } from "@/lib/cms/store";
 
 export default async function Dashboard() {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const [posts, services, enquiries] = await Promise.all([listRows("posts", "admin"), listRows("services", "admin"), listRows("enquiries", "admin")]);
   const live = (rows: { status: string }[]) => rows.filter((r) => r.status === "published").length;
   const cards = [
@@ -18,7 +18,7 @@ export default async function Dashboard() {
   return (
     <>
       <PageTitle title="Dashboard" />
-      {!posts.length && !services.length && (
+      {admin.role === "master" && !posts.length && !services.length && (
         <div className="mb-6">
           <Card title="Your database is empty" note="Copies the starter services, blog posts, menu, and settings into Supabase. You can edit or delete everything later.">
             <ImportButton />

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { api, message } from "@/components/admin/api";
 import { uploadImage } from "@/components/admin/ImageField";
+import { useIsMaster } from "@/components/admin/role";
 import { PageTitle, primaryBtn, useNotice } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
 import type { MediaFile } from "@/lib/cms/media";
@@ -11,6 +12,7 @@ export default function MediaLibrary({ initial }: { initial: MediaFile[] }) {
   const [files, setFiles] = useState(initial);
   const [busy, setBusy] = useState(false);
   const setNotice = useNotice();
+  const isMaster = useIsMaster();
 
   const upload = async (list: FileList | null) => {
     if (!list?.length) return;
@@ -58,7 +60,7 @@ export default function MediaLibrary({ initial }: { initial: MediaFile[] }) {
                   <span className="text-slate-500">{Math.max(1, Math.round(f.size / 1024))} KB</span>
                   <span className="flex gap-3 font-bold">
                     <button type="button" onClick={() => navigator.clipboard.writeText(f.url).then(() => setNotice({ type: "success", text: "Address copied." }))} className="hover:text-brand">Copy</button>
-                    <button type="button" onClick={() => remove(f)} className="text-brand">Delete</button>
+                    {isMaster && <button type="button" onClick={() => remove(f)} className="text-brand">Delete</button>}
                   </span>
                 </div>
               </div>

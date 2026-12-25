@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/components/admin/api";
+import { RoleProvider } from "@/components/admin/role";
 import { NoticeProvider } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
+import { masterPages, roleName, type Role } from "@/lib/roles";
 
-const groups = [
+const allGroups = [
   { title: "", links: [{ label: "Dashboard", href: "/admin", icon: "grid" }, { label: "Enquiries", href: "/admin/enquiries", icon: "inbox" }] },
   {
     title: "Content",
@@ -32,13 +34,17 @@ const groups = [
       { label: "Tracking & Sitemap", href: "/admin/content/seo", icon: "code" },
     ],
   },
+  { title: "Master admin", links: [{ label: "Users", href: "/admin/users", icon: "users" }, { label: "Activity log", href: "/admin/logs", icon: "clock" }] },
   { title: "Settings", links: [{ label: "Mega menu", href: "/admin/content/menu", icon: "menu" }, { label: "Company details", href: "/admin/content/site", icon: "settings" }] },
 ];
-const allLinks = [...groups.flatMap((g) => g.links), { label: "New blog post", href: "/admin/posts/new", icon: "plus" }, { label: "New service", href: "/admin/services/new", icon: "plus" }];
+const extraLinks = [{ label: "New blog post", href: "/admin/posts/new", icon: "plus" }, { label: "New service", href: "/admin/services/new", icon: "plus" }];
 
-type Props = { email: string; local: boolean; logo: string; newEnquiries: number; children: React.ReactNode };
+type Props = { email: string; role: Role; local: boolean; logo: string; newEnquiries: number; children: React.ReactNode };
 
-export default function AdminShell({ email, local, logo, newEnquiries, children }: Props) {
+export default function AdminShell({ email, role, local, logo, newEnquiries, children }: Props) {
+  // A marketing admin does not see pages that would not open.
+  const groups = allGroups.map((g) => ({ ...g, links: g.links.filter((l) => role === "master" || !masterPages.includes(l.href)) })).filter((g) => g.links.length > 0);
+  const allLinks = [...groups.flatMap((g) => g.links), ...extraLinks];
   const pathname = usePathname();
   const router = useRouter();
   const [drawer, setDrawer] = useState(false);
@@ -103,7 +109,10 @@ export default function AdminShell({ email, local, logo, newEnquiries, children 
           ))}
         </nav>
         <div className="flex items-center gap-3 border-t border-white/15 p-4">
-          <span className="min-w-0 grow truncate text-sm text-white/80">{email}</span>
+          <span className="min-w-0 grow text-sm">
+            <span className="block truncate text-white/80">{email}</span>
+            {!local && <span className="block truncate font-bold text-white">{roleName(role)}</span>}
+          </span>
           {!local && (
             <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="text-white/80 hover:text-white">
               <Icon name="logout" size={18} />
@@ -147,7 +156,7 @@ export default function AdminShell({ email, local, logo, newEnquiries, children 
           <strong>Test mode.</strong> Changes are saved only on this computer. Connect Supabase (see README) to use the admin panel on your live site.
         </p>
       )}
-      <main className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8"><NoticeProvider>{children}</NoticeProvider></main>
+      <main className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8"><NoticeProvider><RoleProvider value={role}>{children}</RoleProvider></NoticeProvider></main>
     </div>
   );
 }

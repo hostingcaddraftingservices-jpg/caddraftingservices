@@ -4,6 +4,7 @@ import { useState } from "react";
 import ImageField from "@/components/admin/ImageField";
 import { Basics, EditorHeader, useItem } from "@/components/admin/ItemEditor";
 import RichEditor from "@/components/admin/RichEditor";
+import { useIsMaster } from "@/components/admin/role";
 import SeoBox from "@/components/admin/SeoBox";
 import { Card, inputClass, Labeled, quietBtn, Toggle } from "@/components/admin/ui";
 import Icon from "@/components/Icon";
@@ -21,6 +22,7 @@ type Props = { post: Post; topics: string[]; categories: string[]; siteUrl: stri
 export default function PostEditor({ post, topics, categories, siteUrl, siteName }: Props) {
   const editor = useItem("posts", post);
   const { item, change } = editor;
+  const isMaster = useIsMaster();
   const [now] = useState(() => Date.now());
   const text = item.content.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ");
   const words = text.split(/\s+/).filter(Boolean).length;
@@ -94,7 +96,7 @@ export default function PostEditor({ post, topics, categories, siteUrl, siteName
               )}
             </Labeled>
           </Card>
-          {item.id && <button type="button" onClick={editor.remove} disabled={editor.busy} className={`${quietBtn} w-full text-brand!`}><Icon name="trash" size={16} /> Delete post</button>}
+          {isMaster && item.id && <button type="button" onClick={editor.remove} disabled={editor.busy} className={`${quietBtn} w-full text-brand!`}><Icon name="trash" size={16} /> Delete post</button>}
         </div>
       </div>
     </>

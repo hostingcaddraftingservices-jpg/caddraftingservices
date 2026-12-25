@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, message } from "@/components/admin/api";
+import { useIsMaster } from "@/components/admin/role";
 import { PageTitle, quietBtn, useNotice } from "@/components/admin/ui";
 import type { Enquiry } from "@/lib/cms/types";
 
@@ -12,6 +13,7 @@ export default function EnquiryInbox({ initial }: { initial: Enquiry[] }) {
   const router = useRouter();
   const [rows, setRows] = useState(initial);
   const setNotice = useNotice();
+  const isMaster = useIsMaster();
 
   const setStatus = async (row: Enquiry, status: Enquiry["status"]) => {
     try {
@@ -60,7 +62,7 @@ export default function EnquiryInbox({ initial }: { initial: Enquiry[] }) {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a href={`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent("Your enquiry to CAD Drafting Services")}`} className={quietBtn}>Reply by email</a>
                   {r.status !== "done" ? <button type="button" onClick={() => setStatus(r, "done")} className={quietBtn}>Mark as done</button> : <button type="button" onClick={() => setStatus(r, "read")} className={quietBtn}>Reopen</button>}
-                  <button type="button" onClick={() => remove(r)} className={`${quietBtn} text-brand!`}>Delete</button>
+                  {isMaster && <button type="button" onClick={() => remove(r)} className={`${quietBtn} text-brand!`}>Delete</button>}
                 </div>
               </div>
             </details>

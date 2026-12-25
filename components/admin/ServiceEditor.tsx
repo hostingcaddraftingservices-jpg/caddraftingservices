@@ -4,6 +4,7 @@ import { useState } from "react";
 import ImageField from "@/components/admin/ImageField";
 import { Basics, EditorHeader, useItem } from "@/components/admin/ItemEditor";
 import JsonTransfer from "@/components/admin/JsonTransfer";
+import { useIsMaster } from "@/components/admin/role";
 import SchemaForm from "@/components/admin/SchemaForm";
 import SeoBox from "@/components/admin/SeoBox";
 import { Card, inputClass, Labeled, quietBtn } from "@/components/admin/ui";
@@ -47,6 +48,7 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
   const [start] = useState(() => (service.design === 5 ? { ...service, content: toDocument(service) } : service));
   const editor = useItem("services", start);
   const { item, change } = editor;
+  const isMaster = useIsMaster();
   const [copied, setCopied] = useState(false);
   // A new number draws the form again after an import.
   const [imported, setImported] = useState(0);
@@ -132,7 +134,7 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
               {copied ? "Copied" : "Copy link"}
             </button>
           </Card>
-          {item.id && <button type="button" onClick={editor.remove} disabled={editor.busy} className={`${quietBtn} w-full text-brand!`}><Icon name="trash" size={16} /> Delete service</button>}
+          {isMaster && item.id && <button type="button" onClick={editor.remove} disabled={editor.busy} className={`${quietBtn} w-full text-brand!`}><Icon name="trash" size={16} /> Delete service</button>}
         </div>
       </div>
     </>
