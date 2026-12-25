@@ -26,7 +26,7 @@ export async function getPageExtra(path: string): Promise<SeoExtra> {
   return { ...emptyExtra, ...(find(path) ?? find(`/services/${path.split("/").pop()}`)) };
 }
 
-const fixedPaths = ["/", "/services", "/blogs", "/contact-us", "/pricing", "/news-updates", "/privacy-policy"];
+const fixedPaths = ["/", "/services", "/blogs", "/about-us", "/contact-us", "/pricing", "/news-updates", "/privacy-policy"];
 
 /** All keywords of one page. The main keyword of a service or post is kept in its own row. */
 export async function getPageKeywords(path: string): Promise<string[]> {

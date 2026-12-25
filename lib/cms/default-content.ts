@@ -331,6 +331,7 @@ export const seo = {
   pages: [
     { path: "/services", title: "Services | CAD Drafting Services", description: "CAD drafting, BIM modeling, Scan to BIM, 3D rendering, façade, and shop drawing services." },
     { path: "/blogs", title: "Blog | CAD Drafting Services", description: "Stay updated with the latest trends in digital construction, LOD standards, and international CAD/BIM compliance." },
+    { path: "/about-us", title: "About Us | CAD Drafting Services", description: "Learn about CAD Drafting Services: CAD drafting, BIM modeling and construction documentation for architects, engineers, contractors and design firms." },
     { path: "/contact-us", title: "Contact Us | CAD Drafting Services", description: "Contact CAD Drafting Services about CAD drafting, BIM modeling, Scan to BIM and 3D rendering. Share your project scope and get a reply from our team." },
     { path: "/pricing", title: "Pricing | CAD Drafting Services", description: "Hourly, fixed-price, and dedicated staff options for CAD drafting and BIM projects." },
     { path: "/news-updates", title: "News & Updates | CAD Drafting Services", description: "Company announcements, team expansion, and technology updates from CAD Drafting Services." },
@@ -339,28 +340,98 @@ export const seo = {
 };
 
 export const pricing = {
+  label: "Pricing",
   title: "Our pricing models",
   text: "Choose the option that fits your scope, timeline, and budget.",
+  image: "/images/bim/arch-night.webp",
+  buttons: [{ label: "Get a Quote", href: "#contact" }, { label: "Compare Plans", href: "#plans" }],
+  faqTitle: "Common questions",
+  faqText: "Quick answers about our CAD drafting, Revit modeling, and coordination services.",
+  /** Empty: the questions of the home page are shown. */
+  faqs: [] as { question: string; answer: string }[],
+  formTitle: "Let's discuss your project",
+  formText: "Tell us what you need and receive a free pricing estimate and detailed technical proposal within 24 hours.",
+  closing: {
+    title: "Let's discuss your project",
+    text: "Choose the option that fits your scope, timeline, and budget.",
+    buttons: [{ label: "Contact us", href: "#contact" }, { label: "View Services", href: "/services" }],
+  },
   plans: [
   {
     name: "Hourly basis",
-    recommended: false,
+    recommended: false, button: "Contact us",
     text: "For work that is still changing. Buy a block of hours at a discounted rate and use it as needed.",
     facts: [{ label: "Flexibility", value: "High" }, { label: "Billing", value: "Every two weeks or monthly" }, { label: "Team", value: "Shared expert pool" }, { label: "Ideal for", value: "Concept design, evolving projects" }],
   },
   {
     name: "Project basis",
-    recommended: true,
+    recommended: true, button: "Contact us",
     text: "For a clear scope and fixed deliverables. We review the project first, then agree on a fixed price.",
     facts: [{ label: "Price", value: "Fixed" }, { label: "Billing", value: "Milestone payments" }, { label: "Revisions", value: "Unlimited within scope" }, { label: "Ideal for", value: "Construction documents, structural detailing" }],
   },
   {
     name: "Staff augmentation",
-    recommended: false,
+    recommended: false, button: "Contact us",
     text: "For ongoing work. A dedicated specialist works only for your firm, as part of your team.",
     facts: [{ label: "Time", value: "Full-time, 160 hours a month" }, { label: "Billing", value: "Monthly flat rate" }, { label: "Team", value: "Fully embedded" }, { label: "Ideal for", value: "Large AEC firms, ongoing pipelines" }],
   },
 ],
+};
+
+export const about = {
+  hero: {
+    label: "About Us",
+    title: "Building Design Support for the AEC Industry",
+    text: "CAD Drafting Services supports architects, engineers, contractors and design firms with CAD drafting, BIM modeling and construction documents.",
+    image: "/images/bim/arch-building.webp",
+    buttons: [{ label: "Contact Us", href: "/contact-us" }, { label: "View Services", href: "/services" }],
+  },
+  story: {
+    label: "Who We Are",
+    title: "Accurate Drawings and Models, From First Idea to Final Detail",
+    text: aboutParagraphs.join("\n\n"),
+    image: "/images/hero/workforce.webp",
+    buttons: [{ label: "Talk to Our Team", href: "/contact-us" }],
+  },
+  showNumbers: true,
+  mission: {
+    title: "Our Mission",
+    text: "To provide building design support that is accurate and reliable, so our clients get their work done efficiently and with more confidence.",
+  },
+  vision: {
+    title: "Our Vision",
+    text: "To build long-lasting relationships with companies in the AEC industry all over the world, as the team that takes care of the details.",
+  },
+  values: {
+    label: "Our Values",
+    title: "What You Can Expect From Us",
+    text: "",
+    items: [
+      { title: "Accuracy", text: "We make sure your drawings, models and documents are precise and consistent.", image: "/images/bim/draw-detail.webp" },
+      { title: "Transparency", text: "We work openly and professionally with every client.", image: "/images/bim/draw-floor-plan.webp" },
+      { title: "Availability", text: "We are available to help when you have a question about your project.", image: "/images/hero/workforce.webp" },
+      { title: "Consistency", text: "Every stage gets the same care, from the first idea to the final details.", image: "/images/bim/draw-section.webp" },
+      { title: "Current Technology", text: "We use the latest design technologies for precise drawings and smart 3D models.", image: "/images/bim/scan-split.webp" },
+      { title: "Less Workload for You", text: "We take care of the documents, so you can focus on growing your business.", image: "/images/bim/arch-plan.webp" },
+    ],
+  },
+  process: {
+    label: "How We Work",
+    title: "From Your Files to Finished Documents",
+    text: "",
+    image: "/images/bim/arch-plan.webp",
+    steps: [
+      { icon: "send", title: "Share Your Project", text: "Send us your drawings, scope and requirements." },
+      { icon: "clipboard", title: "Agree on the Scope", text: "We review the information and discuss the next steps with you." },
+      { icon: "layers", title: "Drafting and Modeling", text: "Our team prepares the drawings and models." },
+      { icon: "check", title: "Review and Delivery", text: "We check the work and share the files with you." },
+    ],
+  },
+  closing: {
+    title: "Let's Talk About Your Project",
+    text: "Share your drawings, scope and timeline. Our team will review the information and reply with the next steps.",
+    buttons: [{ label: "Get a Quote", href: "/contact-us" }, { label: "View Services", href: "/services" }],
+  },
 };
 
 export const contact = {

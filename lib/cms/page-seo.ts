@@ -15,6 +15,7 @@ export const fixedPages = [
   { path: "/", label: "Home page", editHref: "/admin/content/home" },
   { path: "/services", label: "All services", editHref: "/admin/services" },
   { path: "/blogs", label: "Blog", editHref: "/admin/posts" },
+  { path: "/about-us", label: "About us", editHref: "/admin/content/about" },
   { path: "/contact-us", label: "Contact us", editHref: "/admin/content/contact" },
   { path: "/pricing", label: "Pricing", editHref: "/admin/content/pricing" },
   { path: "/news-updates", label: "News & updates", editHref: "/admin/content/news" },

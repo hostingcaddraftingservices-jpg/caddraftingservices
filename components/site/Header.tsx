@@ -82,8 +82,8 @@ export default function Header() {
   }, []);
 
   const contactHref = pathname === "/" || pathname === "/pricing" || pathname === "/contact-us" || pathname.startsWith("/services") ? "#contact" : "/#contact";
-  // The "Contact Us" link of the menu opens the contact page. "/#about" scrolls smoothly when the visitor is already on the home page.
-  const resolve = (href: string) => (href === "/#contact" ? "/contact-us" : pathname === "/" && href.startsWith("/#") ? href.slice(1) : href);
+  // The "Contact Us" and "About Us" links open their own pages. Other links such as "/#services" scroll smoothly when the visitor is already on the home page.
+  const resolve = (href: string) => (href === "/#contact" ? "/contact-us" : href === "/#about" ? "/about-us" : pathname === "/" && href.startsWith("/#") ? href.slice(1) : href);
   const isCurrent = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
