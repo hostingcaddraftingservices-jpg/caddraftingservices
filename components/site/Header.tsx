@@ -10,11 +10,24 @@ import { useSite } from "@/components/site/SiteProvider";
 import { btnPrimary, telHref } from "@/lib/ui";
 import EngagementMegaMenu from "./EngagementMegaMenu";
 import { engagementHref } from "./EngagementMenu";
- 
 
 const contactLink = "flex items-center gap-1.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-80";
 const metaLink = "text-[13px] font-semibold text-white transition-opacity hover:opacity-80";
 const bar = "h-0.5 w-full rounded bg-ink transition-all duration-300";
+
+/** Line icons that the shared icon list does not have. Found by the name or the web address of the link. */
+const socialIcons: [RegExp, string][] = [
+  [/facebook|fb\.com/i, "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"],
+  [/youtube|youtu\.be/i, "M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9l5 3-5 3z"],
+];
+const SocialIcon = ({ name, href }: { name: string; href: string }) => {
+  const path = socialIcons.find(([words]) => words.test(`${name} ${href}`))?.[1];
+  return path ? (
+    <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
+  ) : (
+    <Icon name={name} size={14} />
+  );
+};
 
 export default function Header() {
   const { site, menu } = useSite();
@@ -92,7 +105,7 @@ export default function Header() {
             <div className="flex items-center gap-3 border-l border-white/35 pl-[15px]">
               {site.socials.map((s) => (
                 <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="text-white transition-all hover:-translate-y-px hover:opacity-80">
-                  <Icon name={s.name} size={14} />
+                  <SocialIcon name={s.name} href={s.href} />
                 </a>
               ))}
             </div>
