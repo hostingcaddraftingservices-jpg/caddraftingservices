@@ -1,9 +1,12 @@
 import "server-only";
 import type { Metadata } from "next";
-import { getContent, getPageExtra } from "@/lib/cms";
+import { getContent, getPageExtra, getPageKeywords } from "@/lib/cms";
 import { defaultContent } from "@/lib/cms/defaults";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+const chosen = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+/** On Vercel a missing or "localhost" address is never right, so the domain of the live project is used instead. */
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (vercel && (!chosen || chosen.includes("localhost")) ? `https://${vercel}` : chosen || "http://localhost:3000").replace(/\/$/, "");
 
 export const absolute = (path: string) => (path.startsWith("/") ? SITE_URL + path : path);
 
@@ -20,12 +23,13 @@ export const buildMetadata = ({ title, description, path, image, type = "website
 
 /** The same, with the canonical, robots, and sharing settings from Admin > Pages SEO. */
 export async function seoMetadata(input: MetaInput): Promise<Metadata> {
-  const extra = await getPageExtra(input.path);
+  const [extra, keywords] = await Promise.all([getPageExtra(input.path), getPageKeywords(input.path)]);
   const share = buildMetadata({ ...input, title: extra.ogTitle || input.title, description: extra.ogDescription || input.description, image: extra.ogImage || input.image });
   return {
     ...share,
     title: input.title,
     description: input.description,
+    keywords: keywords.length ? keywords : undefined,
     alternates: { canonical: extra.canonical || input.path },
     robots: extra.index && extra.follow ? undefined : { index: extra.index, follow: extra.follow },
   };

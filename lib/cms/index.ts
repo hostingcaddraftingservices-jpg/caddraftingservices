@@ -17,7 +17,24 @@ export async function getContent<K extends ContentKey>(key: K): Promise<SiteCont
 
 /** Robots, sharing, schema, and image settings of one page, from Admin > Pages SEO. */
 export async function getPageExtra(path: string): Promise<SeoExtra> {
-  return { ...emptyExtra, ...((await savedContent())[`seo:${path}`] as Partial<SeoExtra> | undefined) };
+  const saved = await savedContent();
+  const find = (key: string) => {
+    const extra = saved[`seo:${key}`] as Partial<SeoExtra> | undefined;
+    return extra && Object.keys(extra).length > 0 ? extra : undefined;
+  };
+  // Services are saved as "/services/name", but visitors open "/name" or "/main-service/name".
+  return { ...emptyExtra, ...(find(path) ?? find(`/services/${path.split("/").pop()}`)) };
+}
+
+const fixedPaths = ["/", "/services", "/blogs", "/pricing", "/news-updates", "/privacy-policy"];
+
+/** All keywords of one page. The main keyword of a service or post is kept in its own row. */
+export async function getPageKeywords(path: string): Promise<string[]> {
+  const { keywords } = await getPageExtra(path);
+  if (fixedPaths.includes(path)) return keywords;
+  const slug = path.split("/").pop() ?? "";
+  const row = path.startsWith("/blogs/") ? await getPost(slug) : await getService(slug);
+  return [...new Set([row?.focus_keyword ?? "", ...keywords].map((k) => k.trim()).filter(Boolean))];
 }
 
 export const getSite = () => getContent("site");
