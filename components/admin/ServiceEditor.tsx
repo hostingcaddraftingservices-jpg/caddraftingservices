@@ -77,7 +77,7 @@ export default function ServiceEditor({ service, parents, categories, siteUrl, s
               </div>
             </fieldset>
           </Card>
-          <Card><Basics item={item} base="/services/" change={change} stopAutoSlug={editor.stopAutoSlug} /></Card>
+          <Card><Basics item={item} base="/" change={change} stopAutoSlug={editor.stopAutoSlug} /></Card>
           <div className="space-y-3">
             <h2 className="text-xl font-black">Page content</h2>
             {isDocumentPage && <p className="text-slate-500">Every section in the order of the page. Click a section to edit it.</p>}

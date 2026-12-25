@@ -23,8 +23,8 @@ export default function KeywordList({ pages }: { pages: SeoPage[] }) {
   const twice = all.filter((k) => k.main.length > 1);
   const without = pages.filter((p) => !p.seo.keywords.length);
   const matches = (text: string) => text.toLowerCase().includes(query.trim().toLowerCase());
-  const keywords = (view === "twice" ? twice : all).filter((k) => matches(`${k.keyword} ${[...k.main, ...k.extra].map((p) => `${p.label} ${p.path}`).join(" ")}`));
-  const missing = without.filter((p) => matches(`${p.label} ${p.path}`));
+  const keywords = (view === "twice" ? twice : all).filter((k) => matches(`${k.keyword} ${[...k.main, ...k.extra].map((p) => `${p.label} ${p.url}`).join(" ")}`));
+  const missing = without.filter((p) => matches(`${p.label} ${p.url}`));
   const views = [
     { id: "all", label: "All keywords", count: all.length },
     { id: "twice", label: "Main keyword used twice", count: twice.length },
@@ -55,7 +55,7 @@ export default function KeywordList({ pages }: { pages: SeoPage[] }) {
           ? missing.map((p) => (
               <li key={p.path}>
                 <Link href={editHref(p.path)} className="flex items-center justify-between gap-5 px-5 py-3.5 hover:bg-blush">
-                  <span className="min-w-0"><span className="block truncate font-bold">{p.label}</span><span className="block truncate text-sm text-slate-500">{p.path}</span></span>
+                  <span className="min-w-0"><span className="block truncate font-bold">{p.label}</span><span className="block truncate text-sm text-slate-500">{p.url}</span></span>
                   <span className="shrink-0 font-bold text-brand">Add keyword</span>
                 </Link>
               </li>

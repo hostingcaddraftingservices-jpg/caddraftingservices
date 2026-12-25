@@ -38,7 +38,7 @@ export default function SeoEditor({ page, next, siteUrl, siteName }: Props) {
     setDirty(true);
   };
 
-  const url = siteUrl + (page.path === "/" ? "" : page.path);
+  const url = siteUrl + (page.url === "/" ? "" : page.url);
   const title = seo.title || page.defaults.title;
   const description = seo.description || page.defaults.description;
   const shareImage = seo.ogImage || page.defaults.image;
@@ -47,11 +47,11 @@ export default function SeoEditor({ page, next, siteUrl, siteName }: Props) {
   const withoutAlt = images?.filter((i) => !i.alt && !altOf(i.src)).length;
 
   // The list of images comes from the live page, so it is always complete.
-  const { path, live } = page;
+  const { path, url: address, live } = page;
   useEffect(() => {
     if (!live) return;
     let stopped = false;
-    void scanPage(path).then((scan) => {
+    void scanPage(address).then((scan) => {
       if (stopped) return;
       if (scan.ok) setImages(scan.images);
       else setScanFailed(true);
@@ -59,7 +59,7 @@ export default function SeoEditor({ page, next, siteUrl, siteName }: Props) {
     return () => {
       stopped = true;
     };
-  }, [path, live]);
+  }, [address, live]);
 
   const save = async (thenNext = false) => {
     if (busy) return;
@@ -110,8 +110,8 @@ export default function SeoEditor({ page, next, siteUrl, siteName }: Props) {
   return (
     <>
       <Link href="/admin/seo" className="mb-3 inline-flex items-center gap-2 font-bold text-slate-600 hover:text-brand"><Icon name="arrowLeft" size={16} /> Pages SEO</Link>
-      <PageTitle title={page.label} note={page.path}>
-        {live && <a href={path} target="_blank" className={quietBtn}><Icon name="external" size={15} /> View</a>}
+      <PageTitle title={page.label} note={address}>
+        {live && <a href={address} target="_blank" className={quietBtn}><Icon name="external" size={15} /> View</a>}
         <button type="button" onClick={() => save()} disabled={busy || !dirty} className={next ? quietBtn : primaryBtn}>{busy ? "Saving..." : "Save"}</button>
         {next && <button type="button" onClick={() => save(true)} disabled={busy} className={primaryBtn}>Save &amp; next <Icon name="chevron" size={15} /></button>}
       </PageTitle>
@@ -241,7 +241,7 @@ export default function SeoEditor({ page, next, siteUrl, siteName }: Props) {
         <div className="space-y-6">
           <Card title="Google preview">
             <div>
-              <p className="truncate text-sm text-slate-600">{host}{path === "/" ? "" : path.replace(/\//g, " › ")}</p>
+              <p className="truncate text-sm text-slate-600">{host}{path === "/" ? "" : address.replace(/\//g, " › ")}</p>
               <p className="mt-1 line-clamp-2 text-lg leading-[1.35] text-[#1a0dab]">{title}</p>
               <p className="mt-1 line-clamp-3 text-sm leading-[1.5] text-slate-600">{description || "Add a description."}</p>
               {!seo.index && <p className="mt-3 font-semibold text-brand">This page is hidden from Google.</p>}

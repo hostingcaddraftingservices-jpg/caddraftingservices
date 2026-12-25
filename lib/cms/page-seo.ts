@@ -23,10 +23,19 @@ export const fixedPages = [
 const starter = (path: string) => (path === "/" ? defaultContent.seo : defaultContent.seo.pages.find((p) => p.path === path)) ?? { title: "", description: "" };
 
 export async function getSeoPages(): Promise<SeoPage[]> {
-  const [saved, seo, site, services, posts] = await Promise.all([readContent(), getContent("seo"), getContent("site"), listRows("services", "admin"), listRows("posts", "admin")]);
+  const [saved, seo, site, menu, services, posts] = await Promise.all([readContent(), getContent("seo"), getContent("site"), getContent("menu"), listRows("services", "admin"), listRows("posts", "admin")]);
   const now = new Date().toISOString();
   const extraOf = (path: string): SeoExtra => ({ ...emptyExtra, ...(saved[extraKey(path)] as Partial<SeoExtra> | undefined) });
   const changed = (extra: SeoExtra) => JSON.stringify(Object.entries(extra).sort()) !== JSON.stringify(Object.entries(emptyExtra).sort());
+
+  // Services live at the root or below their main service. The address in the mega menu is the one in use.
+  const inMenu = new Map<string, string>();
+  for (const column of menu.columns ?? []) {
+    for (const { href } of column.links ?? []) {
+      const slug = href.split("/").pop() ?? "";
+      if (/^\/(?!\/)[a-z0-9/-]+$/.test(href) && !href.startsWith("/services") && slug && !inMenu.has(slug)) inMenu.set(slug, href);
+    }
+  }
 
   const main = fixedPages.map(({ path, label, editHref }): SeoPage => {
     const extra = extraOf(path);
@@ -34,6 +43,7 @@ export async function getSeoPages(): Promise<SeoPage[]> {
     const first = starter(path);
     return {
       path,
+      url: path,
       section: "Main pages",
       label,
       live: true,
@@ -53,6 +63,7 @@ export async function getSeoPages(): Promise<SeoPage[]> {
     const extra = extraOf(`${base}/${r.slug}`);
     return {
       path: `${base}/${r.slug}`,
+      url: table === "services" ? (inMenu.get(r.slug) ?? `/${r.slug}`) : `${base}/${r.slug}`,
       section: table === "services" ? "Services" : "Blog",
       label: r.title,
       live,

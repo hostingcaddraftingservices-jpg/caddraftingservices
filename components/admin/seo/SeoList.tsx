@@ -26,7 +26,7 @@ export default function SeoList({ pages }: { pages: SeoPage[] }) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = reports
     .filter(tabs.find((t) => t.id === tab)!.test)
-    .filter(({ page: p }) => (section === "all" || p.section === section) && words.every((w) => `${p.label} ${p.path} ${titleOf(p)}`.toLowerCase().includes(w)));
+    .filter(({ page: p }) => (section === "all" || p.section === section) && words.every((w) => `${p.label} ${p.url} ${titleOf(p)}`.toLowerCase().includes(w)));
 
   return (
     <>
@@ -59,7 +59,7 @@ export default function SeoList({ pages }: { pages: SeoPage[] }) {
                     {!p.live && <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-sm font-semibold text-slate-600">Not published</span>}
                     {!p.seo.index && <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-sm font-semibold text-amber-800">Noindex</span>}
                   </span>
-                  <span className="block truncate text-sm text-slate-500">{p.path}</span>
+                  <span className="block truncate text-sm text-slate-500">{p.url}</span>
                   <span className="mt-1.5 block truncate text-[#1a0dab]">{title}</span>
                   <span className="block truncate text-sm text-slate-600">{description || "No description"}</span>
                 </span>

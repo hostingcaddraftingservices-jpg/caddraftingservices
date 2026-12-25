@@ -44,7 +44,10 @@ export const emptyExtra: SeoExtra = {
 export type PageSeo = SeoExtra & { title: string; description: string };
 
 export type SeoPage = {
+  /** Name under which the settings are saved. Never changes, so nothing gets lost. */
   path: string;
+  /** The address that visitors open. */
+  url: string;
   section: "Main pages" | "Services" | "Blog";
   label: string;
   live: boolean;
@@ -85,19 +88,19 @@ export function checkPages(pages: SeoPage[]): Report[] {
     if (title.length < TITLE.min) add("fix", "Title too short", `Title has ${title.length} characters. Use at least ${TITLE.min}.`);
     if (title.length > TITLE.max) add("fix", "Title too long", `Title has ${title.length} characters. Google cuts it after about ${TITLE.max}.`);
     const twinTitle = others.find((p) => same(titleOf(p), title));
-    if (twinTitle) add("fix", "Same title twice", `${twinTitle.path} has the same title.`);
+    if (twinTitle) add("fix", "Same title twice", `${twinTitle.url} has the same title.`);
 
     if (!description) add("fix", "No description", "Add a meta description.");
     else if (description.length < DESCRIPTION.min) add("fix", "Description too short", `Description has ${description.length} characters. Use at least ${DESCRIPTION.min}.`);
     else if (description.length > DESCRIPTION.max) add("fix", "Description too long", `Description has ${description.length} characters. Google cuts it after about ${DESCRIPTION.max}.`);
     const twinText = description && others.find((p) => same(descriptionOf(p), description));
-    if (twinText) add("fix", "Same description twice", `${twinText.path} has the same description.`);
+    if (twinText) add("fix", "Same description twice", `${twinText.url} has the same description.`);
 
     if (!keyword) add("tip", "No main keyword", "Choose the main keyword of this page.");
     else {
       if (!title.toLowerCase().includes(keyword.toLowerCase())) add("tip", "Keyword missing in title", `“${keyword}” is not in the title.`);
       const rival = others.find((p) => same(p.seo.keywords[0] ?? "", keyword));
-      if (rival) add("tip", "Same keyword twice", `${rival.path} has the same main keyword, so both pages compete.`);
+      if (rival) add("tip", "Same keyword twice", `${rival.url} has the same main keyword, so both pages compete.`);
     }
     if (!page.seo.ogImage && !page.defaults.image) add("tip", "No sharing image", "Add an image for social media.");
     return { page, issues, score: scoreOf(issues) };

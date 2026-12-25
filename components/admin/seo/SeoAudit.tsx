@@ -32,7 +32,7 @@ export default function SeoAudit({ pages }: { pages: SeoPage[] }) {
 
   const reports = checkPages(pages)
     .map((r) => {
-      const scan = scans?.[r.page.path];
+      const scan = scans?.[r.page.url];
       if (!scan) return r;
       const issues = [...r.issues, ...scanIssues(r.page, scan, broken)];
       return { ...r, issues, score: scoreOf(issues) };
@@ -53,7 +53,7 @@ export default function SeoAudit({ pages }: { pages: SeoPage[] }) {
       let done = 0;
       setProgress({ done, total: live.length });
       await inBatches(live, async (p) => {
-        found[p.path] = await scanPage(p.path);
+        found[p.url] = await scanPage(p.url);
         setProgress({ done: ++done, total: live.length });
       });
       // Links to pages that were not part of the scan are opened once as well.
@@ -105,7 +105,7 @@ export default function SeoAudit({ pages }: { pages: SeoPage[] }) {
             <Link href={editHref(p.path)} className="flex items-start gap-5 px-5 py-4 hover:bg-blush">
               <span className="min-w-0 grow">
                 <span className="block font-bold">{p.label}</span>
-                <span className="block truncate text-sm text-slate-500">{p.path}</span>
+                <span className="block truncate text-sm text-slate-500">{p.url}</span>
                 <span className="mt-2 block space-y-1 text-[15px]">
                   {issues.filter((i) => filter === "all" || i.group === filter).map((i) => (
                     <span key={i.group} className="flex gap-2.5 text-slate-700">

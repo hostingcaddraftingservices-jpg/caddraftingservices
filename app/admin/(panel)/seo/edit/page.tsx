@@ -9,7 +9,7 @@ export default async function EditPageSeo({ searchParams }: { searchParams: Prom
   await requireAdmin();
   const { path } = await searchParams;
   const [pages, site] = await Promise.all([getSeoPages(), getSite()]);
-  const index = pages.findIndex((p) => p.path === path);
+  const index = pages.findIndex((p) => p.path === path || p.url === path || p.path === `/services${path}`);
   if (index < 0) notFound();
   return <SeoEditor key={pages[index].path} page={pages[index]} next={pages[index + 1]?.path ?? null} siteUrl={SITE_URL} siteName={site.name} />;
 }
