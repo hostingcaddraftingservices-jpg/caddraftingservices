@@ -331,6 +331,7 @@ export const seo = {
   pages: [
     { path: "/services", title: "Services | CAD Drafting Services", description: "CAD drafting, BIM modeling, Scan to BIM, 3D rendering, façade, and shop drawing services." },
     { path: "/blogs", title: "Blog | CAD Drafting Services", description: "Stay updated with the latest trends in digital construction, LOD standards, and international CAD/BIM compliance." },
+    { path: "/contact-us", title: "Contact Us | CAD Drafting Services", description: "Contact CAD Drafting Services about CAD drafting, BIM modeling, Scan to BIM and 3D rendering. Share your project scope and get a reply from our team." },
     { path: "/pricing", title: "Pricing | CAD Drafting Services", description: "Hourly, fixed-price, and dedicated staff options for CAD drafting and BIM projects." },
     { path: "/news-updates", title: "News & Updates | CAD Drafting Services", description: "Company announcements, team expansion, and technology updates from CAD Drafting Services." },
     { path: "/privacy-policy", title: "Privacy Policy | CAD Drafting Services", description: "How CAD Drafting Services collects, uses, and protects your information." },
@@ -360,6 +361,16 @@ export const pricing = {
     facts: [{ label: "Time", value: "Full-time, 160 hours a month" }, { label: "Billing", value: "Monthly flat rate" }, { label: "Team", value: "Fully embedded" }, { label: "Ideal for", value: "Large AEC firms, ongoing pipelines" }],
   },
 ],
+};
+
+export const contact = {
+  label: "Contact Us",
+  title: "Tell us about your project",
+  text: "Share your drawings, scope and timeline. Our team will review the information and reply with the next steps.",
+  formTitle: "Send us a message",
+  formText: "Fields with a star are required.",
+  replySubject: "Thank you for contacting us",
+  replyText: "Thank you for your message. We have received your enquiry and our team will review it.\n\nWe will get back to you soon. If you want to add drawings or more details, simply reply to this email.",
 };
 
 export const news = {

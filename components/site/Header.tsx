@@ -77,9 +77,9 @@ export default function Header() {
     };
   }, []);
 
-  const contactHref = pathname === "/" || pathname === "/pricing" || pathname.startsWith("/services") ? "#contact" : "/#contact";
-  // "/#about" scrolls smoothly when the visitor is already on the home page.
-  const resolve = (href: string) => (href === "/#contact" ? contactHref : pathname === "/" && href.startsWith("/#") ? href.slice(1) : href);
+  const contactHref = pathname === "/" || pathname === "/pricing" || pathname === "/contact-us" || pathname.startsWith("/services") ? "#contact" : "/#contact";
+  // The "Contact Us" link of the menu opens the contact page. "/#about" scrolls smoothly when the visitor is already on the home page.
+  const resolve = (href: string) => (href === "/#contact" ? "/contact-us" : pathname === "/" && href.startsWith("/#") ? href.slice(1) : href);
   const isCurrent = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
@@ -148,7 +148,7 @@ export default function Header() {
                 key={l.label}
                 href={resolve(l.href)}
                 onClick={close}
-                className={`text-[15px] font-semibold text-ink transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-line max-lg:py-4 max-lg:text-[16.5px] ${isCurrent(l.href) ? "text-brand!" : ""}`}
+                className={`text-[15px] font-semibold text-ink transition-colors duration-300 hover:text-brand max-lg:border-b max-lg:border-line max-lg:py-4 max-lg:text-[16.5px] ${isCurrent(resolve(l.href)) ? "text-brand!" : ""}`}
               >
                 {l.label}
               </Link>

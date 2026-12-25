@@ -226,6 +226,20 @@ export const contentForms: Record<ContentKey, { title: string; intro: string; vi
     view: "/news-updates",
     fields: [text("title", "Title"), area("text", "Text"), list("items", "News", "news item", "title", [text("title", "Title"), text("date", "Date"), text("category", "Category"), area("text", "Text")])],
   },
+  contact: {
+    title: "Contact page",
+    intro: "Texts of the contact page, and the thank-you email that visitors receive. Email, phone, and social links are under Company details.",
+    view: "/contact-us",
+    fields: [
+      text("label", "Small label above the title"),
+      text("title", "Title"),
+      area("text", "Text", blankLine),
+      text("formTitle", "Heading above the form"),
+      text("formText", "Text above the form"),
+      text("replySubject", "Thank-you email: subject"),
+      area("replyText", "Thank-you email: text", "The greeting with the name of the visitor is added for you. Leave an empty line between paragraphs."),
+    ],
+  },
   privacy: {
     title: "Privacy policy",
     intro: "Replace the starter text with the policy your company has approved.",

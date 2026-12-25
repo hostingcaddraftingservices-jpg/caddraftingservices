@@ -1,4 +1,4 @@
-import type { home, menu, news, pricing, privacy, seo, site } from "@/lib/cms/default-content";
+import type { contact, home, menu, news, pricing, privacy, seo, site } from "@/lib/cms/default-content";
 
 export type Status = "draft" | "published";
 
@@ -100,6 +100,7 @@ export type SiteContent = {
   redirects: { items: { from: string; to: string; temporary?: boolean }[] };
   pricing: typeof pricing;
   news: typeof news;
+  contact: typeof contact;
   privacy: typeof privacy;
 };
 export type ContentKey = keyof SiteContent;

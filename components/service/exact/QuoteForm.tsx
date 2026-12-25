@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Icon from "@/components/Icon";
 import { useSite } from "@/components/site/SiteProvider";
 
 /** Look of every input. The focus ring is an outline, because some pages switch off all shadows. */
@@ -34,13 +33,13 @@ export default function QuoteForm() {
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const { first, last, ...rest } = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const { first, last, "leave-empty": trap, ...rest } = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setState({ status: "sending" });
     try {
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...rest, name: `${first} ${last}`.trim(), page: window.location.pathname }),
+        body: JSON.stringify({ ...rest, name: `${first} ${last}`.trim(), website: trap, page: window.location.pathname }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
@@ -67,7 +66,7 @@ export default function QuoteForm() {
   }
 
   return (
-    <form onSubmit={submit} className={`${card} tracking-normal lg:min-h-[904px]`}>
+    <form onSubmit={submit} className={`${card} tracking-normal lg:min-h-[690px]`}>
       <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
         <fieldset className="grid gap-x-4 gap-y-3 sm:col-span-2 sm:grid-cols-2">
           <legend className={label}>Name<Star /></legend>
@@ -98,18 +97,9 @@ export default function QuoteForm() {
           </div>
         </div>
         <div className="sm:col-span-2"><label htmlFor="q-message" className={label}>Describe your project scope<Star /></label><textarea id="q-message" name="message" required maxLength={5000} placeholder="Describe your project scope" className={`${field} h-[120px]! py-3`} /></div>
-        <div className="sm:col-span-2">
-          <p className={label}>Project files</p>
-          <a href={`mailto:${site.email}?subject=Project%20files`} className="flex h-[109.5px] flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-center text-[15px]/[22.5px] transition-colors hover:border-brand hover:bg-brand/5">
-            <Icon name="upload" size={34} strokeWidth={1.6} className="text-brand" />
-            Email your files to {site.email}
-          </a>
-          <p className="mt-1.5 text-[13px]/[18px] text-slate-600">Drawings, models, scans, or a download link help us quote faster.</p>
-        </div>
       </div>
-      {/* Hidden from people; only spam bots fill this in. */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px]" />
-      <p className="mt-5 text-[14px]/[22px] text-slate-600">Your details and files stay confidential. We can sign an NDA before you share anything.</p>
+      {/* Hidden from people; only spam bots fill this in. The odd name keeps browser autofill away. */}
+      <input type="text" name="leave-empty" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-bwignore aria-hidden className="absolute -left-[9999px]" />
       {state.status === "error" && <p role="alert" className="mt-4 rounded-xl border border-brand/25 bg-brand/5 px-4 py-3 text-[14px]/[20px] text-brand-dark">{state.message} You can also write to <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.</p>}
       <div className="pt-6 lg:mt-auto">
         <button type="submit" disabled={state.status === "sending"} className="group flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-linear-to-r from-brand to-brand-dark px-6 text-[16px] font-bold text-white transition-[filter] duration-300 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand disabled:opacity-60">
